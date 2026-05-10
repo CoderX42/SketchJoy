@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>邀请好友 - 趣贴 SketchJoy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=DIN+Alternate:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7f5300",
+                        "on-secondary-fixed": "#001c39",
+                        "surface-container-high": "#e6e8ef",
+                        "outline-variant": "#c1c7d3",
+                        "on-background": "#191c21",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#a06900",
+                        "on-surface-variant": "#414751",
+                        "background": "#f8f9ff",
+                        "on-primary-container": "#fdfcff",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e1e2e9",
+                        "surface-container-low": "#f2f3fb",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "on-surface": "#191c21",
+                        "on-primary": "#ffffff",
+                        "outline": "#717783",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2e3036",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed": "#001c39",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#496080",
+                        "surface-container-highest": "#e1e2e9",
+                        "inverse-primary": "#a4c9ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed-variant": "#004883",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "primary": "#005da7",
+                        "secondary-container": "#c1d9fe",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface-dim": "#d8dae1",
+                        "primary-container": "#2976c7",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#ecedf5",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#485e7e",
+                        "surface-tint": "#0060ac",
+                        "on-secondary-fixed-variant": "#314867",
+                        "inverse-on-surface": "#eff0f8",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d4e3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "xxl": "32px",
+                        "margin": "16px",
+                        "md": "12px",
+                        "tabbar_height": "56px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "16px",
+                        "xl": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "number-display": ["DIN Alternate"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "number-display": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .shadow-soft { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+        .gradient-primary { background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%); }
+        .gradient-reward { background: linear-gradient(135deg, #fff0f0 0%, #ffe4e4 100%); }
+        .accent-red { color: #FF6B6B; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface pb-[76px] font-body-md antialiased md:max-w-md md:mx-auto md:border-x md:border-surface-variant min-h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest docked full-width top-0 h-[44px] flex items-center justify-between px-margin w-full sticky z-10">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-sm rounded-full active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">邀请好友</h1>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="p-margin space-y-lg">
+<!-- Reward Rules Card -->
+<section class="gradient-reward rounded-[16px] p-lg shadow-soft relative overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute -top-4 -right-4 w-24 h-24 bg-white/20 rounded-full blur-xl"></div>
+<div class="absolute -bottom-8 -left-8 w-32 h-32 bg-white/30 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-[#FF6B6B]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">redeem</span>
+<h2 class="font-body-lg text-body-lg font-bold">邀请奖励</h2>
+</div>
+<div class="flex justify-between items-center bg-white/60 rounded-lg p-sm backdrop-blur-sm">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface-variant">发起邀请</span>
+<span class="font-number-display text-number-display text-[#FF6B6B]">+5 积分</span>
+</div>
+<div class="h-8 w-px bg-[#FF6B6B]/20"></div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface-variant">好友注册</span>
+<span class="font-number-display text-number-display text-[#FF6B6B]">+3 积分</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant/80 text-center mt-xs">每日最多邀请 5 人</p>
+</div>
+</section>
+<!-- Poster Preview -->
+<section class="bg-surface-container-lowest rounded-[16px] p-md shadow-soft flex flex-col items-center border border-surface-variant/50">
+<div class="w-full aspect-[3/4] bg-surface rounded-lg overflow-hidden relative shadow-inner flex flex-col justify-between p-lg border border-surface-variant/30">
+<!-- Poster Header -->
+<div class="flex items-center gap-sm z-10">
+<div class="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center text-white shadow-soft">
+<span class="material-symbols-outlined text-[24px]">brush</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">趣贴 SketchJoy</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">一键素描，趣享杯贴</p>
+</div>
+</div>
+<!-- Poster Image Area -->
+<div class="flex-1 my-md rounded-lg overflow-hidden relative border border-surface-variant/50 shadow-soft bg-white">
+<img alt="A detailed, hand-drawn pencil sketch of a coffee cup with intricate floral patterns, rendered in a crisp, clean light-mode aesthetic. The artwork is set against a pure white background, emphasizing delicate line work and shading. The style is modern, minimalist, and perfectly suited for a high-quality sticker design." class="w-full h-full object-cover" data-alt="A detailed, hand-drawn pencil sketch of a coffee cup with intricate floral patterns, rendered in a crisp, clean light-mode aesthetic. The artwork is set against a pure white background, emphasizing delicate line work and shading. The style is modern, minimalist, and perfectly suited for a high-quality sticker design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV0v2XPgnCZi6OKSgy7ze8hEWmGDh-B-5WmopNEL_OMIt3MpItMcLljDcec-dNuITb1GPOj-jDWkiR9rmuLd-ArqeziPoJJwy-gBpVqN2S4opoEX7vkBhzNyZAb18R3uGfpCg5cb2yNSu1wWmmkwyqXvymZ43Q_cBW6jFn4TcTWZcnIUq7ooyXlAxMt1lAqZYNJBudDeim6arMrHxtmzIOlrNasFosj0pXJMAQM4X2VQv_qkd6lnC4bBXZ1wjFHV7U06kurZmYzi-5"/>
+</div>
+<!-- Poster Footer -->
+<div class="flex items-center justify-between z-10 bg-white/90 backdrop-blur-md p-sm rounded-lg border border-surface-variant/30">
+<div class="flex flex-col gap-xs">
+<span class="font-body-md text-body-md font-bold text-on-surface">长按识别小程序码</span>
+<span class="font-label-sm text-label-sm text-primary">扫码立即体验</span>
+</div>
+<div class="w-16 h-16 bg-surface-variant rounded-md flex items-center justify-center border border-outline-variant/30 relative overflow-hidden">
+<!-- Simulated QR Code -->
+<div class="absolute inset-1 grid grid-cols-4 grid-rows-4 gap-0.5 opacity-40">
+<div class="bg-black col-span-2 row-span-2"></div><div class="bg-black"></div><div class="bg-transparent"></div>
+<div class="bg-black"></div><div class="bg-transparent"></div><div class="bg-black"></div>
+<div class="bg-transparent"></div><div class="bg-black"></div><div class="bg-black col-span-2 row-span-2"></div>
+<div class="bg-black"></div><div class="bg-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<section class="flex items-center justify-between gap-md">
+<button class="flex-1 py-md px-sm rounded-[24px] border border-primary text-primary font-body-md text-body-md font-bold text-center active:scale-95 transition-transform bg-primary/5 hover:bg-primary/10">
+                保存海报
+            </button>
+<button class="flex-[1.5] py-md px-sm rounded-[24px] gradient-primary text-white font-body-md text-body-md font-bold shadow-soft active:scale-95 transition-transform flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">share</span>
+                分享好友
+            </button>
+<button class="flex-1 py-md px-sm rounded-[24px] text-on-surface-variant font-body-md text-body-md hover:text-primary active:scale-95 transition-colors">
+                复制链接
+            </button>
+</section>
+<!-- Invite History -->
+<section class="bg-surface-container-lowest rounded-[16px] p-lg shadow-soft">
+<div class="flex items-center justify-between mb-md pb-sm border-b border-surface-variant/50">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">邀请记录</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">已邀请 <strong class="text-primary">5</strong> 人，获得 <strong class="text-[#FF6B6B]">25</strong> 积分</span>
+</div>
+<div class="space-y-md">
+<!-- History Item 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<img alt="A bright, cheerful portrait of a young woman with a fresh, minimal aesthetic, suitable for a user avatar in a modern mobile app." class="w-10 h-10 rounded-full object-cover border border-surface-variant" data-alt="A bright, cheerful portrait of a young woman with a fresh, minimal aesthetic, suitable for a user avatar in a modern mobile app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9W4rmxESfhThy7pBdPgZbEwDswme7WFPen0dh7ppH5dwbHkjQ1f99hoJyJC5DEs1e6qDTzb0GdXeM6sufTfc-OiTdMwjMNiaiU5yKJgoioY16zLWC4SNH3nGeRlq6qxy4jvs8DazPdIXX3cBVXqKe9h34WQjN5X5t_9_w1MU9NZcLE5azBOX4HyvXfb_scqRm6F-tKtH7Psb6849rm7vkgcgkzKc2D31zCdQmkyV3ik6GTaEP-f6HiRjG1jRKQmEJuMii1Cr0WHaj"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">小星</span>
+<span class="font-label-sm text-label-sm text-outline">今天 14:30</span>
+</div>
+</div>
+<span class="font-number-display text-number-display text-[#FF6B6B] text-[20px]">+5</span>
+</div>
+<!-- History Item 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-body-lg border border-surface-variant">
+                            M
+                        </div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">Mocha</span>
+<span class="font-label-sm text-label-sm text-outline">昨天 09:15</span>
+</div>
+</div>
+<span class="font-number-display text-number-display text-[#FF6B6B] text-[20px]">+5</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest pb-safe docked full-width h-[56px] shadow-[0_-2px_8px_rgba(0,0,0,0.06)] md:hidden border-t border-outline-variant/30">
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">home</span>
+<span class="font-label-sm text-label-sm">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">auto_awesome</span>
+<span class="font-label-sm text-label-sm">制作</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1">assignment</span>
+<span class="font-label-sm text-label-sm">历史</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">我的</span>
+</a>
+</nav>
+</body></html>

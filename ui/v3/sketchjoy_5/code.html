@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>趣贴 SketchJoy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#ffffff",
+                    "background": "#ffffff",
+                    "on-surface": "#000000",
+                    "outline": "#000000",
+                    "surface-container-highest": "#e5e5e5",
+                    "outline-variant": "#000000",
+                    "surface-variant": "#cccccc",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#e5e5e5",
+                    "primary": "#000000",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e5e5e5",
+                    "surface-container": "#ffffff",
+                    "surface": "#ffffff",
+                    "on-background": "#000000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "0px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "md": "12px",
+                    "unit": "4px",
+                    "xxl": "32px",
+                    "lg": "16px",
+                    "margin": "16px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "xl": "24px",
+                    "tabbar_height": "56px"
+            },
+            "fontFamily": {
+                    "body-lg": ["'Press Start 2P'", "monospace"],
+                    "label-sm": ["'Press Start 2P'", "monospace"],
+                    "headline-lg": ["'Press Start 2P'", "monospace"],
+                    "body-md": ["'Press Start 2P'", "monospace"],
+                    "headline-md": ["'Press Start 2P'", "monospace"],
+                    "number-display": ["'Press Start 2P'", "monospace"]
+            },
+            "fontSize": {
+                    "body-lg": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-sm": ["8px", {"lineHeight": "12px", "fontWeight": "400"}],
+                    "headline-lg": ["20px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["10px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "number-display": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .pixel-border {
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+        }
+        .pixel-border-sm {
+            border: 2px solid #000;
+            box-shadow: 2px 2px 0px #000;
+        }
+        .pixel-border-active {
+            border: 2px solid #000;
+            box-shadow: 2px 2px 0px #000;
+            transform: translate(2px, 2px);
+        }
+        img {
+            image-rendering: pixelated;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen text-on-surface font-body-md antialiased pb-tabbar_height">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin w-full bg-surface-container-lowest top-0 h-[44px] sticky z-50 border-b-2 border-outline shadow-[0_2px_0_#000]">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary font-bold" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-md text-on-surface tracking-tight">趣贴 SketchJoy</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-lowest pixel-border-sm px-2 py-1">
+<span class="text-[10px]">💰</span>
+<span class="font-number-display text-primary">50</span>
+<span class="font-label-sm text-outline">积分</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin pt-lg pb-xxl flex flex-col gap-lg">
+<!-- Quick Entry Card -->
+<section class="bg-surface-container-highest pixel-border p-lg flex items-center justify-between relative overflow-hidden group">
+<div class="flex flex-col gap-unit relative z-10">
+<span class="font-label-sm text-outline uppercase tracking-wider">今日免费生成</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-number-display text-[24px] leading-[28px] text-primary">3</span>
+<span class="font-body-md text-outline">次</span>
+</div>
+</div>
+<button class="relative z-10 bg-primary pixel-border px-4 py-2 flex items-center justify-center hover:bg-[#333] transition-colors active:translate-y-1 active:translate-x-1 active:shadow-none">
+<span class="font-label-sm text-on-primary">开始制作</span>
+</button>
+</section>
+<!-- Brand Templates Section -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-on-surface">选择你的奶茶品牌</h2>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex gap-md overflow-x-auto no-scrollbar pb-sm snap-x -mx-margin px-margin pt-2">
+<!-- Active Item -->
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest pixel-border flex flex-col items-center justify-center gap-sm snap-start shrink-0 relative overflow-hidden transition-transform active:translate-y-1 active:translate-x-1 active:shadow-none cursor-pointer">
+<div class="absolute top-0 right-0 bg-primary text-on-primary text-[8px] px-1 border-l-2 border-b-2 border-primary">HOT</div>
+<div class="w-[40px] h-[40px] bg-surface-container border-2 border-primary flex items-center justify-center p-1">
+<img class="w-full h-full object-cover grayscale" data-alt="A macro, top-down view of a modern milk tea beverage in a pristine white ceramic cup. The tea is a rich, warm amber color with a smooth, velvety foam layer on top. The background is a minimalist, pure white surface. High-key, soft studio lighting creates a bright, fresh, and appetizing aesthetic, perfect for a modern brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3s-dKDyz0w0yZQelYpwmghah9yHJl-LE2oQUyQn02153ydJ-eHDeLQj55uN1ikh8tDL353mMmb_T2ODuatE1DJ31CMCrwcMMBjOwo8tf2QxDUjIIYvUg-NmZupdp4UPP8R-NzBG3jVEj-uhcPPVq7YS9F1vmwPlIB8Iqf0qNSxxtLxOG_VjFaXKzCudz2G0WxVe9jVpdiZsC7imOibO7yNgiA0oCocOr7WKp5TpWAQtEKBrMX9PfbtZUyft9sZvtw3j5YlBBf6jg"/>
+</div>
+<span class="font-label-sm text-primary">霸王茶姬</span>
+</div>
+<!-- Inactive Items -->
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest pixel-border flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:translate-y-1 active:translate-x-1 active:shadow-none cursor-pointer">
+<div class="w-[40px] h-[40px] bg-surface-container border-2 border-outline flex items-center justify-center p-1">
+<img class="w-full h-full object-cover grayscale opacity-70" data-alt="A stylized, close-up photograph of a vibrant, fruity iced tea drink. The beverage features layers of bright orange and pink colors with floating ice cubes and a slice of fresh lemon. The scene is lit with bright, natural sunlight, casting soft, playful shadows against a clean, light grey minimalist background. The mood is refreshing, youthful, and vibrant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuActm9ERf3Wo0YDz545nsjONYN5-tCZNQHPHmp5NB6H6gbOGlG15KrJU-cTudCHiTIA7MkR5MgD9VfU2qf1Ubg8Q-pLTmoyZwSmOJeD7Om0O1OMuKxD96grJd_uJjRWJre4JtilIxGV3tsgwwA5dMm5aFhHSxCblVu8wZec_COXo5ff93F0ODmtXO77wmN4r5TXKq3foRy2662TQcR_oMFE7-t5xdtq-ZAk0fXLvyCE8GRuhN3QuEtplwQLiWdSXDlOnp-Ec70M228t"/>
+</div>
+<span class="font-label-sm text-outline">喜茶</span>
+</div>
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest pixel-border flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:translate-y-1 active:translate-x-1 active:shadow-none cursor-pointer">
+<div class="w-[40px] h-[40px] bg-surface-container border-2 border-outline flex items-center justify-center p-1">
+<img class="w-full h-full object-cover grayscale opacity-70" data-alt="An elegant, minimalist still life featuring a traditional style milk tea in a delicate glass cup. The liquid is a creamy beige, topped with subtle whipped cream. The lighting is soft, diffuse, and slightly warm, evoking a cozy, intimate atmosphere. The composition is centered against an off-white background, emphasizing simplicity and refined taste." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzOgeOzpLbFyogu3DMGn0tMArzmh4maJe37Lefz4L60jH5uZ8vSGs9OuOwIubGg2GObMKBIszsdnyxElxYe4QmDJeFfPH-7LUiUHabebPHePxz6C5QwztKTx4BoWwVs4ttYZyCCh2Xsuw3vJHbf9HxNUolP0JTq_TE8OuAk-o-nWewWe8Y1bkEgMKlB0EBf9Sq6ecj68rh9qOMq9JPdOknQfaxePw4C6iY9fkmiGjQ2v1nR5pNg_dbr-MlPUyRD-swj_3da6uEcSpw"/>
+</div>
+<span class="font-label-sm text-outline">茶颜悦色</span>
+</div>
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest pixel-border flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:translate-y-1 active:translate-x-1 active:shadow-none cursor-pointer">
+<div class="w-[40px] h-[40px] bg-surface-container border-2 border-outline flex items-center justify-center p-1">
+<img class="w-full h-full object-cover grayscale opacity-70" data-alt="A minimalist and aesthetically pleasing composition featuring a pale green jasmine matcha latte. The drink is smooth and milky, presented in a sleek, frosted glass. The lighting is ethereal and very soft, typical of a bright light-mode UI design. Surrounding the glass are scattered, delicate white jasmine petals on a pure white surface, creating an airy, botanical vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2RsA5aYMUl24-WiZPqthgUgb4Xbif4ca3SpPGgSdLX8eubLf0Fv4PAwXxKbiSn2g35BG7FH5GNGj06FhbdSE1FpULyE3jH8XgWVuL7W3cJLDHLWf-hV0oUZUfMHrqaPXdQkKT5Vc1bCUMhjvHMPLS6PD199j3CA3qUYUUR89GzEuqEnkrHhZDlVPmTV6s724WNmkPifJeg2KuKXeeZe-ENhvj4RT15-GufzE__AZey0VwF7LKp3Md1-F4QZb6_MbeVXDzW-wh4SyH"/>
+</div>
+<span class="font-label-sm text-outline">茉莉奶白</span>
+</div>
+<!-- More Button -->
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-high pixel-border flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:translate-y-1 active:translate-x-1 active:shadow-none cursor-pointer hover:bg-surface-variant">
+<div class="w-[40px] h-[40px] bg-surface-container-highest border-2 border-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">more_horiz</span>
+</div>
+<span class="font-label-sm text-outline">更多</span>
+</div>
+</div>
+</section>
+<!-- Feature Entry Cards -->
+<section class="grid grid-cols-2 gap-md pt-2">
+<button class="bg-surface-container-highest pixel-border p-md flex flex-col items-start gap-md active:translate-y-1 active:translate-x-1 active:shadow-none transition-transform relative overflow-hidden">
+<div class="w-[32px] h-[32px] bg-surface-container-lowest border-2 border-primary flex items-center justify-center relative z-10">
+<span class="text-[16px] grayscale">🎁</span>
+</div>
+<div class="flex flex-col items-start text-left relative z-10">
+<span class="font-headline-md text-on-surface mb-1">邀请好友</span>
+<span class="font-label-sm text-outline">得额外次数</span>
+</div>
+<!-- Decorative background pattern -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 8px 8px;"></div>
+</button>
+<button class="bg-surface-container-highest pixel-border p-md flex flex-col items-start gap-md active:translate-y-1 active:translate-x-1 active:shadow-none transition-transform relative overflow-hidden">
+<div class="w-[32px] h-[32px] bg-surface-container-lowest border-2 border-primary flex items-center justify-center relative z-10">
+<span class="text-[16px] grayscale">📋</span>
+</div>
+<div class="flex flex-col items-start text-left relative z-10">
+<span class="font-headline-md text-on-surface mb-1">我的作品</span>
+<span class="font-label-sm text-outline">查看灵感库</span>
+</div>
+<!-- Decorative background pattern -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 8px 8px;"></div>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest h-[56px] border-t-2 border-outline pb-[env(safe-area-inset-bottom)]">
+<!-- Active Tab: 首页 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full bg-surface-variant transition-transform group">
+<span class="material-symbols-outlined text-primary font-bold transition-all" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-primary font-bold">首页</span>
+</button>
+<!-- Inactive Tab: 制作 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full transition-transform group hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-outline transition-all">auto_awesome</span>
+<span class="font-label-sm text-outline group-hover:text-primary transition-colors">制作</span>
+</button>
+<!-- Inactive Tab: 历史 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full transition-transform group hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-outline transition-all">assignment</span>
+<span class="font-label-sm text-outline group-hover:text-primary transition-colors">历史</span>
+</button>
+<!-- Inactive Tab: 我的 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full transition-transform group hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-outline transition-all">person</span>
+<span class="font-label-sm text-outline group-hover:text-primary transition-colors">我的</span>
+</button>
+</nav>
+</body></html>

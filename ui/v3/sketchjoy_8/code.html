@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>邀请好友 - 趣贴 SketchJoy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=DIN+Alternate:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7f5300",
+                        "on-secondary-fixed": "#001c39",
+                        "surface-container-high": "#e6e8ef",
+                        "outline-variant": "#c1c7d3",
+                        "on-background": "#191c21",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#a06900",
+                        "on-surface-variant": "#414751",
+                        "background": "#f8f9ff",
+                        "on-primary-container": "#fdfcff",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e1e2e9",
+                        "surface-container-low": "#f2f3fb",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "on-surface": "#191c21",
+                        "on-primary": "#ffffff",
+                        "outline": "#717783",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2e3036",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed": "#001c39",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#496080",
+                        "surface-container-highest": "#e1e2e9",
+                        "inverse-primary": "#a4c9ff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-primary-fixed-variant": "#004883",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "primary": "#005da7",
+                        "secondary-container": "#c1d9fe",
+                        "tertiary-fixed": "#ffddb4",
+                        "surface-dim": "#d8dae1",
+                        "primary-container": "#2976c7",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#ecedf5",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#485e7e",
+                        "surface-tint": "#0060ac",
+                        "on-secondary-fixed-variant": "#314867",
+                        "inverse-on-surface": "#eff0f8",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d4e3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "xxl": "32px",
+                        "margin": "16px",
+                        "md": "12px",
+                        "tabbar_height": "56px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "16px",
+                        "xl": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "number-display": ["DIN Alternate"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "pixel": ["Silkscreen", "cursive"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "number-display": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .shadow-soft { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+        .gradient-primary { background: #005da7; }
+        .gradient-reward { background: linear-gradient(135deg, #fff0f0 0%, #ffe4e4 100%); }
+        .accent-red { color: #FF6B6B; }
+        
+        /* Pixel Art Styling */
+        .halftone-bg {
+            background-color: #fff0f0;
+            background-image: radial-gradient(#FF6B6B 15%, transparent 15%), radial-gradient(#FF6B6B 15%, transparent 15%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+        }
+        
+        .pixel-border {
+            box-shadow: 
+                -2px 0 0 0 #191c21,
+                2px 0 0 0 #191c21,
+                0 -2px 0 0 #191c21,
+                0 2px 0 0 #191c21;
+            border-radius: 0;
+            border: 2px solid #191c21;
+        }
+
+        .pixel-btn {
+            border: 2px solid #191c21;
+            box-shadow: 2px 2px 0px 0px #191c21;
+            border-radius: 0;
+            transition: all 0.1s ease;
+            text-transform: uppercase;
+        }
+        
+        .pixel-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #191c21;
+        }
+
+        .pixel-image-render {
+            image-rendering: pixelated;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface pb-[76px] font-body-md antialiased md:max-w-md md:mx-auto md:border-x md:border-surface-variant min-h-screen relative">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest docked full-width top-0 h-[44px] flex items-center justify-between px-margin w-full sticky z-10 border-b-2 border-on-surface">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-sm rounded-none active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="font-pixel text-headline-md text-on-surface tracking-wider">邀请好友</h1>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="p-margin space-y-lg">
+<!-- Reward Rules Card -->
+<section class="halftone-bg pixel-border p-lg relative overflow-hidden bg-white">
+<!-- Decorative Elements -->
+<div class="relative z-10 flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-[#FF6B6B] bg-white p-xs w-max pixel-border mb-2">
+<!-- Redrawn Pixel Gift Icon via CSS -->
+<div class="w-5 h-5 bg-[#FF6B6B] flex relative overflow-hidden border-2 border-black pixel-image-render mr-1">
+<div class="absolute w-full h-1 bg-black top-1"></div>
+<div class="absolute w-1 h-full bg-black left-2"></div>
+</div>
+<h2 class="font-pixel text-body-lg font-bold text-black tracking-wider">邀请奖励</h2>
+</div>
+<div class="flex justify-between items-center bg-white pixel-border p-sm">
+<div class="flex flex-col items-center">
+<span class="font-pixel text-[10px] text-on-surface mb-1">发起邀请</span>
+<div class="flex items-center gap-1">
+<!-- Pixel Coin -->
+<div class="w-3 h-3 rounded-full bg-yellow-400 border border-black flex items-center justify-center"><div class="w-1 h-1 bg-yellow-200"></div></div>
+<span class="font-pixel text-[14px] text-[#FF6B6B]">+5</span>
+</div>
+</div>
+<div class="h-8 w-1 bg-black"></div>
+<div class="flex flex-col items-center">
+<span class="font-pixel text-[10px] text-on-surface mb-1">好友注册</span>
+<div class="flex items-center gap-1">
+<!-- Pixel Coin -->
+<div class="w-3 h-3 rounded-full bg-yellow-400 border border-black flex items-center justify-center"><div class="w-1 h-1 bg-yellow-200"></div></div>
+<span class="font-pixel text-[14px] text-[#FF6B6B]">+3</span>
+</div>
+</div>
+</div>
+<p class="font-pixel text-[10px] text-black bg-white/80 p-1 w-max mx-auto text-center mt-xs pixel-border border-black">每日最多邀请 5 人</p>
+</div>
+</section>
+<!-- Poster Preview -->
+<section class="bg-surface-container-lowest pixel-border p-md flex flex-col items-center">
+<div class="w-full aspect-[3/4] bg-surface overflow-hidden relative flex flex-col justify-between p-lg pixel-border border-4">
+<!-- Poster Header -->
+<div class="flex items-center gap-sm z-10 bg-white/90 p-2 pixel-border w-max">
+<div class="w-8 h-8 bg-primary flex items-center justify-center text-white border-2 border-black">
+<span class="material-symbols-outlined text-[20px] pixel-image-render">brush</span>
+</div>
+<div>
+<h3 class="font-pixel text-[14px] font-bold text-on-surface">趣贴 SketchJoy</h3>
+<p class="font-pixel text-[10px] text-on-surface-variant">一键素描，趣享杯贴</p>
+</div>
+</div>
+<!-- Poster Image Area -->
+<div class="flex-1 my-md overflow-hidden relative pixel-border bg-black">
+<img alt="A high-quality pixel illustration of a coffee cup with vibrant colors and retro 16-bit aesthetic." class="w-full h-full object-cover pixel-image-render" data-alt="A high-quality pixel illustration of a coffee cup with vibrant colors and retro 16-bit aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHxRhDfoCB5b2un_puhyx6gqJPi-1bM0MGKz24CQuEOJEUecRx86PwcpNCMjl7vbZ7QGU-izfDbfbF-CmRamhBSD42aQ7K19wFy9vJhEyBLdS7nYH2uLZV-JECRoTP5KQ-hboPp90sjvTjgtBf_wyAiWInGbPxYc82iZGSvZxnVkdw26IGtyt7miudgcJ8Dubs0lfwM-kxYXYb6BDlrKqipAwjRSnew9LPqDDWrkcf4kM3lm8vNE0E7rxvs5nhDuPv7ARW1KN7qJQj"/>
+</div>
+<!-- Poster Footer -->
+<div class="flex items-center justify-between z-10 bg-white p-sm pixel-border">
+<div class="flex flex-col gap-xs">
+<span class="font-pixel text-[12px] font-bold text-on-surface">长按识别小程序码</span>
+<span class="font-pixel text-[10px] text-primary">扫码立即体验</span>
+</div>
+<div class="w-16 h-16 bg-white border-2 border-black flex items-center justify-center relative overflow-hidden p-1">
+<!-- Simulated Pixel QR Code -->
+<div class="w-full h-full grid grid-cols-5 grid-rows-5 gap-[1px]">
+<div class="bg-black col-span-2 row-span-2"></div><div class="bg-black"></div><div class="bg-transparent"></div><div class="bg-black"></div>
+<div class="bg-transparent"></div><div class="bg-black"></div><div class="bg-black"></div>
+<div class="bg-black"></div><div class="bg-transparent"></div><div class="bg-black col-span-2 row-span-2"></div><div class="bg-transparent"></div>
+<div class="bg-black"></div><div class="bg-black"></div><div class="bg-transparent"></div>
+<div class="bg-black col-span-2"></div><div class="bg-transparent"></div><div class="bg-black col-span-2"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<section class="flex items-center justify-between gap-md">
+<button class="flex-1 py-md px-sm bg-white text-primary font-pixel text-[12px] font-bold text-center pixel-btn hover:bg-primary/10">
+                保存海报
+            </button>
+<button class="flex-[1.5] py-md px-sm bg-primary text-white font-pixel text-[12px] font-bold flex items-center justify-center gap-xs pixel-btn">
+<span class="material-symbols-outlined text-[16px] pixel-image-render">share</span>
+                分享好友
+            </button>
+<button class="flex-1 py-md px-sm bg-white text-on-surface-variant font-pixel text-[12px] hover:text-primary pixel-btn">
+                复制链接
+            </button>
+</section>
+<!-- Invite History -->
+<section class="bg-white pixel-border p-lg">
+<div class="flex items-center justify-between mb-md pb-sm border-b-2 border-black">
+<h3 class="font-pixel text-[14px] font-bold text-on-surface">邀请记录</h3>
+<span class="font-pixel text-[10px] text-on-surface-variant">已邀请 <strong class="text-primary text-[12px]">5</strong> 人，获得 <strong class="text-[#FF6B6B] text-[12px]">25</strong> 积分</span>
+</div>
+<div class="space-y-md">
+<!-- History Item 1 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2 pixel-border">
+<div class="flex items-center gap-md">
+<img alt="Pixel art avatar of a young woman" class="w-10 h-10 object-cover border-2 border-black pixel-image-render" data-alt="Pixel art avatar of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX_HmhACmxZ8l6lK7ct8Sisl6g8Uix4lJv7HtDVQQbkRkfgNkFNp_BBVkJFL70_SvDF5Zk9ctbB8qWj10x7ySn9dR1JJ5mKIM8DbWKitD-NP8rQqxONyu8ovLo-voxW4f-3AgVe0t0EMf0FNkOwmOzgrfwNm5l26Vk6nY6mh1PBOojD5geVRZCjI6H-UrIDVTFab5OZWFbRWDTlONx3eW4xkbBg-uKeneVwl0dXg0HwHNFrvCpAaSH7iuM_m4Bj3uEZmEOGE76tnB4"/>
+<div class="flex flex-col">
+<span class="font-pixel text-[12px] text-on-surface font-medium mb-1">小星</span>
+<span class="font-pixel text-[8px] text-outline">今天 14:30</span>
+</div>
+</div>
+<span class="font-pixel text-[#FF6B6B] text-[16px]">+5</span>
+</div>
+<!-- History Item 2 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2 pixel-border">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold font-pixel text-[16px] border-2 border-black">
+                            M
+                        </div>
+<div class="flex flex-col">
+<span class="font-pixel text-[12px] text-on-surface font-medium mb-1">Mocha</span>
+<span class="font-pixel text-[8px] text-outline">昨天 09:15</span>
+</div>
+</div>
+<span class="font-pixel text-[#FF6B6B] text-[16px]">+5</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-white pb-safe docked full-width h-[56px] border-t-4 border-black md:hidden">
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[20px] mb-1 pixel-image-render">home</span>
+<span class="font-pixel text-[10px]">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[20px] mb-1 pixel-image-render">auto_awesome</span>
+<span class="font-pixel text-[10px]">制作</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[20px] mb-1 pixel-image-render">assignment</span>
+<span class="font-pixel text-[10px]">历史</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full" href="#">
+<span class="material-symbols-outlined text-[20px] mb-1 pixel-image-render" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-pixel text-[10px]">我的</span>
+</a>
+</nav>
+</body></html>

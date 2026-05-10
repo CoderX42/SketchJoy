@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>作品详情 - SketchJoy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e1e2e9",
+                        "surface-container-high": "#e6e8ef",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-variant": "#e1e2e9",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "on-primary-fixed": "#001c39",
+                        "surface-container": "#ecedf5",
+                        "outline": "#717783",
+                        "on-secondary-fixed-variant": "#314867",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f3fb",
+                        "outline-variant": "#c1c7d3",
+                        "on-secondary-fixed": "#001c39",
+                        "surface-dim": "#d8dae1",
+                        "surface": "#f8f9ff",
+                        "on-secondary-container": "#485e7e",
+                        "primary-fixed": "#d4e3ff",
+                        "tertiary-container": "#a06900",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "surface-tint": "#0060ac",
+                        "on-primary-fixed-variant": "#004883",
+                        "secondary-container": "#c1d9fe",
+                        "secondary-fixed": "#d4e3ff",
+                        "inverse-on-surface": "#eff0f8",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#414751",
+                        "secondary": "#496080",
+                        "on-surface": "#191c21",
+                        "primary-container": "#2976c7",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#291800",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#7f5300",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-background": "#191c21",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3036",
+                        "on-primary-container": "#fdfcff",
+                        "primary": "#005da7",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#a4c9ff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "12px",
+                        "gutter": "12px",
+                        "tabbar_height": "56px",
+                        "xl": "24px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "unit": "4px",
+                        "margin": "16px",
+                        "xxl": "32px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "number-display": ["DIN Alternate"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "number-display": ["24px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface min-h-screen text-on-surface antialiased pb-[calc(56px+env(safe-area-inset-bottom))]">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant docked full-width top-0 h-[44px] flex items-center justify-between px-margin w-full sticky z-40">
+<button aria-label="返回" class="text-on-surface-variant active:scale-95 transition-transform flex items-center justify-center w-10 h-10 -ml-2">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">作品详情</h1>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="p-margin flex flex-col gap-lg">
+<!-- Artwork Display Card -->
+<section class="bg-surface-container-lowest rounded-[16px] shadow-[0_4px_12px_rgba(0,0,0,0.1)] p-1 relative group">
+<div class="absolute inset-0 border border-surface-variant rounded-[16px] pointer-events-none z-10 opacity-50"></div>
+<img alt="AI sketch of a milk tea cup" class="w-full aspect-[3/4] object-cover rounded-lg block" data-alt="A highly detailed digital sketch of a modern milk tea cup sitting on a minimalist wooden table. The art style mimics soft charcoal and pencil on textured white paper, showcasing a youthful, fresh aesthetic. The lighting is bright and airy, typical of a sunny afternoon cafe setting, casting gentle, diffused shadows that emphasize the cup's cylindrical shape and the subtle branding on its side. The overall mood is relaxed, creative, and aligned with a bright light-mode design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVeq4ykaf8AMkN-lTQznG7kag4zyiuG34dZEvUPWllrAz8ojehPgYyaNXRyDmYk5918-Giet5JPbC48G_LBFqkpJM1JxhSKl3D-0kkG8TiQLuVIDF78McBQ1iNHncChJBWrmt6X5beiJsVRNULtAv4Ib4LAmcgPlG3Xntyw1I5OpbcRYqUZp0vRedJCehfFU0XAYLrh52Jt2PIo3K-ON-rG8sXuo-8x4Mp2_S0yAscMjunUVm4H6Zz6VJ--ebPmq6og-hGGYlgLJfB"/>
+</section>
+<!-- Bento Grid Info Section -->
+<section class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex flex-col gap-unit">
+<div class="flex items-center gap-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">local_cafe</span>
+<span class="font-label-sm text-label-sm">品牌标签</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">霸王茶姬</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex flex-col gap-unit">
+<div class="flex items-center gap-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">brush</span>
+<span class="font-label-sm text-label-sm">生成模型</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">SD 素描</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex flex-col gap-unit col-span-2">
+<div class="flex items-center gap-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm">生成时间</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">2023-10-27 14:30:45</span>
+</div>
+</section>
+<!-- Action Buttons -->
+<section class="flex flex-col gap-md mt-sm">
+<button class="w-full h-12 rounded-full bg-gradient-to-br from-primary-container to-primary text-on-primary font-headline-md text-body-lg flex items-center justify-center gap-sm shadow-[0_4px_12px_rgba(41,118,199,0.3)] active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+                保存到相册
+            </button>
+<div class="flex gap-md">
+<button class="flex-1 h-12 rounded-full bg-surface-container-lowest border border-primary text-primary font-headline-md text-body-lg flex items-center justify-center gap-sm active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">refresh</span>
+                    重新生成
+                </button>
+<button class="flex-1 h-12 rounded-full bg-surface-container-lowest border border-primary text-primary font-headline-md text-body-lg flex items-center justify-center gap-sm active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">share</span>
+                    分享好友
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest pb-[env(safe-area-inset-bottom)] h-[56px] border-t border-outline-variant shadow-[0_-2px_8px_rgba(0,0,0,0.06)]">
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-sm text-label-sm">制作</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-sm text-label-sm">历史</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">我的</span>
+</a>
+</nav>
+</body></html>

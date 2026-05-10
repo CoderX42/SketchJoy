@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>趣贴 SketchJoy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f2f3fb",
+                    "background": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#314867",
+                    "secondary-fixed-dim": "#b1c8ed",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#191c21",
+                    "outline": "#717783",
+                    "tertiary-fixed-dim": "#ffb953",
+                    "on-secondary-container": "#485e7e",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e1e2e9",
+                    "outline-variant": "#c1c7d3",
+                    "inverse-primary": "#a4c9ff",
+                    "surface-variant": "#e1e2e9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "primary-container": "#2976c7",
+                    "primary-fixed": "#d4e3ff",
+                    "inverse-surface": "#2e3036",
+                    "tertiary": "#7f5300",
+                    "surface-dim": "#d8dae1",
+                    "secondary-fixed": "#d4e3ff",
+                    "on-secondary-fixed": "#001c39",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffddb4",
+                    "on-primary-container": "#fdfcff",
+                    "on-surface-variant": "#414751",
+                    "inverse-on-surface": "#eff0f8",
+                    "surface-container-high": "#e6e8ef",
+                    "secondary-container": "#c1d9fe",
+                    "primary-fixed-dim": "#a4c9ff",
+                    "on-error": "#ffffff",
+                    "secondary": "#496080",
+                    "on-primary-fixed-variant": "#004883",
+                    "primary": "#005da7",
+                    "surface-tint": "#0060ac",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#291800",
+                    "on-primary-fixed": "#001c39",
+                    "surface-container": "#ecedf5",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-background": "#191c21",
+                    "tertiary-container": "#a06900",
+                    "surface-bright": "#f8f9ff",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "md": "12px",
+                    "unit": "4px",
+                    "xxl": "32px",
+                    "lg": "16px",
+                    "margin": "16px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "xl": "24px",
+                    "tabbar_height": "56px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "number-display": ["DIN Alternate", "Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "number-display": ["24px", {"lineHeight": "30px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #f2f3fb; /* surface-container-low fallback */
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low min-h-screen text-on-surface font-body-md antialiased pb-tabbar_height">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin w-full bg-surface-container-lowest top-0 h-[44px] sticky z-50 border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary font-bold" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-md text-[18px] leading-[24px] font-extrabold text-on-surface tracking-tight">趣贴 SketchJoy</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-low rounded-xl px-3 py-1 shadow-inner border border-surface-container">
+<span class="text-[14px]">💰</span>
+<span class="font-number-display text-[16px] leading-[20px] text-primary">50</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">积分</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin pt-lg pb-xxl flex flex-col gap-lg">
+<!-- Quick Entry Card -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-lg flex items-center justify-between relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-fixed/20 to-transparent opacity-50"></div>
+<div class="flex flex-col gap-unit relative z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">今日免费生成</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-number-display text-[32px] leading-[36px] text-primary">3</span>
+<span class="font-body-md text-[14px] text-on-surface-variant">次</span>
+</div>
+</div>
+<button class="relative z-10 bg-gradient-to-br from-[#4A90E2] to-[#357ABD] rounded-[24px] px-xl py-[10px] flex items-center justify-center shadow-[0_4px_12px_rgba(74,144,226,0.3)] hover:shadow-[0_6px_16px_rgba(74,144,226,0.4)] transition-all active:scale-95 group-hover:scale-105">
+<span class="font-label-sm text-[14px] leading-[18px] text-on-primary font-bold">开始制作</span>
+</button>
+</section>
+<!-- Brand Templates Section -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-[18px] leading-[24px] font-bold text-on-surface">选择你的奶茶品牌</h2>
+<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
+</div>
+<div class="flex gap-md overflow-x-auto no-scrollbar pb-sm snap-x -mx-margin px-margin">
+<!-- Active Item -->
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border-2 border-primary flex flex-col items-center justify-center gap-sm snap-start shrink-0 relative overflow-hidden transition-transform active:scale-95 cursor-pointer">
+<div class="absolute top-0 right-0 bg-primary text-on-primary text-[10px] font-bold px-1 rounded-bl-lg">HOT</div>
+<div class="w-[48px] h-[48px] rounded-full bg-surface-container overflow-hidden border border-surface-variant flex items-center justify-center p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="A macro, top-down view of a modern milk tea beverage in a pristine white ceramic cup. The tea is a rich, warm amber color with a smooth, velvety foam layer on top. The background is a minimalist, pure white surface. High-key, soft studio lighting creates a bright, fresh, and appetizing aesthetic, perfect for a modern brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3s-dKDyz0w0yZQelYpwmghah9yHJl-LE2oQUyQn02153ydJ-eHDeLQj55uN1ikh8tDL353mMmb_T2ODuatE1DJ31CMCrwcMMBjOwo8tf2QxDUjIIYvUg-NmZupdp4UPP8R-NzBG3jVEj-uhcPPVq7YS9F1vmwPlIB8Iqf0qNSxxtLxOG_VjFaXKzCudz2G0WxVe9jVpdiZsC7imOibO7yNgiA0oCocOr7WKp5TpWAQtEKBrMX9PfbtZUyft9sZvtw3j5YlBBf6jg"/>
+</div>
+<span class="font-label-sm text-[11px] leading-[14px] text-primary font-bold">霸王茶姬</span>
+</div>
+<!-- Inactive Items -->
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-transparent flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:scale-95 cursor-pointer">
+<div class="w-[48px] h-[48px] rounded-full bg-surface-container overflow-hidden border border-surface-variant flex items-center justify-center p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="A stylized, close-up photograph of a vibrant, fruity iced tea drink. The beverage features layers of bright orange and pink colors with floating ice cubes and a slice of fresh lemon. The scene is lit with bright, natural sunlight, casting soft, playful shadows against a clean, light grey minimalist background. The mood is refreshing, youthful, and vibrant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuActm9ERf3Wo0YDz545nsjONYN5-tCZNQHPHmp5NB6H6gbOGlG15KrJU-cTudCHiTIA7MkR5MgD9VfU2qf1Ubg8Q-pLTmoyZwSmOJeD7Om0O1OMuKxD96grJd_uJjRWJre4JtilIxGV3tsgwwA5dMm5aFhHSxCblVu8wZec_COXo5ff93F0ODmtXO77wmN4r5TXKq3foRy2662TQcR_oMFE7-t5xdtq-ZAk0fXLvyCE8GRuhN3QuEtplwQLiWdSXDlOnp-Ec70M228t"/>
+</div>
+<span class="font-label-sm text-[11px] leading-[14px] text-on-surface-variant">喜茶</span>
+</div>
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-transparent flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:scale-95 cursor-pointer">
+<div class="w-[48px] h-[48px] rounded-full bg-surface-container overflow-hidden border border-surface-variant flex items-center justify-center p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="An elegant, minimalist still life featuring a traditional style milk tea in a delicate glass cup. The liquid is a creamy beige, topped with subtle whipped cream. The lighting is soft, diffuse, and slightly warm, evoking a cozy, intimate atmosphere. The composition is centered against an off-white background, emphasizing simplicity and refined taste." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzOgeOzpLbFyogu3DMGn0tMArzmh4maJe37Lefz4L60jH5uZ8vSGs9OuOwIubGg2GObMKBIszsdnyxElxYe4QmDJeFfPH-7LUiUHabebPHePxz6C5QwztKTx4BoWwVs4ttYZyCCh2Xsuw3vJHbf9HxNUolP0JTq_TE8OuAk-o-nWewWe8Y1bkEgMKlB0EBf9Sq6ecj68rh9qOMq9JPdOknQfaxePw4C6iY9fkmiGjQ2v1nR5pNg_dbr-MlPUyRD-swj_3da6uEcSpw"/>
+</div>
+<span class="font-label-sm text-[11px] leading-[14px] text-on-surface-variant">茶颜悦色</span>
+</div>
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-transparent flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:scale-95 cursor-pointer">
+<div class="w-[48px] h-[48px] rounded-full bg-surface-container overflow-hidden border border-surface-variant flex items-center justify-center p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="A minimalist and aesthetically pleasing composition featuring a pale green jasmine matcha latte. The drink is smooth and milky, presented in a sleek, frosted glass. The lighting is ethereal and very soft, typical of a bright light-mode UI design. Surrounding the glass are scattered, delicate white jasmine petals on a pure white surface, creating an airy, botanical vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2RsA5aYMUl24-WiZPqthgUgb4Xbif4ca3SpPGgSdLX8eubLf0Fv4PAwXxKbiSn2g35BG7FH5GNGj06FhbdSE1FpULyE3jH8XgWVuL7W3cJLDHLWf-hV0oUZUfMHrqaPXdQkKT5Vc1bCUMhjvHMPLS6PD199j3CA3qUYUUR89GzEuqEnkrHhZDlVPmTV6s724WNmkPifJeg2KuKXeeZe-ENhvj4RT15-GufzE__AZey0VwF7LKp3Md1-F4QZb6_MbeVXDzW-wh4SyH"/>
+</div>
+<span class="font-label-sm text-[11px] leading-[14px] text-on-surface-variant">茉莉奶白</span>
+</div>
+<!-- More Button -->
+<div class="min-w-[80px] w-[80px] h-[100px] bg-surface-container rounded-xl shadow-none border border-transparent flex flex-col items-center justify-center gap-sm snap-start shrink-0 transition-transform active:scale-95 cursor-pointer hover:bg-surface-container-high">
+<div class="w-[48px] h-[48px] rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">more_horiz</span>
+</div>
+<span class="font-label-sm text-[11px] leading-[14px] text-on-surface-variant">更多</span>
+</div>
+</div>
+</section>
+<!-- Feature Entry Cards -->
+<section class="grid grid-cols-2 gap-md">
+<button class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-lg flex flex-col items-start gap-md active:scale-[0.98] transition-transform relative overflow-hidden">
+<div class="w-[40px] h-[40px] rounded-full bg-tertiary-fixed/30 flex items-center justify-center relative z-10">
+<span class="text-[20px]">🎁</span>
+</div>
+<div class="flex flex-col items-start text-left relative z-10">
+<span class="font-headline-md text-[16px] leading-[22px] font-bold text-on-surface">邀请好友</span>
+<span class="font-label-sm text-[12px] text-on-surface-variant">得额外次数</span>
+</div>
+<!-- Decorative background shape -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-tertiary-fixed/20 rounded-full blur-xl"></div>
+</button>
+<button class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-lg flex flex-col items-start gap-md active:scale-[0.98] transition-transform relative overflow-hidden">
+<div class="w-[40px] h-[40px] rounded-full bg-primary-fixed/30 flex items-center justify-center relative z-10">
+<span class="text-[20px]">📋</span>
+</div>
+<div class="flex flex-col items-start text-left relative z-10">
+<span class="font-headline-md text-[16px] leading-[22px] font-bold text-on-surface">我的作品</span>
+<span class="font-label-sm text-[12px] text-on-surface-variant">查看灵感库</span>
+</div>
+<!-- Decorative background shape -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary-fixed/20 rounded-full blur-xl"></div>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest h-[56px] border-t border-outline-variant shadow-[0_-2px_8px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]">
+<!-- Active Tab: 首页 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full active:scale-90 transition-transform group">
+<span class="material-symbols-outlined text-primary font-bold transition-all" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">首页</span>
+</button>
+<!-- Inactive Tab: 制作 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full active:scale-90 transition-transform group hover:opacity-80">
+<span class="material-symbols-outlined text-secondary-fixed-variant transition-all">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed-variant group-hover:text-primary transition-colors">制作</span>
+</button>
+<!-- Inactive Tab: 历史 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full active:scale-90 transition-transform group hover:opacity-80">
+<span class="material-symbols-outlined text-secondary-fixed-variant transition-all">assignment</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed-variant group-hover:text-primary transition-colors">历史</span>
+</button>
+<!-- Inactive Tab: 我的 -->
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full active:scale-90 transition-transform group hover:opacity-80">
+<span class="material-symbols-outlined text-secondary-fixed-variant transition-all">person</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed-variant group-hover:text-primary transition-colors">我的</span>
+</button>
+</nav>
+</body></html>

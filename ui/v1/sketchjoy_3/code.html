@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SketchJoy - 历史记录</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f3fb",
+                        "background": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#314867",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c21",
+                        "outline": "#717783",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "on-secondary-container": "#485e7e",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e2e9",
+                        "outline-variant": "#c1c7d3",
+                        "inverse-primary": "#a4c9ff",
+                        "surface-variant": "#e1e2e9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "primary-container": "#2976c7",
+                        "primary-fixed": "#d4e3ff",
+                        "inverse-surface": "#2e3036",
+                        "tertiary": "#7f5300",
+                        "surface-dim": "#d8dae1",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-secondary-fixed": "#001c39",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-primary-container": "#fdfcff",
+                        "on-surface-variant": "#414751",
+                        "inverse-on-surface": "#eff0f8",
+                        "surface-container-high": "#e6e8ef",
+                        "secondary-container": "#c1d9fe",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#496080",
+                        "on-primary-fixed-variant": "#004883",
+                        "primary": "#005da7",
+                        "surface-tint": "#0060ac",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed": "#001c39",
+                        "surface-container": "#ecedf5",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#191c21",
+                        "tertiary-container": "#a06900",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "md": "12px",
+                        "unit": "4px",
+                        "xxl": "32px",
+                        "lg": "16px",
+                        "margin": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "24px",
+                        "tabbar_height": "56px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "number-display": ["DIN Alternate"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "number-display": ["24px", {"lineHeight": "30px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-tabbar_height pt-[44px]">
+<!-- TopAppBar Component -->
+<header class="fixed w-full z-50 bg-surface-container-lowest top-0 h-[44px] border-b border-outline-variant flat no shadows flex items-center justify-between px-margin w-full">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors active:scale-95 transition-transform flex items-center justify-center w-8 h-8 rounded-full">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SketchJoy</h1>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors active:scale-95 transition-transform flex items-center justify-center w-8 h-8 rounded-full">notifications</button>
+</header>
+<!-- Filter Bar -->
+<section class="bg-surface-container-low px-margin py-md sticky top-[44px] z-40 flex items-center gap-sm">
+<button class="bg-surface-container-lowest border border-outline-variant rounded-full px-md py-[6px] flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors shadow-sm">
+<span>全部时间</span>
+<span class="material-symbols-outlined text-[14px]">keyboard_arrow_down</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant rounded-full px-md py-[6px] flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors shadow-sm">
+<span>全部品牌</span>
+<span class="material-symbols-outlined text-[14px]">keyboard_arrow_down</span>
+</button>
+</section>
+<!-- Main Content: Waterfall Grid -->
+<main class="p-margin columns-2 gap-md">
+<!-- Card 1 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden mb-md flex flex-col border border-[#F0F0F0]">
+<div class="relative w-full aspect-[4/5] bg-surface-container">
+<img alt="Sneaker Sketch" class="w-full h-full object-cover" data-alt="A clean, modern minimalist digital sketch of a stylized sneaker floating in an airy white studio space. The artwork features soft, pastel blue and subtle grey tones, giving it a fresh and approachable Gen-Z aesthetic. The tactile twist is evident in the slightly textured edges of the sketch, making it feel like a collectible physical sticker against a pure #F5F5F5 background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtQ4CNKG466x6bgjoTqG2F7oRvXmidozHZ8ZMir2M9GRxqBr6E8l7ualPbQynrrPJiG3VsIMmdsaalzV0rgMo48qLwKtWBdeWJItx9_oDSaB0J2thctxEx44z_aHLtF29bITuh4_bKsnsUVIpCQScr2GK1p4Kv8lS-cvTYReBUI4hRWJtjX4Fv8lW1gxIwKTEzaH1o8jcTMFY-VI-25jYS9yTnOvnYn1MiCq6l47DLslVVE0d_GY5AmostjWGSqWFPV60rd7jf5hrJ"/>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<span class="inline-block px-sm py-[2px] rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm w-max">Nike</span>
+<h2 class="font-body-md text-body-md font-bold text-on-surface truncate">Air Max Gen-Z Concept</h2>
+<time class="font-label-sm text-label-sm text-outline">今天 14:20</time>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden mb-md flex flex-col border border-[#F0F0F0]">
+<div class="relative w-full aspect-square bg-surface-container">
+<img alt="Coffee Cup Sketch" class="w-full h-full object-cover" data-alt="An effortless and highly aesthetic digital drawing of an aesthetic coffee cup. The composition is extremely minimalist, utilizing heavy whitespace around the central object. The cup is rendered with a 3D glassmorphism effect, reflecting soft ambient light, giving it a premium, collectible card feel with a modern light-mode palette of white and primary blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvezCCc8hGkBiNMsE0gSCHz3nPKb6sVq4ixdLVQwWFVOVbce7Za4TyOXshVM5iiY_swZ-Zrg-7ZWfP7QnUEhVVgez2CQuyGiM7IMFTJyv8bPCRHrErdZCEAzrM1CfNR-bvKTI4HpA4koTz4IMaV_jt-NJD8kENtQoTTK2LVLvmsxdwf0A59xHey9jGthLYYGcxqABv5fslEzcdeQ3pzALHu4Swr9QLOaANxPQrT7TqKKgZzS8R1D1va7w4wJ71ryZ00t-Qw8k5qglX"/>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<span class="inline-block px-sm py-[2px] rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm w-max">Starbucks</span>
+<h2 class="font-body-md text-body-md font-bold text-on-surface truncate">Spring Minimalist Cup</h2>
+<time class="font-label-sm text-label-sm text-outline">昨天 09:15</time>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden mb-md flex flex-col border border-[#F0F0F0]">
+<div class="relative w-full aspect-[3/4] bg-surface-container">
+<img alt="Headphones Sketch" class="w-full h-full object-cover" data-alt="A vibrant, hand-drawn style AI sketch of over-ear headphones resting on a minimalist geometric podium. The design incorporates tactile, paper-like textures and a subtle soft shadow (0 2px 8px) that lifts the headphones off the canvas. The color palette revolves around cool tones and the brand's signature blue, exuding an inspiring, effortless creativity vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAheJE6OYn4APRfO4jysqsyE8qD-1eBHds6CPdwCAyMuseJAtvPUXKC_KrvcQvIz526pT8PqqnQfZTWNvJjtO_a_RT3YyrWjfZBFu_P7F3-pgdahdPCvD50sw_9gjI6MpzHgCReF_tMSBp4rCLjDAZFYNGuXo82B_xmiHssrvg58z9-8xCUQ65IM9_yuHWt2YZLhUFvGmyGdC-dYCE_vrrp3jNOD1-TO4iuQdDhuY7CZC3FziDHeOdxI61JEOadI81qdzCVtrEPfjIA"/>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<span class="inline-block px-sm py-[2px] rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm w-max">Sony</span>
+<h2 class="font-body-md text-body-md font-bold text-on-surface truncate">WH-1000XM5 Sketch</h2>
+<time class="font-label-sm text-label-sm text-outline">10-24 16:30</time>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden mb-md flex flex-col border border-[#F0F0F0]">
+<div class="relative w-full aspect-[4/3] bg-surface-container">
+<img alt="Smartwatch Sketch" class="w-full h-full object-cover" data-alt="A clean, flat-lay style digital illustration of a sleek smartwatch on a pure #F8F9FF background. The artwork leverages heavy whitespace to allow the design to breathe. The watch face shows a creative, generative UI pattern in light blue and white. The overall feel is modern, approachable, and mimics a physical sticker collectible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm8GVMVqHOT7Rn6iJnSf8PEQJzwvzq7zhWs1rOM7DQkrSnWjYBcn8vsLgwTIp5GlbuxVL3gSTj3xX_VbzGnLLkPRTPVq9jqhPt8p9GE6Cgt6_kiHeBjSOukm0DqZ0z0rS0efz60_0Vd7piAQS2hPqPTE4wwjRzUW1b5c6uLg4Jg7O6UdHhVtTTEhPQjMnyIwQZyw5SyJskEpXr5yAk3c193lXDUYQRdCoVCFpW3h_802kH6GTkqYKaMRuiVIlgLEYi0m2aMr8s1Cts"/>
+</div>
+<div class="p-md flex flex-col gap-xs">
+<span class="inline-block px-sm py-[2px] rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm w-max">Apple</span>
+<h2 class="font-body-md text-body-md font-bold text-on-surface truncate">Watch Ultra Doodle</h2>
+<time class="font-label-sm text-label-sm text-outline">10-20 11:05</time>
+</div>
+</article>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest h-[56px] border-t border-outline-variant shadow-[0_-2px_8px_rgba(0,0,0,0.06)] pb-safe">
+<button class="flex flex-col items-center justify-center w-16 h-full text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">首页</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-label-sm text-label-sm">制作</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-primary font-bold hover:opacity-80 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-sm text-label-sm">历史</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 h-full text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">我的</span>
+</button>
+</nav>
+</body></html>

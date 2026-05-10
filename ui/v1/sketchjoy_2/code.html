@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>趣贴 SketchJoy - 制作杯贴</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-shadow {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#f2f3fb",
+                        "background": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#314867",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c21",
+                        "outline": "#717783",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "on-secondary-container": "#485e7e",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e2e9",
+                        "outline-variant": "#c1c7d3",
+                        "inverse-primary": "#a4c9ff",
+                        "surface-variant": "#e1e2e9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "primary-container": "#2976c7",
+                        "primary-fixed": "#d4e3ff",
+                        "inverse-surface": "#2e3036",
+                        "tertiary": "#7f5300",
+                        "surface-dim": "#d8dae1",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-secondary-fixed": "#001c39",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-primary-container": "#fdfcff",
+                        "on-surface-variant": "#414751",
+                        "inverse-on-surface": "#eff0f8",
+                        "surface-container-high": "#e6e8ef",
+                        "secondary-container": "#c1d9fe",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#496080",
+                        "on-primary-fixed-variant": "#004883",
+                        "primary": "#005da7",
+                        "surface-tint": "#0060ac",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#291800",
+                        "on-primary-fixed": "#001c39",
+                        "surface-container": "#ecedf5",
+                        "surface": "#f8f9ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-background": "#191c21",
+                        "tertiary-container": "#a06900",
+                        "surface-bright": "#f8f9ff",
+                        "error-container": "#ffdad6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "12px",
+                        "md": "12px",
+                        "unit": "4px",
+                        "xxl": "32px",
+                        "lg": "16px",
+                        "margin": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "24px",
+                        "tabbar_height": "56px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "number-display": ["DIN Alternate"]
+                    },
+                    fontSize: {
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-md": ["22px", { lineHeight: "28px", fontWeight: "600" }],
+                        "number-display": ["24px", { lineHeight: "30px", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-[150px]">
+<!-- Top Navigation -->
+<div class="fixed top-0 left-0 w-full h-[44px] bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-margin z-50">
+<button class="text-on-surface active:scale-95 transition-transform flex items-center justify-center w-[32px] h-[32px]">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back_ios">arrow_back_ios</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface">制作杯贴</h1>
+<button class="text-on-surface active:scale-95 transition-transform flex items-center justify-center w-[32px] h-[32px]">
+<span class="material-symbols-outlined text-[24px]" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<!-- Main Content Canvas -->
+<main class="pt-[60px] px-margin flex flex-col gap-xl">
+<!-- Preview Area -->
+<section class="bg-surface-container rounded-xl p-lg flex flex-col items-center justify-center relative custom-shadow">
+<div class="w-[280px] h-[280px] rounded-full bg-surface-container-lowest border-2 border-dashed border-outline-variant flex items-center justify-center relative overflow-hidden custom-shadow">
+<!-- Image Placeholder -->
+<img alt="Sketch Preview" class="w-full h-full object-cover opacity-80 mix-blend-multiply grayscale" data-alt="A delicate, minimalist pencil sketch of a cute domestic cat sitting gracefully. The artwork features fine, elegant line work, soft hatching for shading, and a clean white background. The style embodies effortless creativity, resembling a high-quality hand-drawn illustration suitable for a digital sticker collection. The lighting is soft and even, highlighting the tactile texture of the sketch strokes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAucbsnTtqqvtst1LE3OqThzoKZFGQqRcsrBgLe0F6k0i3OX7_2hGEGMtXb1V4Sd30KB8T-7WQ6pVdggQzAsmoKYWW2dCNY-1bp5tV7d-RjbwWwWrzD7cyd_dahZnfHaMaDK3gtJeBTaQxoOtjiHJtjuVZnAaYM86Tq51VbU0I4sDFDpbbLuXSQdgekO-yClgs-ipjfKjF4C785zy6L2whb2wj35F7pAJW9P4pfU54KbiWy-6D0tmuVMs6vxAVGmfeXdQ-4s-Tt2ztE"/>
+</div>
+<!-- Brand Label -->
+<div class="absolute bottom-6 bg-primary text-on-primary font-label-sm text-label-sm px-4 py-1.5 rounded-full shadow-md border border-white/20 backdrop-blur-sm">
+                SketchJoy
+            </div>
+</section>
+<!-- Action Area -->
+<section class="flex justify-center">
+<button class="flex items-center justify-center gap-2 border border-primary text-primary bg-primary-fixed/20 hover:bg-primary-fixed/40 transition-colors rounded-[24px] py-2 px-6 font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_camera">photo_camera</span>
+                上传照片
+            </button>
+</section>
+<!-- AI Model Selection -->
+<section class="flex flex-col gap-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">选择 AI 模型</h2>
+<div class="flex flex-col gap-sm">
+<!-- Model Card 1 (Active) -->
+<div class="bg-primary-fixed/30 border border-primary rounded-lg p-md flex items-center justify-between custom-shadow cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="radio_button_checked">radio_button_checked</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">通义素描</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">快速生成轻量级手绘风格</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">-1 积分</div>
+</div>
+<!-- Model Card 2 -->
+<div class="bg-surface-container-lowest border border-transparent rounded-lg p-md flex items-center justify-between custom-shadow cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">SD 素描</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">高还原度细腻铅笔质感</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">-2 积分</div>
+</div>
+<!-- Model Card 3 -->
+<div class="bg-surface-container-lowest border border-transparent rounded-lg p-md flex items-center justify-between custom-shadow cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface">MJ 素描</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">极具艺术张力的艺术表现</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">-3 积分</div>
+</div>
+<!-- Model Card 4 (Locked VIP) -->
+<div class="bg-surface-container-lowest border border-transparent rounded-lg p-md flex items-center justify-between shadow-sm opacity-60 cursor-not-allowed">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1">
+                                MJ 专业素描 
+                                <span class="text-[#D4AF37] text-[10px] border border-[#D4AF37] px-1 rounded-sm leading-tight ml-1">VIP</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">独家高阶提示词与精细度</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">VIP专属</div>
+</div>
+</div>
+</section>
+<!-- Sticker Selection Area -->
+<section class="flex flex-col gap-sm pt-sm pb-xl">
+<!-- Tabs -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm whitespace-nowrap custom-shadow">全部</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">节日</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">文字</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors">图案</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-[#D4AF37] font-label-sm text-label-sm whitespace-nowrap hover:bg-surface-container-high transition-colors border border-[#D4AF37]/30">VIP</button>
+</div>
+<!-- Sticker List -->
+<div class="flex gap-md overflow-x-auto no-scrollbar mt-2 py-1 px-1">
+<button class="w-[44px] h-[44px] rounded-lg bg-surface-container-lowest custom-shadow flex-shrink-0 flex items-center justify-center border border-primary bg-primary-fixed/10">
+<span class="material-symbols-outlined text-primary" data-icon="block">block</span>
+</button>
+<button class="w-[44px] h-[44px] rounded-lg bg-surface-container-lowest custom-shadow flex-shrink-0 flex items-center justify-center hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="favorite">favorite</span>
+</button>
+<button class="w-[44px] h-[44px] rounded-lg bg-surface-container-lowest custom-shadow flex-shrink-0 flex items-center justify-center hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="star">star</span>
+</button>
+<button class="w-[44px] h-[44px] rounded-lg bg-surface-container-lowest custom-shadow flex-shrink-0 flex items-center justify-center hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="local_cafe">local_cafe</span>
+</button>
+<button class="w-[44px] h-[44px] rounded-lg bg-surface-container-lowest custom-shadow flex-shrink-0 flex items-center justify-center hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="pets">pets</span>
+</button>
+<button class="w-[44px] h-[44px] rounded-lg bg-surface-container-lowest custom-shadow flex-shrink-0 flex items-center justify-center hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="bolt">bolt</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (Fixed above TabBar) -->
+<div class="fixed bottom-[56px] left-0 w-full bg-surface-container-lowest/90 backdrop-blur-md border-t border-outline-variant/30 p-margin flex gap-sm z-40 custom-shadow">
+<button class="flex flex-col items-center justify-center px-4 py-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="save">save</span>
+<span class="font-label-sm text-[10px] mt-1">保存</span>
+</button>
+<button class="flex flex-col items-center justify-center px-4 py-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="share">share</span>
+<span class="font-label-sm text-[10px] mt-1">分享</span>
+</button>
+<button class="flex-1 bg-gradient-to-br from-[#4A90E2] to-[#357ABD] text-white rounded-[24px] font-body-md text-body-md font-bold flex items-center justify-center shadow-md active:scale-95 transition-transform">
+            下载图纸
+        </button>
+</div>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest border-t border-outline-variant shadow-[0_-2px_8px_rgba(0,0,0,0.06)] h-[56px] pb-safe">
+<!-- Tab 1: 首页 (Inactive) -->
+<button class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-[64px] h-full">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">首页</span>
+</button>
+<!-- Tab 2: 制作 (Active) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-opacity active:scale-90 transition-transform w-[64px] h-full">
+<span class="material-symbols-outlined" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">制作</span>
+</button>
+<!-- Tab 3: 历史 (Inactive) -->
+<button class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-[64px] h-full">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-1">历史</span>
+</button>
+<!-- Tab 4: 我的 (Inactive) -->
+<button class="flex flex-col items-center justify-center text-secondary-fixed-variant hover:opacity-80 transition-opacity active:scale-90 transition-transform w-[64px] h-full">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">我的</span>
+</button>
+</nav>
+</body></html>

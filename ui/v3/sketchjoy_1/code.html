@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>趣贴 SketchJoy - 会员中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#485e7e",
+                        "on-primary-fixed": "#001c39",
+                        "primary": "#005da7",
+                        "secondary": "#496080",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#291800",
+                        "on-secondary-fixed": "#001c39",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#c1d9fe",
+                        "primary-container": "#2976c7",
+                        "outline-variant": "#c1c7d3",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#fdfcff",
+                        "on-secondary-fixed-variant": "#314867",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "on-surface": "#191c21",
+                        "tertiary-fixed": "#ffddb4",
+                        "on-primary-fixed-variant": "#004883",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f3fb",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c21",
+                        "inverse-primary": "#a4c9ff",
+                        "tertiary-container": "#a06900",
+                        "background": "#f8f9ff",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "surface-variant": "#e1e2e9",
+                        "surface-container": "#ecedf5",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-tint": "#0060ac",
+                        "inverse-on-surface": "#eff0f8",
+                        "tertiary": "#7f5300",
+                        "surface-container-highest": "#e1e2e9",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "outline": "#717783",
+                        "inverse-surface": "#2e3036",
+                        "primary-fixed": "#d4e3ff",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-surface-variant": "#414751",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e6e8ef",
+                        "surface-bright": "#f8f9ff",
+                        "surface-dim": "#d8dae1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "32px",
+                        "tabbar_height": "56px",
+                        "unit": "4px",
+                        "xl": "24px",
+                        "xs": "4px",
+                        "lg": "16px",
+                        "gutter": "12px",
+                        "sm": "8px",
+                        "md": "12px",
+                        "margin": "16px"
+                    },
+                    "fontFamily": {
+                        "number-display": ["DIN Alternate"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "number-display": ["24px", { "lineHeight": "30px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+        
+        /* Custom Gold Gradients for VIP theme */
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .border-gold {
+            border-color: #FFA500;
+        }
+        .shadow-gold {
+            box-shadow: 0 4px 12px rgba(255, 165, 0, 0.2);
+        }
+        
+        /* Pixel Art Additions */
+        .pixel-border {
+            border: 3px solid #191c21;
+            border-radius: 0 !important;
+        }
+        .pixel-shadow {
+            box-shadow: 4px 4px 0px #191c21 !important;
+        }
+        .pixel-table-border {
+            border: 2px solid #191c21;
+        }
+        .pixel-table-border th, .pixel-table-border td {
+            border: 2px solid #191c21;
+        }
+        .dither-bg {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDAiLz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBmaWxsPSIjMDAwIi8+PC9zdmc+');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pb-[120px]">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 border-b-4 border-outline-variant/30 bg-surface dark:bg-background pt-safe z-40 sticky overflow-hidden">
+<div class="absolute inset-0 dither-bg opacity-[0.03] pointer-events-none"></div>
+<div class="flex justify-between items-center w-full px-margin h-14 relative z-10">
+<button class="flex items-center justify-center p-2 -ml-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-background">会员中心</h1>
+<button class="flex items-center justify-center p-2 -mr-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">history</span>
+</button>
+</div>
+</header>
+<main class="px-margin pt-md space-y-xl">
+<!-- 1. VIP Exhibition Area -->
+<section class="h-[200px] bg-gold-gradient p-lg relative overflow-hidden flex flex-col justify-between pixel-border pixel-shadow">
+<div class="absolute -right-10 -top-10 opacity-20 transform rotate-12 pointer-events-none">
+<span class="material-symbols-outlined text-[150px] text-white">workspace_premium</span>
+</div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex items-center gap-sm">
+<div class="bg-white/20 p-2 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-white">年卡会员</h2>
+<p class="font-label-sm text-label-sm text-white/90 mt-1">2025-10-24 到期</p>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex justify-between items-end">
+<div class="text-white">
+<p class="font-body-md text-body-md opacity-90">尊享 7 大特权</p>
+<p class="font-label-sm text-label-sm opacity-75 mt-xs">已陪伴 SketchJoy 128 天</p>
+</div>
+<button class="bg-white text-[#FFA500] font-body-md text-body-md font-bold py-2 px-lg active:scale-95 transition-transform pixel-border shadow-[2px_2px_0_#191c21]">
+                    立即续费
+                </button>
+</div>
+</section>
+<!-- 3. Package Purchase Area -->
+<section>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-md">选择套餐</h3>
+<div class="flex gap-gutter overflow-x-auto snap-x pb-sm -mx-margin px-margin hide-scrollbar">
+<!-- Monthly Card -->
+<div class="snap-start min-w-[140px] flex-shrink-0 h-[100px] bg-surface-container-lowest p-md flex flex-col justify-center items-center relative pixel-border">
+<p class="font-body-md text-body-md text-on-surface font-semibold">连续包月</p>
+<div class="flex items-baseline mt-xs">
+<span class="font-label-sm text-label-sm text-primary">¥</span>
+<span class="font-number-display text-number-display text-primary mx-xs">19</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs line-through">¥30</p>
+</div>
+<!-- Quarterly Card -->
+<div class="snap-start min-w-[140px] flex-shrink-0 h-[100px] bg-surface-container-lowest p-md flex flex-col justify-center items-center relative pixel-border">
+<div class="absolute -top-3 right-[-10px] bg-primary text-white font-label-sm text-[10px] px-2 py-0.5 z-10 pixel-border border-[2px]">推荐</div>
+<p class="font-body-md text-body-md text-on-surface font-semibold">连续包季</p>
+<div class="flex items-baseline mt-xs">
+<span class="font-label-sm text-label-sm text-primary">¥</span>
+<span class="font-number-display text-number-display text-primary mx-xs">49</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs line-through">¥90</p>
+</div>
+<!-- Annual Card (Selected) -->
+<div class="snap-start min-w-[140px] flex-shrink-0 h-[100px] bg-[#FFF9E6] p-md flex flex-col justify-center items-center relative pixel-border border-[#FFA500] shadow-[3px_3px_0_#FFA500]">
+<div class="absolute top-0 right-0 bg-[#FFA500] text-white font-label-sm text-[10px] px-2 py-0.5">最划算</div>
+<p class="font-body-md text-body-md text-[#B27300] font-bold">年卡会员</p>
+<div class="flex items-baseline mt-xs">
+<span class="font-label-sm text-label-sm text-[#FFA500]">¥</span>
+<span class="font-number-display text-number-display text-[#FFA500] mx-xs">169</span>
+</div>
+<p class="font-label-sm text-label-sm text-[#B27300]/60 mt-xs">¥0.46/天</p>
+</div>
+</div>
+</section>
+<!-- 2. Benefits Comparison Card -->
+<section>
+<div class="bg-surface-container-lowest overflow-hidden">
+<div class="p-md bg-surface-container-low border-b-2 border-on-surface text-center pixel-table-border border-b-0">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface">特权对比</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[400px] pixel-table-border">
+<thead>
+<tr class="bg-surface">
+<th class="p-sm font-label-sm text-label-sm text-on-surface-variant w-[25%] font-medium">权益</th>
+<th class="p-sm font-label-sm text-label-sm text-on-surface-variant w-[25%] text-center font-medium">普通用户</th>
+<th class="p-sm font-label-sm text-label-sm text-on-surface-variant w-[25%] text-center font-medium">月/季卡</th>
+<th class="p-sm font-label-sm text-label-sm text-[#FFA500] w-[25%] text-center font-bold bg-[#FFF9E6]/50">年卡</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-on-surface-variant">每日免费次数</td>
+<td class="p-sm text-center">5次</td>
+<td class="p-sm text-center font-semibold text-primary">无限</td>
+<td class="p-sm text-center font-bold text-[#FFA500] bg-[#FFF9E6]/30">无限</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-on-surface-variant">积分赠送</td>
+<td class="p-sm text-center flex justify-center items-center h-[40px]">
+<svg class="text-outline" fill="currentColor" height="14" viewbox="0 0 16 16" width="14">
+<path d="M4 4H6V6H8V8H10V6H12V4H14V6H12V8H10V10H12V12H14V14H12V12H10V10H8V12H6V14H4V12H6V10H8V8H6V6H4V4Z"></path>
+</svg>
+</td>
+<td class="p-sm text-center text-primary">每月 500</td>
+<td class="p-sm text-center font-bold text-[#FFA500] bg-[#FFF9E6]/30">每月 1000</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-on-surface-variant">专属模型</td>
+<td class="p-sm text-center flex justify-center items-center h-[40px]">
+<svg class="text-outline" fill="currentColor" height="14" viewbox="0 0 16 16" width="14">
+<path d="M4 4H6V6H8V8H10V6H12V4H14V6H12V8H10V10H12V12H14V14H12V12H10V10H8V12H6V14H4V12H6V10H8V8H6V6H4V4Z"></path>
+</svg>
+</td>
+<td class="p-sm text-center">
+<div class="flex justify-center items-center w-full">
+<svg class="text-primary" fill="currentColor" height="16" viewbox="0 0 16 16" width="16">
+<path d="M6 10L4 8H2V10H4V12H6V14H8V12H10V10H12V8H14V6H12V8H10V10H8V12H6V10Z"></path>
+</svg>
+</div>
+</td>
+<td class="p-sm text-center bg-[#FFF9E6]/30">
+<div class="flex justify-center items-center w-full">
+<svg class="text-[#FFA500]" fill="currentColor" height="16" viewbox="0 0 16 16" width="16">
+<path d="M6 10L4 8H2V10H4V12H6V14H8V12H10V10H12V8H14V6H12V8H10V10H8V12H6V10Z"></path>
+</svg>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-on-surface-variant">专属贴纸</td>
+<td class="p-sm text-center">基础款</td>
+<td class="p-sm text-center">全部可用</td>
+<td class="p-sm text-center font-bold text-[#FFA500] bg-[#FFF9E6]/30">抢先体验</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-sm text-on-surface-variant">无广告</td>
+<td class="p-sm text-center flex justify-center items-center h-[40px]">
+<svg class="text-outline" fill="currentColor" height="14" viewbox="0 0 16 16" width="14">
+<path d="M4 4H6V6H8V8H10V6H12V4H14V6H12V8H10V10H12V12H14V14H12V12H10V10H8V12H6V14H4V12H6V10H8V8H6V6H4V4Z"></path>
+</svg>
+</td>
+<td class="p-sm text-center">
+<div class="flex justify-center items-center w-full">
+<svg class="text-primary" fill="currentColor" height="16" viewbox="0 0 16 16" width="16">
+<path d="M6 10L4 8H2V10H4V12H6V14H8V12H10V10H12V8H14V6H12V8H10V10H8V12H6V10Z"></path>
+</svg>
+</div>
+</td>
+<td class="p-sm text-center bg-[#FFF9E6]/30">
+<div class="flex justify-center items-center w-full">
+<svg class="text-[#FFA500]" fill="currentColor" height="16" viewbox="0 0 16 16" width="16">
+<path d="M6 10L4 8H2V10H4V12H6V14H8V12H10V10H12V8H14V6H12V8H10V10H8V12H6V10Z"></path>
+</svg>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 4. FAQ Area -->
+<section class="pb-xl">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-md">常见问题</h3>
+<div class="bg-surface-container-lowest shadow-[0_2px_8px_rgba(0,0,0,0.06)] divide-y divide-outline-variant/20 pixel-border">
+<details class="group">
+<summary class="flex justify-between items-center font-body-md text-body-md font-medium cursor-pointer list-none p-md text-on-surface">
+                        如何成为 VIP？
+                        <span class="material-symbols-outlined transition group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<div class="text-on-surface-variant font-body-md text-body-md p-md pt-0 animate-fade-in-down">
+                        选择上方适合您的套餐，点击底部“立即开通”按钮完成支付即可成为会员。
+                    </div>
+</details>
+<details class="group">
+<summary class="flex justify-between items-center font-body-md text-body-md font-medium cursor-pointer list-none p-md text-on-surface">
+                        积分会过期吗？
+                        <span class="material-symbols-outlined transition group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<div class="text-on-surface-variant font-body-md text-body-md p-md pt-0">
+                        会员赠送积分当年有效，次年1月1日自动清零，请及时使用。
+                    </div>
+</details>
+<details class="group">
+<summary class="flex justify-between items-center font-body-md text-body-md font-medium cursor-pointer list-none p-md text-on-surface">
+                        可以退款吗？
+                        <span class="material-symbols-outlined transition group-open:rotate-180 text-on-surface-variant">expand_more</span>
+</summary>
+<div class="text-on-surface-variant font-body-md text-body-md p-md pt-0">
+                        虚拟商品一经售出，不支持退款，请确认后购买。
+                    </div>
+</details>
+</div>
+</section>
+</main>
+<!-- 5. Bottom Action Bar (Purchase) -->
+<div class="fixed bottom-[56px] left-0 right-0 bg-surface-container-lowest border-t-4 border-on-surface p-md flex justify-between items-center z-40 pb-[calc(env(safe-area-inset-bottom)+12px)] md:hidden">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">应付金额</span>
+<div class="flex items-baseline">
+<span class="font-label-sm text-label-sm text-[#FFA500]">¥</span>
+<span class="font-number-display text-number-display text-[#FFA500] font-bold">169</span>
+</div>
+</div>
+<button class="bg-gold-gradient text-white font-body-lg text-body-lg font-bold w-[160px] h-[44px] flex items-center justify-center active:scale-95 transition-transform pixel-border pixel-shadow">
+            立即开通
+        </button>
+</div>
+<!-- 6. BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center bg-surface-container-lowest px-4 pb-safe border-t border-outline-variant/50 z-50 h-[56px] md:hidden">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low active:scale-90 duration-200 ease-in-out w-full h-full">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">首页</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low active:scale-90 duration-200 ease-in-out w-full h-full">
+<span class="material-symbols-outlined">draw</span>
+<span class="font-label-sm text-label-sm mt-1">制作</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-on-secondary-container hover:bg-surface-container-low active:scale-90 duration-200 ease-in-out w-full h-full">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-sm text-label-sm mt-1">广场</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low active:scale-90 duration-200 ease-in-out w-full h-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-1 text-primary dark:text-primary-fixed-dim">我的</span>
+</button>
+</nav>
+</body></html>

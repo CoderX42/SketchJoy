@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SketchJoy - 我的</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f2f3fb",
+                      "background": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#314867",
+                      "secondary-fixed-dim": "#b1c8ed",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191c21",
+                      "outline": "#717783",
+                      "tertiary-fixed-dim": "#ffb953",
+                      "on-secondary-container": "#485e7e",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e1e2e9",
+                      "outline-variant": "#c1c7d3",
+                      "inverse-primary": "#a4c9ff",
+                      "surface-variant": "#e1e2e9",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed-variant": "#633f00",
+                      "primary-container": "#2976c7",
+                      "primary-fixed": "#d4e3ff",
+                      "inverse-surface": "#2e3036",
+                      "tertiary": "#7f5300",
+                      "surface-dim": "#d8dae1",
+                      "secondary-fixed": "#d4e3ff",
+                      "on-secondary-fixed": "#001c39",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#ffddb4",
+                      "on-primary-container": "#fdfcff",
+                      "on-surface-variant": "#414751",
+                      "inverse-on-surface": "#eff0f8",
+                      "surface-container-high": "#e6e8ef",
+                      "secondary-container": "#c1d9fe",
+                      "primary-fixed-dim": "#a4c9ff",
+                      "on-error": "#ffffff",
+                      "secondary": "#496080",
+                      "on-primary-fixed-variant": "#004883",
+                      "primary": "#005da7",
+                      "surface-tint": "#0060ac",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#291800",
+                      "on-primary-fixed": "#001c39",
+                      "surface-container": "#ecedf5",
+                      "surface": "#f8f9ff",
+                      "on-tertiary-container": "#fffbff",
+                      "on-background": "#191c21",
+                      "tertiary-container": "#a06900",
+                      "surface-bright": "#f8f9ff",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "md": "12px",
+                      "unit": "4px",
+                      "xxl": "32px",
+                      "lg": "16px",
+                      "margin": "16px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "xl": "24px",
+                      "tabbar_height": "56px"
+              },
+              "fontFamily": {
+                      "body-lg": ["'VT323'", "monospace"],
+                      "label-sm": ["'VT323'", "monospace"],
+                      "headline-lg": ["'VT323'", "monospace"],
+                      "body-md": ["'VT323'", "monospace"],
+                      "headline-md": ["'VT323'", "monospace"],
+                      "number-display": ["'VT323'", "monospace"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["16px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "36px", "fontWeight": "400"}],
+                      "body-md": ["18px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["26px", {"lineHeight": "30px", "fontWeight": "400"}],
+                      "number-display": ["32px", {"lineHeight": "36px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Base styles to ensure consistency */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar hiding for cleaner look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .dithered-bg {
+            background-color: #005da7;
+            background-image: radial-gradient(#a4c9ff 1.5px, transparent 1.5px), radial-gradient(#a4c9ff 1.5px, transparent 1.5px);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+        }
+        
+        .pixelated {
+            image-rendering: pixelated;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen text-on-surface font-body-lg">
+<!-- TopAppBar Shared Component -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-low docked full-width top-0 h-[44px] flex items-center justify-between px-margin w-full sticky z-40 border-b-2 border-outline-variant">
+<div class="flex items-center justify-center w-8 h-8 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-none active:scale-95 transition-transform cursor-pointer border-2 border-transparent hover:border-outline">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">menu</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim flex-1 text-center tracking-widest uppercase">SketchJoy</div>
+<div class="flex items-center justify-center w-8 h-8 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-none active:scale-95 transition-transform cursor-pointer border-2 border-transparent hover:border-outline">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">notifications</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="px-margin pt-md pb-[80px] max-w-2xl mx-auto space-y-md">
+<!-- User Information Card -->
+<section class="bg-surface-container-lowest rounded-none border-2 border-outline shadow-[4px_4px_0px_rgba(113,119,131,0.5)] p-lg flex items-center relative overflow-hidden group cursor-pointer active:translate-y-1 active:shadow-none transition-all">
+<!-- Subtle background accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 -z-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0,93,167,0.1) 5px, rgba(0,93,167,0.1) 10px);"></div>
+<div class="w-[64px] h-[64px] rounded-none overflow-hidden mr-md shrink-0 border-2 border-outline bg-surface-variant z-10">
+<img alt="Pixel Art User Avatar" class="w-full h-full object-cover pixelated" data-alt="A pixel-art style character portrait, retro 8-bit or 16-bit video game style, colorful and clear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmJHfTzlndZ1XN5T4rbDIu6zGxT5fc2aLLhnhoWFgGVNrSTaJVVVrnE_31gUgCvcSQGNqEb47sJwXCtAkONY_kZGv66LwpdWbTkKnu2q7x5aY70hl_H7g5soYulHQYz5WPVMW9Ug2Y-0Fkt9BISaMFwTkot9OwjKg3IFMeaOC2aOqlO6D4ujxNfMOaMgLxxnQUKuKdrtGCpjob2cOFWu9FxRfbwaT3sPfnrOe_i3ZeinE1G9paf4E1TQjMyoLHi3iQAOTD04SGlF-U" style="filter: contrast(1.2) saturate(1.5);"/>
+</div>
+<div class="flex-1 z-10">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-unit uppercase tracking-wide">Momo Designer</h2>
+<div class="inline-flex items-center px-2 py-1 rounded-none border-2 border-tertiary bg-tertiary-fixed font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined icon-fill text-[14px] mr-1 pixelated">workspace_premium</span>
+                    年卡会员
+                </div>
+</div>
+<span class="material-symbols-outlined text-outline z-10 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</section>
+<!-- Bento Grid Layout for Assets & Actions -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Points Card -->
+<section class="bg-surface-container-lowest rounded-none border-2 border-outline shadow-[4px_4px_0px_rgba(113,119,131,0.5)] p-lg flex items-center justify-between hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_rgba(113,119,131,0.5)] transition-all">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-none border-2 border-tertiary bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined icon-fill text-tertiary text-[28px] pixelated">toll</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-outline mb-unit uppercase">创作积分</div>
+<div class="font-number-display text-number-display text-on-surface leading-none">50</div>
+</div>
+</div>
+<div class="flex flex-col gap-sm shrink-0">
+<button class="px-xl py-2 rounded-none border-2 border-primary bg-primary text-on-primary font-label-sm text-label-sm font-semibold active:translate-y-1 active:shadow-none transition-all shadow-[2px_2px_0px_rgba(0,0,0,0.3)] uppercase">充值</button>
+<button class="px-xl py-1.5 rounded-none border-2 border-outline text-secondary font-label-sm text-label-sm active:translate-y-1 active:shadow-none transition-all shadow-[2px_2px_0px_rgba(0,0,0,0.1)] bg-surface-container-lowest uppercase">记录</button>
+</div>
+</section>
+<!-- Invite Friends Card -->
+<section class="bg-surface-container-lowest rounded-none border-2 border-outline shadow-[4px_4px_0px_rgba(113,119,131,0.5)] p-lg flex items-center justify-between relative overflow-hidden hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_rgba(113,119,131,0.5)] transition-all">
+<div class="absolute -right-4 -bottom-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[100px] icon-fill text-primary pixelated">featured_seasonal_and_gifts</span>
+</div>
+<div class="flex items-center gap-md z-10">
+<div class="w-12 h-12 rounded-none border-2 border-primary bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined icon-fill text-primary text-[28px] pixelated">featured_seasonal_and_gifts</span>
+</div>
+<div>
+<div class="font-body-md text-body-md font-bold text-on-surface mb-unit uppercase">邀请好友</div>
+<div class="font-label-sm text-label-sm text-outline">得免费创作积分</div>
+</div>
+</div>
+<button class="px-lg py-2 rounded-none border-2 border-primary-container bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold active:translate-y-1 active:shadow-none transition-all shadow-[2px_2px_0px_rgba(0,0,0,0.3)] z-10 uppercase">立即邀请</button>
+</section>
+</div>
+<!-- VIP Center Entry Card -->
+<section class="rounded-none border-4 border-primary shadow-[6px_6px_0px_rgba(0,93,167,0.4)] p-lg flex items-center justify-between relative overflow-hidden cursor-pointer active:translate-y-1 active:shadow-[2px_2px_0px_rgba(0,93,167,0.4)] transition-all dithered-bg">
+<!-- Decorative glass flare removed for retro vibe -->
+<div class="flex items-center gap-md z-10">
+<div class="w-12 h-12 rounded-none bg-surface-container-lowest flex items-center justify-center shrink-0 border-2 border-primary shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
+<span class="material-symbols-outlined icon-fill text-primary text-[28px] pixelated">stars</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-primary mb-unit flex items-center gap-sm uppercase tracking-wide bg-primary/80 px-2 py-1 inline-flex">
+                        会员中心
+                        <span class="px-1.5 py-0.5 rounded-none bg-tertiary font-label-sm text-on-tertiary text-[12px] uppercase tracking-wider border border-white/20 ml-2">Pro</span>
+</div>
+<div class="font-label-sm text-label-sm text-on-primary bg-primary/80 px-2 py-1 mt-1 inline-block">解锁无限生成次数及专属特权</div>
+</div>
+</div>
+<button class="px-lg py-2 rounded-none border-2 border-surface-container-lowest bg-surface-container-lowest text-primary font-label-sm text-label-sm font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.3)] active:translate-y-1 active:shadow-none transition-all z-10 shrink-0 uppercase">立即开通</button>
+</section>
+<!-- Function Menu List -->
+<section class="bg-surface-container-lowest rounded-none border-2 border-outline shadow-[4px_4px_0px_rgba(113,119,131,0.5)] overflow-hidden">
+<nav class="flex flex-col">
+<!-- Menu Item 1 -->
+<a class="flex items-center justify-between p-lg border-b-2 border-outline hover:bg-surface-container-low active:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-md">
+<img alt="history icon" class="w-6 h-6 object-cover pixelated" data-alt="A small 16x16 pixel art clock or scroll icon, clear on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwzrnIQURAzStrdBfLmbnZn4LqC8u-MpC_ePAgPDW9eFGtC-xMFNFkMuws9EE9AejrGGXVLmKJNThATxpo9XIvEBdxYDi_hETyzWMlP3v0JawaiDVonsqk3zCLNxFO3LHcOy7DQtPKNhG1fTdm5Esd8NfsmSTrI_HeAvTPqFz_p8JTYIHn4cXvfbi4D_YjP0yLzNQaPLTXPPkqOK53cw3tfJSg2p26UhJo6lSq0B-9ijerNt5rYpQdmC1pIq__1YKfM2OE8u6sLP8x" style="filter: grayscale(100%) contrast(2);"/>
+<span class="font-body-md text-body-md text-on-surface font-medium uppercase">生成记录</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<!-- Menu Item 2 -->
+<a class="flex items-center justify-between p-lg border-b-2 border-outline hover:bg-surface-container-low active:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-md">
+<img alt="feedback icon" class="w-6 h-6 object-cover pixelated" data-alt="A small 16x16 pixel art speech bubble icon, clear on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_oHGirLqYFaly9mTQWP3T4cc8A6Z9fwTKmkfJvITDj76MEsBiROgeDqgekCHHBS_8fQMHT-kZvLKTQZg9ANwQ9zwz1qZI3gRZXpBjUYLCD4oJoUhRzRgVoznPEH0pNlKJT5Y5symTAGpA5co8mPEOppaenR1YFecfrUGaOQoHD14ID2b-ovedONOlVfukvkmQr8w5dj_Bgmkd30Bqea6a4pHUGyTuMdAKfQfZMrXm0-sjUzAyusHzyDQoK-SVUGE2JW9M1i11PRBM" style="filter: grayscale(100%) contrast(2);"/>
+<span class="font-body-md text-body-md text-on-surface font-medium uppercase">反馈建议</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="font-label-sm text-label-sm text-outline">期待您的反馈</span>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</a>
+<!-- Menu Item 3 -->
+<a class="flex items-center justify-between p-lg border-b-2 border-outline hover:bg-surface-container-low active:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-md">
+<img alt="help icon" class="w-6 h-6 object-cover pixelated" data-alt="A small 16x16 pixel art question mark icon, clear on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBDOs1eg4mMzLTFj31JUoDnhT786xxbnVs2G86o1ad8rQsTWB4r0bw_sfag4pL-XM45hh05Yfcn_9Qn9K1tqMsFe89JxxEaQoBVMJthmmFqERj7fjOPOXsjAeelMSAy2uirs62wyAR-K5AXLyfdAFJ_uOrKCYHMhTw9PTbNcApqPK0BoJ32dVAu3KeO_-H00Me5JDutzGECZIjGMolAR2ymnmAd4C8RcYK_dOIMg0O1Ttzs8vyNCKPO2gVauqIiCTodcLQi7dE-rWC" style="filter: grayscale(100%) contrast(2);"/>
+<span class="font-body-md text-body-md text-on-surface font-medium uppercase">帮助中心</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<!-- Menu Item 4 -->
+<a class="flex items-center justify-between p-lg border-b-2 border-outline hover:bg-surface-container-low active:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-md">
+<img alt="about icon" class="w-6 h-6 object-cover pixelated" data-alt="A small 16x16 pixel art info sign icon, clear on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqn16zoCRVb8HgnOVaVBmvnVzcwvqEBToZ1xz0hJA7oLyr_Km0I1nq0p-6ATKWvC2E26tSGkKWR2jR52ctm_i9R4PLgiipTPDAy9TZqQ4aKYW-5VZgSvbAhwA6YNxRcVlFFFdY-lvq39YIxDXsa1hTg_jd4ErgSVx22f7F6oAbXk_FY77jRhpkgPI-W6rhzqdZ0DYpWUZVJRT8XCi789-E0RP6Si-raKw3knMKRfyHwRte2zlWOWOpLjQZBFzrSfwVWF1D8fCEfAhG" style="filter: grayscale(100%) contrast(2);"/>
+<span class="font-body-md text-body-md text-on-surface font-medium uppercase">关于我们</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<!-- Menu Item 5 -->
+<a class="flex items-center justify-between p-lg hover:bg-surface-container-low active:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-md">
+<img alt="settings icon" class="w-6 h-6 object-cover pixelated" data-alt="A small 16x16 pixel art gear icon, clear on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDySbwVMm_LI3IoKnjKMqZbWbDkzMxHXWSmRmn2dN_bfjj9VKu89P2r4zjnjqQAcJafF4LcPgVO9UpJXWQ1QxQiFcY2V-4ktpKGSlJe0CZqVBPQ6LuoKhnyhaTth-pwrOgFtyXMElThqWkfVbJuT_uDg_rwTro5_2MbqcgCo69uqyvbrcewF9VwfphF0B018rrVjy0K2WACSxtEZDuIOnQlMdUM_Av7DtJH3fgmtbKlBgE35rcIfW5ocs4hMz2SDdog1HBwXVLQQ-bc" style="filter: grayscale(100%) contrast(2);"/>
+<span class="font-body-md text-body-md text-on-surface font-medium uppercase">设置</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</nav>
+</section>
+</main>
+<!-- BottomNavBar Shared Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface-container-lowest dark:bg-surface-container-low pb-safe docked h-[64px] shadow-[0_-4px_0px_rgba(113,119,131,0.2)] border-t-2 border-outline md:hidden">
+<!-- Tab 1: 首页 -->
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant dark:text-outline font-label-sm text-label-sm hover:opacity-80 transition-opacity active:scale-90 transition-transform w-full h-full border-r-2 border-outline-variant" href="#">
+<span class="material-symbols-outlined mb-xs text-[24px] pixelated">home</span>
+<span class="uppercase">首页</span>
+</a>
+<!-- Tab 2: 制作 -->
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant dark:text-outline font-label-sm text-label-sm hover:opacity-80 transition-opacity active:scale-90 transition-transform w-full h-full border-r-2 border-outline-variant" href="#">
+<span class="material-symbols-outlined mb-xs text-[24px] pixelated">auto_awesome</span>
+<span class="uppercase">制作</span>
+</a>
+<!-- Tab 3: 历史 -->
+<a class="flex flex-col items-center justify-center text-secondary-fixed-variant dark:text-outline font-label-sm text-label-sm hover:opacity-80 transition-opacity active:scale-90 transition-transform w-full h-full border-r-2 border-outline-variant" href="#">
+<span class="material-symbols-outlined mb-xs text-[24px] pixelated">assignment</span>
+<span class="uppercase">历史</span>
+</a>
+<!-- Tab 4: 我的 (Active State Applied based on logic constraint) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold font-label-sm text-label-sm hover:opacity-80 transition-opacity active:scale-90 transition-transform w-full h-full bg-primary/10" href="#">
+<span class="material-symbols-outlined icon-fill mb-xs text-[24px] pixelated">person</span>
+<span class="uppercase">我的</span>
+</a>
+</nav>
+</body></html>
