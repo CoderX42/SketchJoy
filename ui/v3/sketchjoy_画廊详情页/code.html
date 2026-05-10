@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SketchJoy - Artwork Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddb4",
+                        "outline": "#717783",
+                        "surface-dim": "#d8dae1",
+                        "on-secondary-fixed-variant": "#314867",
+                        "on-primary-container": "#fdfcff",
+                        "surface-container-low": "#f2f3fb",
+                        "secondary": "#496080",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface": "#191c21",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "tertiary-fixed-dim": "#ffb953",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "inverse-on-surface": "#eff0f8",
+                        "primary-fixed": "#d4e3ff",
+                        "primary": "#005da7",
+                        "surface-bright": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#a4c9ff",
+                        "on-background": "#191c21",
+                        "on-tertiary-fixed": "#291800",
+                        "on-secondary-fixed": "#001c39",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#a06900",
+                        "surface-container-high": "#e6e8ef",
+                        "surface-variant": "#e1e2e9",
+                        "surface-container": "#ecedf5",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#485e7e",
+                        "primary-container": "#2976c7",
+                        "surface-container-highest": "#e1e2e9",
+                        "outline-variant": "#c1c7d3",
+                        "surface-tint": "#0060ac",
+                        "on-primary-fixed": "#001c39",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#7f5300",
+                        "on-primary-fixed-variant": "#004883",
+                        "inverse-surface": "#2e3036",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b1c8ed",
+                        "secondary-container": "#c1d9fe",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#414751",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "tabbar_height": "56px",
+                        "xl": "24px",
+                        "lg": "16px",
+                        "gutter": "12px",
+                        "md": "12px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin": "16px",
+                        "xxl": "32px"
+                    },
+                    "fontFamily": {
+                        "number-display": ["DIN Alternate"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "number-display": ["24px", { "lineHeight": "30px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff; /* surface */
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased bg-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex justify-between items-center px-margin h-tabbar_height transition-transform duration-200">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary truncate px-4">
+<!-- Title intentionally suppressed to prioritize canvas on detail view -->
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-95 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[calc(56px+16px)] pb-xxl px-margin max-w-2xl mx-auto flex flex-col gap-lg">
+<!-- Artwork Card -->
+<div class="bg-surface-container-lowest rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] p-1 border border-surface-variant overflow-hidden">
+<img alt="Artwork Sketch" class="w-full aspect-[4/5] object-cover rounded-[12px] bg-surface-container" data-alt="A beautiful, expressive digital sketch of a romantic scene featuring a couple holding hands under a stylized, starry night sky. The artwork is executed in an effortless, hand-drawn aesthetic with sweeping, fluid linework and soft, airy pastel shading. Set against a clean, minimal light-mode UI background, the illustration feels fresh, tactile, and collectible, utilizing a harmonious color palette of gentle blues, soft whites, and warm glowing accents that pop beautifully within a modern, heavy-whitespace container." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqQmubqf59wRxaTBZ2IdShbLEySL1gRY2F3N0d0ZXfD2WuX6BCkFm2JtkkIfysdgAAKxLUvKhIA9-LNLfFFdUB0XfZtM38kIGq0NigMPlBRhgaGYf7pctJe81H9UA7hmc9o6whbxvbnH-N-HCnWsWKLkQhNwf6NTRBrgenAdMnWAuBUqxxOuzsN6CJqOGEnYrAx9M0rG1vplLQxfK2F7PwqhKdPqJQu6IMTvWv437SO_Yv4WcIirX4J0Tw74TXgJPv4B2PngWsf2SZ"/>
+</div>
+<!-- User Info & Follow -->
+<div class="flex items-center justify-between px-xs">
+<div class="flex items-center gap-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a youthful, creative individual smiling softly, depicted with a bright, airy lighting setup. The image serves as a user avatar within a modern minimalist design system, characterized by a clean, light-mode aesthetic. The photography is crisp, with a soft depth of field that keeps the focus entirely on the subject, exuding an approachable, Gen-Z friendly vibe that matches a platform focused on effortless creativity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBihQYW3O0n0IbzJOjZ1qqQPauAadd4KX3_Pz6ReVh2GpyfbYp6BNM4miB14OJs0EiGgBx1yzfcFaut-AjgrQhK1a0C3cFBGhOjsHFMRKcc1w_ThoomZ8BJlu1t5Q29_XRcF1XufKUkAfXgIQA5aXWt_qowxTwK98qcdFB-eYspKFIYQW6Lw34OPZaT4dEv3UG0IYn9G-fQFW7zvGeTkid-AqqYx5X2khjoVGCFIiCzRezrLcjNcTXxr4o6DZ1MIixczbxhsdti1_-3"/>
+<div class="flex flex-col">
+<span class="font-body-lg font-bold text-on-surface">Luna Sketches</span>
+<span class="font-label-sm text-label-sm text-outline">2 hours ago</span>
+</div>
+</div>
+<button class="px-5 py-1.5 rounded-full border border-primary text-primary font-label-sm text-label-sm font-bold hover:bg-primary-fixed active:scale-95 transition-all">
+                关注
+            </button>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-sm px-xs">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface leading-tight">
+                星空下的漫步
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                尝试了新的笔刷组合，呈现出一种轻盈浪漫的质感。这幅画记录了上周末晚上的心情，希望大家喜欢这种毫不费力的随性涂鸦风格。
+            </p>
+<div class="flex flex-wrap gap-sm mt-xs">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-bold">
+                    #情侣
+                </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-bold">
+                    #浪漫
+                </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                    #治愈系
+                </span>
+</div>
+</div>
+<!-- Interaction Bar (Glassmorphic touch) -->
+<div class="sticky bottom-6 z-40 mt-md bg-surface-container-lowest/80 backdrop-blur-md rounded-[24px] shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-surface-variant p-2 flex items-center justify-between">
+<div class="flex items-center gap-4 px-2">
+<button class="flex items-center justify-center text-outline hover:text-error transition-colors w-10 h-10 rounded-full hover:bg-surface-container active:scale-90">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<button class="flex items-center justify-center text-outline hover:text-primary transition-colors w-10 h-10 rounded-full hover:bg-surface-container active:scale-90">
+<span class="material-symbols-outlined" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+</button>
+<button class="flex items-center justify-center text-outline hover:text-tertiary-fixed-dim transition-colors w-10 h-10 rounded-full hover:bg-surface-container active:scale-90">
+<span class="material-symbols-outlined" data-icon="star_outline">star_outline</span>
+</button>
+<button class="flex items-center justify-center text-outline hover:text-on-surface transition-colors w-10 h-10 rounded-full hover:bg-surface-container active:scale-90">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+<button class="h-10 px-6 rounded-full bg-[linear-gradient(135deg,#4A90E2,#357ABD)] text-white font-body-md font-bold flex items-center gap-xs shadow-[0_4px_12px_rgba(74,144,226,0.3)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="magic_button">magic_button</span>
+                抄作业
+            </button>
+</div>
+<!-- Comments Section -->
+<div class="mt-lg flex flex-col gap-lg px-xs">
+<h2 class="font-body-lg text-body-lg font-bold text-on-surface">共 12 条评论</h2>
+<div class="flex flex-col gap-6">
+<!-- Comment 1 -->
+<div class="flex gap-md">
+<img alt="Commenter Avatar" class="w-10 h-10 rounded-full object-cover flex-shrink-0" data-alt="A bright, cheerful headshot of a young person styled for a profile avatar. The lighting is soft and flat, adhering to a high-key, modern minimalist aesthetic that perfectly fits within a clean, whitespace-heavy digital UI. The colors are natural but slightly vibrant to convey an energetic, approachable Gen-Z brand personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnShdoy3vL0Ug3jADCQ4YoZKSL68t9DpCyH4GFdz8avP4_hngFIWoRo0FN2Y4Ub7KJr4ERLMxywHz_OdqRkNiLzS0fQWJ5RTsIIXR8s_OVeeIGwuR7DPPNSLd5_sGr4BwyZSJxrDeiSH-GHNXL0RW-e2YtSSOo6Es13R6PmFKzvH-HnJrhhHmKkKtlNNZS7BS8iQDj5OU8XhC7O3a4Qa7FwM9blGweYiEECXb0G_WWvLjeqy5PVeAg7KL5uLqwH0exPW3H9d37mw-a"/>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm font-bold text-outline">ArtLover99</span>
+<div class="flex items-center gap-xs text-outline text-label-sm cursor-pointer hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+                                24
+                            </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-xs">太棒了！这个光影绝了，想要原图做壁纸。</p>
+<span class="font-label-sm text-label-sm text-outline mt-xs">1小时前</span>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="flex gap-md">
+<img alt="Commenter Avatar" class="w-10 h-10 rounded-full object-cover flex-shrink-0" data-alt="A stylish, closely cropped portrait of an individual looking directly at the camera. The image has a soft, airy quality with a very light background, designed specifically as a rounded UI avatar for a creative digital platform. The aesthetic is clean, modern, and perfectly suited for a light-mode layout that emphasizes minimal distractions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_KPqGoqr_xquEIvnf406bEoVfo1BMM4j9UTFG9I5ufpiVBEGpueVPueQGmC205Ax-Z610OtVie5hLVqvcPUI5N2BHuW7zA1Crbes5NjRiSmi2xoimmAzSDvoCR8EX52rW4VCt615IPTkblIWPf8MurO6uTIFyK7z6whOETp5p12_xgGfq4cpb-n8mfk-mpRuPYfrzgpzpj-wUN7klaP2Unt3Lcu8zT-P1Tm95cMQrq8ChvFGV_OWcHW162Vlzi4ewcsfPm0zVIh83"/>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm font-bold text-outline">DoodleMaster</span>
+<div class="flex items-center gap-xs text-outline text-label-sm cursor-pointer hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="favorite">favorite</span>
+                                8
+                            </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-xs">请问头发的高光是用哪支笔刷画的呀？</p>
+<!-- Reply block -->
+<div class="mt-sm bg-surface-container-low p-sm rounded-lg flex flex-col gap-xs border border-surface-variant">
+<div class="font-body-md text-body-md text-on-surface">
+<span class="font-bold text-primary">Luna Sketches (作者):</span> 
+                                是基础包里的 'Soft Marker'，稍微调低了透明度哦～
+                            </div>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-xs">2小时前</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

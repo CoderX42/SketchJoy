@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>趣贴 SketchJoy - AI 素描杯贴</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005da7",
+            "primary-fixed": "#d4e3ff",
+            "primary-container": "#2976c7",
+            "secondary": "#496080",
+            "secondary-fixed": "#d4e3ff",
+            "secondary-container": "#c1d9fe",
+            "tertiary": "#7f5300",
+            "tertiary-fixed": "#ffddb4",
+            "surface": "#f8f9ff",
+            "surface-container": "#ecedf5",
+            "surface-container-low": "#f2f3fb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e6e8ef",
+            "on-primary": "#ffffff",
+            "on-surface": "#191c21",
+            "on-surface-variant": "#414751",
+            "outline": "#717783",
+            "outline-variant": "#c1c7d3",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#ffb953",
+          },
+          spacing: {
+            "tabbar_height": "56px",
+          },
+          fontFamily: {
+            "display": ["DIN Alternate"],
+            "body": ["Plus Jakarta Sans"],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8f9ff;
+      min-height: 100dvh;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pixel-border {
+      box-shadow: 4px 4px 0 #005da7;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- App Container -->
+<div id="app" class="max-w-lg mx-auto min-h-screen">
+
+  <!-- ========== 首页 ========== -->
+  <div id="page-home" class="page">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4A90E2] to-[#357ABD] flex items-center justify-center shadow-md">
+          <span class="text-white font-bold text-lg">S</span>
+        </div>
+        <span class="font-bold text-lg text-primary">趣贴</span>
+      </div>
+      <div class="flex items-center gap-2 bg-tertiary-fixed px-3 py-1.5 rounded-full">
+        <span class="material-symbols-outlined text-tertiary icon-fill text-sm">workspace_premium</span>
+        <span class="font-display text-sm font-bold text-tertiary">66</span>
+      </div>
+    </header>
+
+    <!-- Brand Templates -->
+    <section class="px-4 py-4">
+      <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden pixel-border cursor-pointer hover:scale-105 transition-transform" onclick="selectBrand('bawachaji')">
+          <div class="w-full h-1/2 bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center">
+            <span class="text-2xl">🍵</span>
+          </div>
+          <div class="p-2">
+            <p class="font-bold text-xs text-center text-on-surface">霸王茶姬</p>
+            <p class="text-[10px] text-center text-outline">人气最高</p>
+          </div>
+        </div>
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden cursor-pointer hover:scale-105 transition-transform" onclick="selectBrand('xi chai')">
+          <div class="w-full h-1/2 bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center">
+            <span class="text-2xl">🧋</span>
+          </div>
+          <div class="p-2">
+            <p class="font-bold text-xs text-center text-on-surface">喜茶</p>
+            <p class="text-[10px] text-center text-outline">新品推荐</p>
+          </div>
+        </div>
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden cursor-pointer hover:scale-105 transition-transform" onclick="selectBrand('chayan')">
+          <div class="w-full h-1/2 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
+            <span class="text-2xl">🥤</span>
+          </div>
+          <div class="p-2">
+            <p class="font-bold text-xs text-center text-on-surface">茶颜悦色</p>
+            <p class="text-[10px] text-center text-outline">国风代表</p>
+          </div>
+        </div>
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden cursor-pointer hover:scale-105 transition-transform" onclick="selectBrand('molihua')">
+          <div class="w-full h-1/2 bg-gradient-to-br from-pink-100 to-pink-50 flex items-center justify-center">
+            <span class="text-2xl">🌸</span>
+          </div>
+          <div class="p-2">
+            <p class="font-bold text-xs text-center text-on-surface">茉莉奶白</p>
+            <p class="text-[10px] text-center text-outline">清新风格</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="px-4 py-2 space-y-3">
+      <div class="bg-gradient-to-r from-[#4A90E2] to-[#357ABD] rounded-2xl p-4 shadow-lg cursor-pointer active:scale-98 transition-transform" onclick="switchTab('create')">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-bold text-white text-lg">开始制作</p>
+            <p class="text-white/80 text-sm">上传照片，AI 一键生成素描杯贴</p>
+          </div>
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-white icon-fill">auto_awesome</span>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center gap-2">
+          <span class="bg-white/20 text-white text-xs px-2 py-1 rounded-full">今日免费 3 次</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-md border border-outline-variant/30 cursor-pointer active:scale-95 transition-transform" onclick="switchTab('history')">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary-fixed rounded-xl flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary">history</span>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-on-surface">历史记录</p>
+              <p class="text-xs text-outline">查看我的作品</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-md border border-outline-variant/30 cursor-pointer active:scale-95 transition-transform" onclick="switchTab('gallery')">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-tertiary-fixed rounded-xl flex items-center justify-center">
+              <span class="material-symbols-outlined text-tertiary">photo_library</span>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-on-surface">画廊</p>
+              <p class="text-xs text-outline">发现灵感</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="px-4 py-4">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="font-bold text-lg text-on-surface">热门作品</h2>
+        <button class="text-primary text-sm font-medium" onclick="switchTab('gallery')">查看更多</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low cursor-pointer" onclick="showGalleryDetail(0)">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ5pAj5dB1PBkpvNBYMghjhlNfDVz1iDVk3Ck3hLeA3yjfVXLfr8LXY8AEMkdtrReOovlHze8NJ13ut_3Xrg46JbkNe4M0wj_X_OePkUNQ11zuRVHAlQcSm2PdRc1Oxw40N0k9EoR-29BgbESE8tSSo0WWJpQzp6YnVai-v2mG4uWk1tqmok9xhqcgtX5gmBc1A5tAiAwv0fZVSh9sMRtx0S8qIryhS8exObFn6upjCNrsmAgLKEJwW_hFNws6FskC80Vaup3kJkY2" class="w-full h-full object-cover">
+        </div>
+        <div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low cursor-pointer" onclick="showGalleryDetail(1)">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzeRWw2VC5bTzA1nb3ia7mxsfd7w2enGNS_F3thM4C_dzEL6ksPRCB1mIzLmjbkREKxVxwbfrNskicZe0AWrIZ3gChV4jiDncib7XPsMO_yDxTxheaVmh5UpkxYFPfwI0k-rNHDf1ee4O8wacDfLqRDrAR4yAs2ouNSlHmc9_Jb0-j_i1gF2v7RO-qCsvlAdmy1BB_BAyLF-1YytQQnZC3ardypv09VQLjrqYH-k2RmK-EJAdaNuqhzZTzNsPnTjVkLUNAobSAKgKr" class="w-full h-full object-cover">
+        </div>
+        <div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low cursor-pointer" onclick="showGalleryDetail(2)">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvxrvCo11gRLziwePa8Ef0qE0i_FfXbeZXnY8KjQRJ_gkePu4IkSphgIc95RD7T-UQtzY4A9VytjdLbcQSez-kxf2DmbH8mk3SLNa_xMSxzoerrh-rglFcRUFLvzRtUu8D2s6zzu3mSALALHy9PW9Rd-JdaRYVvBwKokyn1233k9mugcHW1rH6cH7l7oABllME_4wrpcB5S5MYyUrsKPWLo_xpgnY34wX7V5TF4KQFRzW_Wywr-pPUCMFD7POAohgum5C2yPqtWd9p" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== 制作页 ========== -->
+  <div id="page-create" class="page hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('home')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">制作杯贴</h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform">
+        <span class="material-symbols-outlined">help_outline</span>
+      </button>
+    </header>
+
+    <!-- Canvas Area -->
+    <div class="p-4">
+      <div class="relative w-full aspect-square bg-white rounded-2xl shadow-lg border-2 border-dashed border-outline-variant/50 overflow-hidden flex items-center justify-center" id="canvas-container">
+        <div id="upload-placeholder" class="flex flex-col items-center gap-3 cursor-pointer" onclick="document.getElementById('image-input').click()">
+          <div class="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-3xl">add_photo_alternate</span>
+          </div>
+          <p class="text-on-surface-variant text-sm">点击上传照片</p>
+          <p class="text-outline text-xs">支持 JPG/PNG，最大 10MB</p>
+        </div>
+        <canvas id="cup-canvas" class="absolute inset-0 hidden"></canvas>
+      </div>
+      <input type="file" id="image-input" class="hidden" accept="image/*" onchange="handleImageUpload(event)">
+    </div>
+
+    <!-- AI Model Selection -->
+    <div class="px-4 py-3">
+      <h3 class="font-bold text-sm text-on-surface mb-3">选择 AI 模型</h3>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="model-card bg-white rounded-xl p-3 shadow-md border-2 border-transparent cursor-pointer active:scale-95 transition-transform selected" data-model="tongyi" onclick="selectModel(this)">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-lg">🎨</span>
+            <span class="bg-primary-fixed text-primary text-xs px-2 py-0.5 rounded-full">推荐</span>
+          </div>
+          <p class="font-bold text-sm text-on-surface">通义素描</p>
+          <p class="text-xs text-outline">1 积分/次</p>
+        </div>
+        <div class="model-card bg-white rounded-xl p-3 shadow-md border-2 border-transparent cursor-pointer active:scale-95 transition-transform" data-model="sd" onclick="selectModel(this)">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-lg">✨</span>
+            <span class="bg-tertiary-fixed text-tertiary text-xs px-2 py-0.5 rounded-full">热门</span>
+          </div>
+          <p class="font-bold text-sm text-on-surface">SD 素描</p>
+          <p class="text-xs text-outline">2 积分/次</p>
+        </div>
+        <div class="model-card bg-white rounded-xl p-3 shadow-md border-2 border-transparent cursor-pointer active:scale-95 transition-transform" data-model="mj" onclick="selectModel(this)">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-lg">🌟</span>
+            <span class="bg-secondary-container text-secondary text-xs px-2 py-0.5 rounded-full">高级</span>
+          </div>
+          <p class="font-bold text-sm text-on-surface">MJ 素描</p>
+          <p class="text-xs text-outline">5 积分/次</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stickers -->
+    <div class="px-4 py-3">
+      <h3 class="font-bold text-sm text-on-surface mb-3">添加贴纸</h3>
+      <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('❤️')">❤️</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('⭐')">⭐</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('✨')">✨</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🎀')">🎀</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🌸')">🌸</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🍀')">🍀</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🦋')">🦋</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🎵')">🎵</button>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-outline-variant/30 p-4 max-w-lg mx-auto">
+      <div class="flex gap-3">
+        <button class="flex-1 h-12 bg-surface-container text-on-surface rounded-full font-bold active:scale-95 transition-transform" onclick="resetCanvas()">重置</button>
+        <button class="flex-1 h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold shadow-lg active:scale-95 transition-transform" onclick="generateSketch()">
+          <span class="material-symbols-outlined icon-fill text-sm align-middle mr-1">auto_awesome</span>
+          AI 生成
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 画廊页 ========== -->
+  <div id="page-gallery" class="page hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <h1 class="font-bold text-lg text-primary">画廊</h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('create')">
+        <span class="material-symbols-outlined">photo_camera</span>
+      </button>
+    </header>
+
+    <!-- Category Bar -->
+    <nav class="sticky top-14 z-30 bg-white border-b border-outline-variant/30 px-4 py-2 overflow-x-auto hide-scrollbar flex gap-2">
+      <button class="px-3 py-1.5 rounded-full bg-gradient-to-br from-[#4A90E2] to-[#357ABD] text-white text-sm font-bold shadow-md whitespace-nowrap">热门</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">最新</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">关注</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">分类</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">霸王茶姬</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">喜茶</button>
+    </nav>
+
+    <!-- Waterfall Grid -->
+    <main class="p-4 columns-2 gap-3 space-y-3">
+      <!-- Gallery items will be rendered by JS -->
+    </main>
+  </div>
+
+  <!-- ========== 历史页 ========== -->
+  <div id="page-history" class="page hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('home')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">历史记录</h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform">
+        <span class="material-symbols-outlined">filter_list</span>
+      </button>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="px-4 py-3 flex gap-2 overflow-x-auto hide-scrollbar">
+      <button class="px-3 py-1.5 rounded-full bg-primary text-white text-sm font-medium whitespace-nowrap">全部</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm whitespace-nowrap">今天</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm whitespace-nowrap">本周</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm whitespace-nowrap">本月</button>
+    </div>
+
+    <!-- History Grid -->
+    <main id="history-grid" class="p-4 grid grid-cols-2 gap-3">
+      <!-- History items will be rendered by JS -->
+    </main>
+
+    <!-- Empty State -->
+    <div id="history-empty" class="hidden flex-col items-center justify-center py-20 px-4">
+      <div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-4xl text-outline">history</span>
+      </div>
+      <p class="text-on-surface font-bold mb-2">暂无历史记录</p>
+      <p class="text-outline text-sm text-center mb-4">快去制作你的第一个杯贴吧</p>
+      <button class="px-6 py-2 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold" onclick="switchTab('create')">开始制作</button>
+    </div>
+  </div>
+
+  <!-- ========== 我的页 ========== -->
+  <div id="page-mine" class="page hidden">
+    <!-- Header -->
+    <header class="bg-gradient-to-br from-[#4A90E2] to-[#357ABD] px-4 pt-8 pb-20">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="font-bold text-xl text-white">我的</h1>
+        <button class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+          <span class="material-symbols-outlined text-white">settings</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg">
+          <span class="text-2xl">😀</span>
+        </div>
+        <div>
+          <p class="font-bold text-lg text-white">创意达人</p>
+          <p class="text-white/80 text-sm">ID: 888666</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Points Card -->
+    <div class="mx-4 -mt-12 bg-white rounded-2xl p-4 shadow-lg border border-outline-variant/30">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-tertiary icon-fill">workspace_premium</span>
+          </div>
+          <div>
+            <p class="text-outline text-xs">我的积分</p>
+            <p class="font-display text-2xl font-bold text-on-surface">66</p>
+          </div>
+        </div>
+        <button class="px-4 py-2 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full text-sm font-bold active:scale-95 transition-transform" onclick="showRecharge()">充值</button>
+      </div>
+      <div class="flex items-center gap-2 mt-3 pt-3 border-t border-outline-variant/30">
+        <span class="bg-primary-fixed text-primary text-xs px-2 py-1 rounded-full">今日免费 3 次</span>
+        <span class="text-outline text-xs">剩余 3 次</span>
+      </div>
+    </div>
+
+    <!-- VIP Card -->
+    <div class="mx-4 mt-4 bg-gradient-to-br from-[#FFD700] to-[#FFA500] rounded-2xl p-4 shadow-lg cursor-pointer active:scale-95 transition-transform" onclick="switchTab('vip')">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">👑</span>
+          <span class="font-bold text-lg text-amber-900">VIP 会员</span>
+        </div>
+        <button class="px-3 py-1 bg-amber-900/20 rounded-full text-amber-900 text-xs font-bold">续费</button>
+      </div>
+      <p class="text-amber-900/80 text-sm mb-3">有效期至 2026-08-15</p>
+      <div class="flex items-center gap-4 text-amber-900 text-xs">
+        <span>✓ 无限生成</span>
+        <span>✓ 专属模板</span>
+        <span>✓ 优先排队</span>
+      </div>
+    </div>
+
+    <!-- Menu List -->
+    <div class="mx-4 mt-4 bg-white rounded-2xl shadow-md overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('history')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary">bookmark</span>
+          <span class="font-medium text-on-surface">我的收藏</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('gallery')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-tertiary">photo_library</span>
+          <span class="font-medium text-on-surface">发布作品</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('invite')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary">share</span>
+          <span class="font-medium text-on-surface">邀请好友</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('help')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-outline">help_outline</span>
+          <span class="font-medium text-on-surface">帮助中心</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 画廊详情页 ========== -->
+  <div id="page-gallery-detail" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('gallery')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface truncate px-4"></h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </header>
+    <main class="pb-20">
+      <div class="p-4">
+        <div class="rounded-2xl overflow-hidden shadow-lg border border-outline-variant/30">
+          <img id="detail-image" src="" class="w-full aspect-[4/5] object-cover">
+        </div>
+      </div>
+      <div class="px-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+            <span class="text-xl">😀</span>
+          </div>
+          <div>
+            <p id="detail-author" class="font-bold text-on-surface">用户名</p>
+            <p id="detail-time" class="text-xs text-outline">2 小时前</p>
+          </div>
+        </div>
+        <button class="px-5 py-1.5 rounded-full border border-primary text-primary font-bold text-sm active:scale-95 transition-transform">关注</button>
+      </div>
+      <div class="px-4 mt-4">
+        <h2 id="detail-title" class="font-bold text-lg text-on-surface mb-2">作品标题</h2>
+        <p id="detail-desc" class="text-on-surface-variant text-sm leading-relaxed mb-3">作品描述...</p>
+        <div id="detail-tags" class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-primary-fixed text-primary rounded-full text-xs font-bold">#情侣</span>
+        </div>
+      </div>
+      <!-- Action Bar -->
+      <div class="fixed bottom-6 left-4 right-4 max-w-lg mx-auto bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-outline-variant/30 p-2 flex items-center justify-between">
+        <div class="flex items-center gap-2 px-2">
+          <button class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center transition-colors" onclick="toggleDetailLike()">
+            <span id="detail-like-icon" class="material-symbols-outlined text-outline">favorite</span>
+          </button>
+          <span id="detail-like-count" class="text-sm text-outline font-medium">128</span>
+          <button class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center transition-colors" onclick="switchTab('gallery')">
+            <span class="material-symbols-outlined text-outline">chat_bubble_outline</span>
+          </button>
+          <button class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center transition-colors" onclick="toggleDetailFavorite()">
+            <span id="detail-fav-icon" class="material-symbols-outlined text-outline">star_outline</span>
+          </button>
+        </div>
+        <button class="h-10 px-6 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold shadow-md active:scale-95 transition-transform flex items-center gap-1" onclick="copyHomework()">
+          <span class="material-symbols-outlined text-sm icon-fill">content_copy</span>
+          抄作业
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 发布作品页 ========== -->
+  <div id="page-publish" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('create')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">发布作品</h1>
+      <button class="text-primary font-bold" onclick="doPublish()">发布</button>
+    </header>
+    <main class="p-4 max-w-lg mx-auto">
+      <!-- Tip Banner -->
+      <div class="bg-tertiary-fixed rounded-xl p-3 flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-tertiary icon-fill">redeem</span>
+        <span class="text-sm font-medium text-on-tertiary-fixed">发布作品 +2 积分</span>
+      </div>
+      <!-- Preview -->
+      <div class="bg-white rounded-xl p-3 shadow-md border border-outline-variant/30 mb-4">
+        <div id="publish-preview" class="w-full aspect-square bg-surface-container rounded-lg overflow-hidden">
+          <img src="" class="w-full h-full object-cover">
+        </div>
+        <p class="text-center text-xs text-outline mt-2">SketchJoy AI 生成</p>
+      </div>
+      <!-- Title -->
+      <div class="mb-4">
+        <input id="publish-title" type="text" placeholder="作品标题..." maxlength="20" class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-outline outline-none focus:ring-2 focus:ring-primary transition-shadow">
+        <span class="text-xs text-outline mt-1 text-right">0/20</span>
+      </div>
+      <!-- Description -->
+      <div class="mb-4">
+        <textarea id="publish-desc" placeholder="分享你的创作灵感..." maxlength="200" rows="4" class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-outline outline-none focus:ring-2 focus:ring-primary transition-shadow resize-none"></textarea>
+        <span class="text-xs text-outline mt-1 text-right">0/200</span>
+      </div>
+      <!-- Tags -->
+      <div>
+        <h3 class="font-bold text-sm text-on-surface mb-2">添加标签</h3>
+        <div id="publish-tags" class="flex flex-wrap gap-2">
+          <button class="px-4 py-2 rounded-full bg-primary-container text-white text-sm font-bold active:scale-95 transition-transform">情侣</button>
+          <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm active:scale-95 transition-transform hover:bg-surface-container-high">涂鸦</button>
+          <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm active:scale-95 transition-transform hover:bg-surface-container-high">宠物</button>
+          <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm active:scale-95 transition-transform hover:bg-surface-container-high">风景</button>
+          <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">add</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 充值页 ========== -->
+  <div id="page-recharge" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('mine')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">积分充值</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto">
+      <!-- Current Points -->
+      <div class="bg-gradient-to-br from-[#4A90E2] to-[#357ABD] rounded-2xl p-6 text-white mb-6">
+        <p class="text-white/80 text-sm mb-1">当前积分</p>
+        <p class="font-display text-4xl font-bold">66</p>
+      </div>
+      <!-- Packages -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-xl p-4 shadow-md border-2 border-primary cursor-pointer active:scale-95 transition-transform" onclick="recharge(10)">
+          <p class="font-bold text-lg text-on-surface">10 积分</p>
+          <p class="text-primary text-2xl font-bold">¥10</p>
+          <p class="text-xs text-outline mt-1">1积分 = ¥1</p>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow-md border border-outline-variant cursor-pointer active:scale-95 transition-transform" onclick="recharge(30)">
+          <p class="font-bold text-lg text-on-surface">30 积分</p>
+          <p class="text-primary text-2xl font-bold">¥28</p>
+          <p class="text-xs text-outline mt-1">约 ¥0.93/积分</p>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow-md border border-outline-variant cursor-pointer active:scale-95 transition-transform" onclick="recharge(50)">
+          <p class="font-bold text-lg text-on-surface">50 积分</p>
+          <p class="text-primary text-2xl font-bold">¥45</p>
+          <p class="text-xs text-outline mt-1">约 ¥0.90/积分</p>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow-md border border-outline-variant cursor-pointer active:scale-95 transition-transform relative" onclick="recharge(100)">
+          <span class="absolute -top-2 right-2 bg-tertiary text-white text-xs px-2 py-0.5 rounded-full">推荐</span>
+          <p class="font-bold text-lg text-on-surface">100 积分</p>
+          <p class="text-primary text-2xl font-bold">¥80</p>
+          <p class="text-xs text-outline mt-1">约 ¥0.80/积分</p>
+        </div>
+      </div>
+      <!-- Pay Button -->
+      <button class="w-full mt-6 h-14 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold text-lg shadow-lg active:scale-95 transition-transform" onclick="doRecharge()">立即充值</button>
+    </main>
+  </div>
+
+  <!-- ========== 会员权益页 ========== -->
+  <div id="page-vip" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('mine')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">会员权益</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto pb-8">
+      <!-- VIP Header -->
+      <div class="bg-gradient-to-br from-[#FFD700] to-[#FFA500] rounded-2xl p-6 text-center mb-6">
+        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-4xl">👑</span>
+        </div>
+        <h2 class="font-bold text-2xl text-amber-900 mb-1">VIP 会员</h2>
+        <p class="text-amber-900/80 text-sm">解锁全部高级功能</p>
+      </div>
+      <!-- Benefits Description -->
+      <div class="bg-white rounded-2xl p-4 shadow-md mb-6">
+        <h3 class="font-bold text-lg text-on-surface mb-4">会员专属权益</h3>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-primary icon-fill">auto_awesome</span>
+            </div>
+            <div>
+              <p class="font-bold text-on-surface">无限生成</p>
+              <p class="text-sm text-outline mt-1">AI 杯贴制作无限次，再也不用担心积分不够用。每日免费 3 次，积分充值畅享无限制。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-tertiary icon-fill">palette</span>
+            </div>
+            <div>
+              <p class="font-bold text-on-surface">专属模板</p>
+              <p class="text-sm text-outline mt-1">VIP 限定品牌模板，包括艺术家联名款、节日特别款、限量风格款，彰显个性品味。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-secondary icon-fill">bolt</span>
+            </div>
+            <div>
+              <p class="font-bold text-on-surface">优先排队</p>
+              <p class="text-sm text-outline mt-1">AI 生成速度提升 50%，高峰期无需等待，创作快人一步。</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-white icon-fill">workspace_premium</span>
+            </div>
+            <div>
+              <p class="font-bold text-on-surface">专属客服</p>
+              <p class="text-sm text-outline mt-1">7×24 小时专属客服支持，问题秒回，创作无忧。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Compare Table -->
+      <div class="bg-white rounded-2xl p-4 shadow-md mb-6">
+        <h3 class="font-bold text-lg text-on-surface mb-4">会员特权对比</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left border-b border-outline-variant">
+                <th class="py-2 text-outline">功能</th>
+                <th class="py-2 text-center text-outline">普通用户</th>
+                <th class="py-2 text-center text-amber-600">VIP 会员</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-outline-variant/50">
+                <td class="py-2 text-on-surface">每日免费次数</td>
+                <td class="py-2 text-center text-on-surface">3 次</td>
+                <td class="py-2 text-center text-amber-600 font-bold">无限</td>
+              </tr>
+              <tr class="border-b border-outline-variant/50">
+                <td class="py-2 text-on-surface">积分消耗</td>
+                <td class="py-2 text-center text-on-surface">1-5 积分/次</td>
+                <td class="py-2 text-center text-amber-600 font-bold">免费</td>
+              </tr>
+              <tr class="border-b border-outline-variant/50">
+                <td class="py-2 text-on-surface">专属模板</td>
+                <td class="py-2 text-center text-outline">✕</td>
+                <td class="py-2 text-center text-amber-600 font-bold">✓</td>
+              </tr>
+              <tr class="border-b border-outline-variant/50">
+                <td class="py-2 text-on-surface">优先排队</td>
+                <td class="py-2 text-center text-outline">✕</td>
+                <td class="py-2 text-center text-amber-600 font-bold">✓</td>
+              </tr>
+              <tr>
+                <td class="py-2 text-on-surface">专属客服</td>
+                <td class="py-2 text-center text-outline">✕</td>
+                <td class="py-2 text-center text-amber-600 font-bold">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Open Button -->
+      <button class="w-full h-14 bg-gradient-to-r from-[#FFD700] to-[#FFA500] text-amber-900 rounded-full font-bold text-lg shadow-lg active:scale-95 transition-transform" onclick="switchTab('vip-center')">
+        开通会员
+      </button>
+    </main>
+  </div>
+
+  <!-- ========== 会员中心页 ========== -->
+  <div id="page-vip-center" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('mine')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">会员中心</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto pb-8">
+      <!-- VIP Header Card -->
+      <div class="bg-gradient-to-br from-[#FFD700] to-[#FFA500] rounded-2xl p-6 text-center mb-6">
+        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-4xl">👑</span>
+        </div>
+        <h2 class="font-bold text-2xl text-amber-900 mb-1">VIP 会员</h2>
+        <p class="text-amber-900/80 text-sm">有效期至 2026-08-15</p>
+      </div>
+      <!-- Packages -->
+      <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-lg text-on-surface mb-4">选择套餐</h3>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-4 bg-surface-container rounded-xl cursor-pointer active:scale-95 transition-transform" onclick="buyVip('month')">
+            <div>
+              <p class="font-bold text-on-surface">月卡</p>
+              <p class="text-xs text-outline">30 天会员</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-lg text-primary">¥19</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between p-4 bg-surface-container rounded-xl cursor-pointer active:scale-95 transition-transform relative" onclick="buyVip('quarter')">
+            <span class="absolute -top-2 right-2 bg-tertiary text-white text-xs px-2 py-0.5 rounded-full">推荐</span>
+            <div>
+              <p class="font-bold text-on-surface">季卡</p>
+              <p class="text-xs text-outline">90 天会员</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-lg text-primary">¥49</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between p-4 bg-surface-container rounded-xl cursor-pointer active:scale-95 transition-transform" onclick="buyVip('year')">
+            <div>
+              <p class="font-bold text-on-surface">年卡</p>
+              <p class="text-xs text-outline">365 天会员</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-lg text-primary">¥169</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 结果页 ========== -->
+  <div id="page-result" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('create')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">生成完成</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto">
+      <div class="bg-white rounded-2xl p-4 shadow-lg mb-4">
+        <img id="result-image" src="" class="w-full aspect-square rounded-xl object-cover">
+      </div>
+      <div class="flex gap-3">
+        <button class="flex-1 h-12 bg-surface-container text-on-surface rounded-full font-bold active:scale-95 transition-transform" onclick="downloadResult()">
+          <span class="material-symbols-outlined align-middle mr-1">download</span>
+          保存
+        </button>
+        <button class="flex-1 h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold active:scale-95 transition-transform" onclick="goToPublish()">
+          <span class="material-symbols-outlined align-middle mr-1">share</span>
+          发布
+        </button>
+      </div>
+      <button class="w-full mt-3 h-12 bg-surface-container text-primary rounded-full font-bold active:scale-95 transition-transform" onclick="switchTab('create')">再制作一张</button>
+    </main>
+  </div>
+
+  <!-- ========== 邀请好友页 ========== -->
+  <div id="page-invite" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('mine')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">邀请好友</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto pb-8">
+      <!-- Share Card -->
+      <div class="bg-white rounded-2xl p-6 shadow-md text-center mb-6">
+        <div class="w-24 h-24 bg-gradient-to-br from-[#4A90E2] to-[#357ABD] rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span class="text-5xl">🎁</span>
+        </div>
+        <h2 class="font-bold text-xl text-on-surface mb-2">邀请好友，双方得 5 积分</h2>
+        <p class="text-sm text-outline mb-4">每成功邀请一位好友注册，双方各获得 5 积分</p>
+        <div class="bg-surface-container rounded-xl p-4 flex items-center justify-between mb-4">
+          <span class="text-sm text-on-surface-variant">我的邀请码</span>
+          <span class="font-display text-xl font-bold text-primary">SK888666</span>
+        </div>
+        <button class="w-full h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold active:scale-95 transition-transform" onclick="shareInvite()">
+          <span class="material-symbols-outlined align-middle mr-2">share</span>
+          分享邀请链接
+        </button>
+      </div>
+      <!-- Invited Friends -->
+      <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-lg text-on-surface mb-4">已邀请好友 (0)</h3>
+        <div class="flex flex-col items-center py-8 text-center">
+          <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-3xl text-outline">group_add</span>
+          </div>
+          <p class="text-on-surface font-medium mb-1">还没有邀请好友</p>
+          <p class="text-xs text-outline">快去邀请好友获取积分吧</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 帮助中心页 ========== -->
+  <div id="page-help" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform" onclick="switchTab('mine')">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">帮助中心</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto pb-8">
+      <!-- FAQ List -->
+      <div class="space-y-3">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">如何获得积分？</span>
+            <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+          </div>
+          <div class="hidden px-4 pb-4 text-sm text-outline">
+            您可以通过以下方式获得积分：1. 每日首次登录赠送积分；2. 邀请好友注册，双方各得 5 积分；3. 在画廊发布作品，审核通过后奖励积分；4. 参加官方活动获得积分。
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">VIP 会员有哪些特权？</span>
+            <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+          </div>
+          <div class="hidden px-4 pb-4 text-sm text-outline">
+            VIP 会员享有：无限次 AI 生成、专属品牌模板、优先排队权、7×24 小时专属客服支持。
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">如何联系客服？</span>
+            <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+          </div>
+          <div class="hidden px-4 pb-4 text-sm text-outline">
+            您可以通过以下方式联系客服：1. 邮件至 support@sketchjoy.com；2. 在微信小程序内点击"帮助中心"-"联系客服"；3. 关注官方公众号留言。
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">生成的作品可以商用吗？</span>
+            <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+          </div>
+          <div class="hidden px-4 pb-4 text-sm text-outline">
+            普通用户生成的作品仅限个人使用。VIP 会员生成的作品可联系官方获取商用授权。
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">积分会过期吗？</span>
+            <span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+          </div>
+          <div class="hidden px-4 pb-4 text-sm text-outline">
+            积分有效期为获得之日起 12 个月，请及时使用。
+          </div>
+        </div>
+      </div>
+      <!-- Contact -->
+      <div class="mt-6 bg-surface-container rounded-xl p-4">
+        <p class="text-sm text-on-surface font-medium mb-2">联系我们</p>
+        <p class="text-xs text-outline">邮箱：support@sketchjoy.com</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 底部导航栏 ========== -->
+  <nav id="bottom-tabbar" class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-outline-variant/30 h-tabbar_height flex justify-around items-center z-50 max-w-lg mx-auto">
+    <button class="flex flex-col items-center justify-center w-full h-full text-primary active:scale-90 transition-transform" onclick="switchTab('home')">
+      <span class="material-symbols-outlined mb-1">home</span>
+      <span class="text-xs font-medium">首页</span>
+    </button>
+    <button class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant active:scale-90 transition-transform" onclick="switchTab('gallery')">
+      <span class="material-symbols-outlined mb-1">photo_library</span>
+      <span class="text-xs font-medium">画廊</span>
+    </button>
+    <button class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant active:scale-90 transition-transform" onclick="switchTab('history')">
+      <span class="material-symbols-outlined mb-1">history</span>
+      <span class="text-xs font-medium">历史</span>
+    </button>
+    <button class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant active:scale-90 transition-transform" onclick="switchTab('mine')">
+      <span class="material-symbols-outlined mb-1">person</span>
+      <span class="text-xs font-medium">我的</span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2 rounded-full text-sm font-medium opacity-0 transition-opacity duration-300 z-50 pointer-events-none"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-6 flex flex-col items-center gap-3">
+      <div class="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
+      <p class="font-medium text-on-surface" id="loading-text">生成中...</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========== Data ==========
+  const USER = { points: 66, freeCount: 3 };
+  const BRANDS = ['bawachaji', 'xichai', 'chayan', 'molihua'];
+  const MODELS = { tongyi: 1, sd: 2, mj: 5 };
+  let selectedModel = 'tongyi';
+  let selectedBrand = null;
+  let currentImage = null;
+  let currentResultImage = null;
+  let canvas = null;
+
+  // Gallery Data
+  let galleryPosts = [
+    { id: 'p1', title: '星空下的漫步', desc: '尝试了新的笔刷组合，呈现出一种轻盈浪漫的质感。', user: 'Luna Sketches', avatar: '😀', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDqQmubqf59wRxaTBZ2IdShbLEySL1gRY2F3N0d0ZXfD2WuX6BCkFm2JtkkIfysdgAAKxLUvKhIA9-LNLfFFdUB0XfZtM38kIGq0NigMPlBRhgaGYf7pctJe81H9UA7hmc9o6whbxvbnH-N-HCnWsWKLkQhNwf6NTRBrgenAdMnWAuBUqxxOuzsN6CJqOGEnYrAx9M0rG1vplLQxfK2F7PwqhKdPqJQu6IMTvWv437SO_Yv4WcIirX4J0Tw74TXgJPv4B2PngWsf2SZ', likes: 128, liked: false, time: '2 小时前', tags: ['#情侣', '#浪漫', '#治愈系'] },
+    { id: 'p2', title: '咖啡时光', desc: '周末的咖啡店，一杯奶茶一份甜点。', user: 'SketcherX', avatar: '🤓', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAzeRWw2VC5bTzA1nb3ia7mxsfd7w2enGNS_F3thM4C_dzEL6ksPRCB1mIzLmjbkREKxVxwbfrNskicZe0AWrIZ3gChV4jiDncib7XPsMO_yDxTxheaVmh5UpkxYFPfwI0k-rNHDf1ee4O8wacDfLqRDrAR4yAs2ouNSlHmc9_Jb0-j_i1gF2v7RO-qCsvlAdmy1BB_BAyLF-1YytQQnZC3ardypv09VQLjrqYH-k2RmK-EJAdaNuqhzZTzNsPnTjVkLUNAobSAKgKr', likes: 856, liked: false, time: '5 小时前', tags: ['#奶茶', '#日常'] },
+    { id: 'p3', title: '山水意境', desc: '用素描表达山水画的意境。', user: 'MiaDraws', avatar: '😊', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvxrvCo11gRLziwePa8Ef0qE0i_FfXbeZXnY8KjQRJ_gkePu4IkSphgIc95RD7T-UQtzY4A9VytjdLbcQSez-kxf2DmbH8mk3SLNa_xMSxzoerrh-rglFcRUFLvzRtUu8D2s6zzu3mSALALHy9PW9Rd-JdaRYVvBwKokyn1233k9mugcHW1rH6cH7l7oABllME_4wrpcB5S5MYyUrsKPWLo_xpgnY34wX7V5TF4KQFRzW_Wywr-pPUCMFD7POAohgum5C2yPqtWd9p', likes: 2412, liked: true, time: '1 天前', tags: ['#风景', '#国风'] },
+    { id: 'p4', title: '街头时尚', desc: '街头的时尚穿搭，酷酷的。', user: 'LineMaster', avatar: '😎', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBro6-UXg-7sfmzBoingvnjfIH5xV1A7MQ0d8L4uLmlSs56s6q8i2CrlspVHBQ2GpbbO90zGq1TJt4f-R7WUHdUs2RLXlLk0y752N-8F8wNszq03wYAArCYr8IQPFtlSt0aJ_ruKiN6ic6TPmANfTmoVaS7yU4QyQZ37-Jwm7jMBsQnHHzVb427Nyb4hwJEHQZPhLQWh4rL13u1Pr58DVIJErpCitrt56UbjnOieJbzZkmfVJ11UAz8oR4rzpf6EUaIAV9xc13Bf_j7', likes: 432, liked: false, time: '2 天前', tags: ['#穿搭', '#潮流'] },
+  ];
+  let favorites = [];
+
+  // History Data
+  let history = JSON.parse(localStorage.getItem('sketchjoy_history') || '[]');
+
+  // ========== Functions ==========
+  function switchTab(tab) {
+    // 需要隐藏 TabBar 的页面
+    const hideTabBarPages = ['create', 'gallery-detail', 'publish', 'recharge', 'result', 'vip', 'vip-center', 'invite', 'help'];
+    const tabBar = document.getElementById('bottom-tabbar');
+    if (hideTabBarPages.includes(tab)) {
+      tabBar.classList.add('hidden');
+    } else {
+      tabBar.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById('page-' + tab)?.classList.remove('hidden');
+    if (!hideTabBarPages.includes(tab)) {
+      updateTabBar(tab);
+    }
+    if (tab === 'gallery') renderGallery();
+    if (tab === 'history') renderHistory();
+  }
+
+  function updateTabBar(tab) {
+    const navs = document.querySelectorAll('#bottom-tabbar button');
+    const tabs = ['home', 'gallery', 'history', 'mine'];
+    navs.forEach((nav, i) => {
+      nav.classList.remove('text-primary');
+      nav.classList.add('text-on-surface-variant');
+      if (tabs[i] === tab) {
+        nav.classList.add('text-primary');
+        nav.classList.remove('text-on-surface-variant');
+      }
+    });
+  }
+
+  function showToast(msg, duration = 2000) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0');
+    }, duration);
+  }
+
+  function showLoading(text = '生成中...') {
+    document.getElementById('loading-text').textContent = text;
+    document.getElementById('loading').classList.remove('hidden');
+  }
+
+  function hideLoading() {
+    document.getElementById('loading').classList.add('hidden');
+  }
+
+  function selectBrand(brand) {
+    selectedBrand = brand;
+    showToast('已选择: ' + brand);
+  }
+
+  function selectModel(el) {
+    document.querySelectorAll('.model-card').forEach(c => c.classList.remove('border-primary'));
+    el.classList.add('border-primary');
+    selectedModel = el.dataset.model;
+  }
+
+  function handleImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      currentImage = e.target.result;
+      initCanvas(e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function initCanvas(imageUrl) {
+    document.getElementById('upload-placeholder').classList.add('hidden');
+    const canvasEl = document.getElementById('cup-canvas');
+    canvasEl.classList.remove('hidden');
+    canvas = new fabric.Canvas('cup-canvas', {
+      width: 350,
+      height: 350,
+      backgroundColor: '#ffffff'
+    });
+    fabric.Image.fromURL(imageUrl, (img) => {
+      img.scaleToWidth(250);
+      img.set({ left: 50, top: 50 });
+      canvas.add(img);
+      canvas.renderAll();
+    });
+  }
+
+  function addSticker(emoji) {
+    if (!canvas) {
+      showToast('请先上传图片');
+      return;
+    }
+    const text = new fabric.Text(emoji, {
+      fontSize: 40,
+      left: 100 + Math.random() * 100,
+      top: 100 + Math.random() * 100
+    });
+    canvas.add(text);
+    canvas.setActiveObject(text);
+    canvas.renderAll();
+  }
+
+  function resetCanvas() {
+    if (canvas) {
+      canvas.clear();
+      canvas.backgroundColor = '#ffffff';
+      if (currentImage) {
+        fabric.Image.fromURL(currentImage, (img) => {
+          img.scaleToWidth(250);
+          img.set({ left: 50, top: 50 });
+          canvas.add(img);
+          canvas.renderAll();
+        });
+      }
+    }
+  }
+
+  async function generateSketch() {
+    if (!currentImage && !canvas) {
+      showToast('请先上传图片');
+      return;
+    }
+    showLoading('AI 生成中...');
+    await new Promise(r => setTimeout(r, 2000));
+    // 生成模拟结果
+    const resultImages = [
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCQ5pAj5dB1PBkpvNBYMghjhlNfDVz1iDVk3Ck3hLeA3yjfVXLfr8LXY8AEMkdtrReOovlHze8NJ13ut_3Xrg46JbkNe4M0wj_X_OePkUNQ11zuRVHAlQcSm2PdRc1Oxw40N0k9EoR-29BgbESE8tSSo0WWJpQzp6YnVai-v2mG4uWk1tqmok9xhqcgtX5gmBc1A5tAiAwv0fZVSh9sMRtx0S8qIryhS8exObFn6upjCNrsmAgLKEJwW_hFNws6FskC80Vaup3kJkY2',
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuDqQmubqf59wRxaTBZ2IdShbLEySL1gRY2F3N0d0ZXfD2WuX6BCkFm2JtkkIfysdgAAKxLUvKhIA9-LNLfFFdUB0XfZtM38kIGq0NigMPlBRhgaGYf7pctJe81H9UA7hmc9o6whbxvbnH-N-HCnWsWKLkQhNwf6NTRBrgenAdMnWAuBUqxxOuzsN6CJqOGEnYrAx9M0rG1vplLQxfK2F7PwqhKdPqJQu6IMTvWv437SO_Yv4WcIirX4J0Tw74TXgJPv4B2PngWsf2SZ'
+    ];
+    currentResultImage = resultImages[Math.floor(Math.random() * resultImages.length)];
+    // 扣积分
+    if (USER.freeCount > 0) {
+      USER.freeCount--;
+    } else {
+      USER.points -= MODELS[selectedModel];
+    }
+    // 保存历史
+    history.unshift({ id: Date.now(), image: currentResultImage, time: new Date().toLocaleString() });
+    localStorage.setItem('sketchjoy_history', JSON.stringify(history.slice(0, 50)));
+    hideLoading();
+    document.getElementById('result-image').src = currentResultImage;
+    switchTab('result');
+    showToast('生成成功！');
+  }
+
+  function downloadResult() {
+    if (!currentResultImage) return;
+    const a = document.createElement('a');
+    a.href = currentResultImage;
+    a.download = 'sketchjoy-' + Date.now() + '.jpg';
+    a.click();
+    showToast('保存成功');
+  }
+
+  function goToPublish() {
+    document.getElementById('publish-preview').querySelector('img').src = currentResultImage;
+    switchTab('publish');
+  }
+
+  function doPublish() {
+    const title = document.getElementById('publish-title').value || '我的作品';
+    const desc = document.getElementById('publish-desc').value || '';
+    const newPost = {
+      id: 'p' + Date.now(),
+      title,
+      desc,
+      user: '我',
+      avatar: '😀',
+      image: currentResultImage,
+      likes: 0,
+      liked: false,
+      time: '刚刚',
+      tags: ['#我的']
+    };
+    galleryPosts.unshift(newPost);
+    USER.points += 2;
+    showToast('发布成功！+2 积分');
+    switchTab('gallery');
+  }
+
+  function renderGallery() {
+    const main = document.querySelector('#page-gallery main');
+    main.innerHTML = galleryPosts.map((post, i) => `
+      <article class="break-inside-avoid bg-white rounded-2xl shadow-md overflow-hidden border border-outline-variant/30 flex flex-col">
+        <div class="relative w-full aspect-[3/4] bg-surface-container-low cursor-pointer" onclick="showGalleryDetail(${i})">
+          <img src="${post.image}" class="w-full h-full object-cover" alt="${post.title}">
+        </div>
+        <div class="p-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-xs">${post.avatar}</div>
+            <span class="text-xs text-on-surface-variant truncate max-w-[60px]">${post.user}</span>
+          </div>
+          <div class="flex items-center gap-1 text-on-surface-variant">
+            <span class="material-symbols-outlined text-sm ${post.liked ? 'text-error icon-fill' : ''}">favorite</span>
+            <span class="font-display text-xs">${post.likes > 999 ? (post.likes/1000).toFixed(1) + 'k' : post.likes}</span>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function showGalleryDetail(index) {
+    const post = galleryPosts[index];
+    document.getElementById('detail-image').src = post.image;
+    document.getElementById('detail-author').textContent = post.user;
+    document.getElementById('detail-time').textContent = post.time;
+    document.getElementById('detail-title').textContent = post.title;
+    document.getElementById('detail-desc').textContent = post.desc;
+    document.getElementById('detail-tags').innerHTML = post.tags.map(t => `<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full text-xs font-bold">${t}</span>`).join('');
+    document.getElementById('detail-like-count').textContent = post.likes;
+    document.getElementById('detail-like-icon').style.fontVariationSettings = post.liked ? "'FILL' 1" : "'FILL' 0";
+    document.getElementById('detail-like-icon').classList.toggle('text-error', post.liked);
+    document.getElementById('detail-fav-icon').style.fontVariationSettings = favorites.includes(post.id) ? "'FILL' 1" : "'FILL' 0";
+    document.getElementById('detail-fav-icon').classList.toggle('text-tertiary', favorites.includes(post.id));
+    switchTab('gallery-detail');
+  }
+
+  function toggleDetailLike() {
+    const title = document.getElementById('detail-title').textContent;
+    const post = galleryPosts.find(p => p.title === title);
+    if (post) {
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      showGalleryDetail(galleryPosts.indexOf(post));
+    }
+  }
+
+  function toggleDetailFavorite() {
+    const title = document.getElementById('detail-title').textContent;
+    const post = galleryPosts.find(p => p.title === title);
+    if (post) {
+      const idx = favorites.indexOf(post.id);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+        showToast('已取消收藏');
+      } else {
+        favorites.push(post.id);
+        showToast('收藏成功');
+      }
+      showGalleryDetail(galleryPosts.indexOf(post));
+    }
+  }
+
+  function copyHomework() {
+    showToast('已复制参数，开始制作！');
+    switchTab('create');
+  }
+
+  function shareInvite() {
+    if (navigator.share) {
+      navigator.share({
+        title: '趣贴 SketchJoy',
+        text: '我用趣贴制作了超可爱的 AI 素描杯贴，快来试试！邀请码：SK888666',
+        url: 'https://sketchjoy.com/invite?code=SK888666'
+      });
+    } else {
+      // 复制邀请链接
+      navigator.clipboard.writeText('https://sketchjoy.com/invite?code=SK888666');
+      showToast('邀请链接已复制');
+    }
+  }
+
+  function toggleFaq(el) {
+    const content = el.nextElementSibling;
+    const icon = el.querySelector('.material-symbols-outlined');
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      icon.style.transform = 'rotate(180deg)';
+    } else {
+      content.classList.add('hidden');
+      icon.style.transform = 'rotate(0deg)';
+    }
+  }
+
+  function renderHistory() {
+    const grid = document.getElementById('history-grid');
+    const empty = document.getElementById('history-empty');
+    if (history.length === 0) {
+      grid.classList.add('hidden');
+      empty.classList.remove('hidden');
+      empty.classList.add('flex');
+    } else {
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+      empty.classList.remove('flex');
+      grid.innerHTML = history.map(h => `
+        <div class="bg-white rounded-xl overflow-hidden shadow-md border border-outline-variant/30 cursor-pointer" onclick="viewHistory('${h.id}')">
+          <img src="${h.image}" class="w-full aspect-square object-cover" alt="历史作品">
+          <p class="text-xs text-outline p-2 text-center">${h.time}</p>
+        </div>
+      `).join('');
+    }
+  }
+
+  function viewHistory(id) {
+    const item = history.find(h => h.id == id);
+    if (item) {
+      currentResultImage = item.image;
+      document.getElementById('result-image').src = item.image;
+      switchTab('result');
+    }
+  }
+
+  function showRecharge() {
+    switchTab('recharge');
+  }
+
+  function recharge(amount) {
+    document.querySelectorAll('#page-recharge .grid > div').forEach(d => d.classList.remove('border-primary'));
+    event.currentTarget.classList.add('border-primary');
+    window._rechargeAmount = amount;
+  }
+
+  function doRecharge() {
+    const amount = window._rechargeAmount || 10;
+    showLoading('充值中...');
+    setTimeout(() => {
+      USER.points += amount;
+      hideLoading();
+      showToast('充值成功！+' + amount + ' 积分');
+      switchTab('mine');
+    }, 1000);
+  }
+
+  function buyVip(type) {
+    const prices = { month: 19, quarter: 49, year: 169 };
+    const names = { month: '月卡', quarter: '季卡', year: '年卡' };
+    showLoading('开通中...');
+    setTimeout(() => {
+      hideLoading();
+      showToast('开通成功！成为 ' + names[type] + ' 会员');
+      switchTab('mine');
+    }, 1000);
+  }
+
+  // Init
+  switchTab('home');
+</script>
+</body>
+</html>

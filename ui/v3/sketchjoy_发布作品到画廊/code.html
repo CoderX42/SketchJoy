@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SketchJoy - 发布作品</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=DIN+Alternate:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffddb4",
+                    "outline": "#717783",
+                    "surface-dim": "#d8dae1",
+                    "on-secondary-fixed-variant": "#314867",
+                    "on-primary-container": "#fdfcff",
+                    "surface-container-low": "#f2f3fb",
+                    "secondary": "#496080",
+                    "on-tertiary-container": "#fffbff",
+                    "on-surface": "#191c21",
+                    "primary-fixed-dim": "#a4c9ff",
+                    "tertiary-fixed-dim": "#ffb953",
+                    "on-tertiary-fixed-variant": "#633f00",
+                    "inverse-on-surface": "#eff0f8",
+                    "primary-fixed": "#d4e3ff",
+                    "primary": "#005da7",
+                    "surface-bright": "#f8f9ff",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#a4c9ff",
+                    "on-background": "#191c21",
+                    "on-tertiary-fixed": "#291800",
+                    "on-secondary-fixed": "#001c39",
+                    "background": "#f8f9ff",
+                    "tertiary-container": "#a06900",
+                    "surface-container-high": "#e6e8ef",
+                    "surface-variant": "#e1e2e9",
+                    "surface-container": "#ecedf5",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#485e7e",
+                    "primary-container": "#2976c7",
+                    "surface-container-highest": "#e1e2e9",
+                    "outline-variant": "#c1c7d3",
+                    "surface-tint": "#0060ac",
+                    "on-primary-fixed": "#001c39",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#7f5300",
+                    "on-primary-fixed-variant": "#004883",
+                    "inverse-surface": "#2e3036",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b1c8ed",
+                    "secondary-container": "#c1d9fe",
+                    "secondary-fixed": "#d4e3ff",
+                    "surface": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#414751",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "tabbar_height": "56px",
+                    "xl": "24px",
+                    "lg": "16px",
+                    "gutter": "12px",
+                    "md": "12px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "margin": "16px",
+                    "xxl": "32px"
+            },
+            "fontFamily": {
+                    "number-display": [
+                            "DIN Alternate"
+                    ],
+                    "body-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "label-sm": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-md": [
+                            "Plus Jakarta Sans"
+                    ]
+            },
+            "fontSize": {
+                    "number-display": [
+                            "24px",
+                            {
+                                    "lineHeight": "30px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "22px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Soft shadow for depth level 1 */
+        .shadow-soft {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased pt-tabbar_height pb-xxl min-h-screen flex flex-col items-center">
+<!-- TopAppBar: Transactional/Task-Focused context suppresses BottomNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin h-tabbar_height bg-surface-container-lowest shadow-soft">
+<button class="w-10 h-10 flex items-center justify-start text-on-surface-variant hover:text-on-surface transition-colors active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">发布作品</h1>
+<button class="w-10 h-10 flex items-center justify-end">
+<span class="font-body-lg text-body-lg text-primary font-bold active:scale-95 transition-transform">发布</span>
+</button>
+</header>
+<main class="w-full max-w-lg flex flex-col gap-lg px-margin py-lg">
+<!-- Tip Banner -->
+<div class="bg-tertiary-fixed rounded-lg p-md flex items-center gap-sm shadow-soft">
+<span class="material-symbols-outlined icon-fill text-tertiary">redeem</span>
+<span class="font-body-md text-body-md text-on-tertiary-fixed font-medium">发布作品 +2 积分</span>
+</div>
+<!-- Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-soft border border-surface-container-low flex flex-col gap-sm">
+<div class="w-full aspect-square rounded-lg bg-surface-container-low overflow-hidden relative border border-surface-variant/50">
+<img class="w-full h-full object-cover" data-alt="A stylized, hand-drawn digital sketch of an abstract, fluid geometric form floating in space. The art style is light, airy, and expressive, utilizing soft pastel blues and warm earthy tones to create an approachable, modern minimalist aesthetic. The composition feels spontaneous yet carefully balanced, with plenty of bright whitespace to give the subject breathing room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcClIGdTh924qhW20-m8Vnm50sBNW6zkk-GbplVeVg6XsSOUZbEL7-03WkGWbpdPK0pmNg4fvvXKSny18eHnvJ2sAed04OachDAkjCkGnwAj8HBCvhUTBeabptv-kmzqb6XbyUp-Xqx6japNGwWuHHgqV_FpfWEeywxGL0AlISD3yUHrGRzW7dkxLyi6lhuGbuQS_NmWwmyOFZzTM8DheAqli_Kp7LnlyIoBNpIeeGmWoP2iLLFLtoOtPiUUElhYpJ7w2w5DgF-o1E"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">SketchJoy AI 生成</p>
+</div>
+<!-- Forms -->
+<div class="flex flex-col gap-md">
+<!-- Title Input -->
+<div class="relative group">
+<input class="w-full bg-surface-container-low border border-transparent focus:border-primary focus:bg-surface-container-lowest rounded-lg py-md pl-md pr-[60px] font-body-lg text-body-lg text-on-surface placeholder:text-outline transition-colors outline-none shadow-sm focus:shadow-soft" placeholder="作品标题..." type="text"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 font-label-sm text-label-sm text-outline group-focus-within:text-primary transition-colors">0/20</span>
+</div>
+<!-- Description Textarea -->
+<div class="relative group">
+<textarea class="w-full bg-surface-container-low border border-transparent focus:border-primary focus:bg-surface-container-lowest rounded-lg py-md px-md font-body-md text-body-md text-on-surface placeholder:text-outline transition-colors outline-none resize-none shadow-sm focus:shadow-soft pb-xl" placeholder="分享你的创作灵感、使用的提示词..." rows="4"></textarea>
+<span class="absolute right-md bottom-md font-label-sm text-label-sm text-outline group-focus-within:text-primary transition-colors">0/200</span>
+</div>
+</div>
+<!-- Tags Section -->
+<div class="flex flex-col gap-sm pt-sm">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant font-bold px-xs">添加标签</h3>
+<div class="flex flex-wrap gap-sm">
+<!-- Selected Tags -->
+<button class="px-lg py-sm rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold transition-transform active:scale-95 shadow-soft border border-transparent flex items-center gap-xs">
+                    情侣
+                </button>
+<button class="px-lg py-sm rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold transition-transform active:scale-95 shadow-soft border border-transparent flex items-center gap-xs">
+                    涂鸦
+                </button>
+<!-- Unselected Tags -->
+<button class="px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container transition-transform active:scale-95 border border-transparent">
+                    宠物
+                </button>
+<button class="px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container transition-transform active:scale-95 border border-transparent">
+                    风景
+                </button>
+<button class="px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container transition-transform active:scale-95 border border-transparent">
+                    头像
+                </button>
+<!-- Add Custom Tag -->
+<button class="w-[32px] h-[32px] rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-variant transition-transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

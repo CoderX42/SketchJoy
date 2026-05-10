@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SketchJoy - Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=DIN+Alternate:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffddb4",
+                      "outline": "#717783",
+                      "surface-dim": "#d8dae1",
+                      "on-secondary-fixed-variant": "#314867",
+                      "on-primary-container": "#fdfcff",
+                      "surface-container-low": "#f2f3fb",
+                      "secondary": "#496080",
+                      "on-tertiary-container": "#fffbff",
+                      "on-surface": "#191c21",
+                      "primary-fixed-dim": "#a4c9ff",
+                      "tertiary-fixed-dim": "#ffb953",
+                      "on-tertiary-fixed-variant": "#633f00",
+                      "inverse-on-surface": "#eff0f8",
+                      "primary-fixed": "#d4e3ff",
+                      "primary": "#005da7",
+                      "surface-bright": "#f8f9ff",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#a4c9ff",
+                      "on-background": "#191c21",
+                      "on-tertiary-fixed": "#291800",
+                      "on-secondary-fixed": "#001c39",
+                      "background": "#f8f9ff",
+                      "tertiary-container": "#a06900",
+                      "surface-container-high": "#e6e8ef",
+                      "surface-variant": "#e1e2e9",
+                      "surface-container": "#ecedf5",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#485e7e",
+                      "primary-container": "#2976c7",
+                      "surface-container-highest": "#e1e2e9",
+                      "outline-variant": "#c1c7d3",
+                      "surface-tint": "#0060ac",
+                      "on-primary-fixed": "#001c39",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#7f5300",
+                      "on-primary-fixed-variant": "#004883",
+                      "inverse-surface": "#2e3036",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#b1c8ed",
+                      "secondary-container": "#c1d9fe",
+                      "secondary-fixed": "#d4e3ff",
+                      "surface": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#414751",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "tabbar_height": "56px",
+                      "xl": "24px",
+                      "lg": "16px",
+                      "gutter": "12px",
+                      "md": "12px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "margin": "16px",
+                      "xxl": "32px"
+              },
+              "fontFamily": {
+                      "number-display": [
+                              "DIN Alternate"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "number-display": [
+                              "24px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen text-on-surface font-body-md antialiased pb-tabbar_height pt-tabbar_height">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-margin h-tabbar_height">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">画廊</h1>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+</header>
+<!-- Category Bar -->
+<nav class="sticky top-tabbar_height z-40 bg-surface-container-lowest border-b border-outline-variant/30 px-margin py-sm overflow-x-auto whitespace-nowrap hide-scrollbar flex gap-sm">
+<button class="px-md py-sm rounded-full font-label-sm text-label-sm bg-gradient-to-br from-[#4A90E2] to-[#357ABD] text-on-primary shadow-[0_2px_8px_rgba(74,144,226,0.3)]">热门</button>
+<button class="px-md py-sm rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-colors">最新</button>
+<button class="px-md py-sm rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-colors">关注</button>
+<button class="px-md py-sm rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-colors">分类</button>
+<button class="px-md py-sm rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-colors">霸王茶姬</button>
+<button class="px-md py-sm rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-colors">喜茶</button>
+</nav>
+<!-- Main Content: Waterfall Grid -->
+<main class="p-margin">
+<div class="columns-2 gap-gutter space-y-gutter">
+<!-- Card 1 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden border border-surface-container/50 flex flex-col">
+<div class="relative w-full aspect-[3/4] bg-surface-container-low p-xs">
+<img alt="Sketch artwork" class="w-full h-full object-cover rounded-lg border border-[#F0F0F0]" data-alt="A delicate pencil sketch style digital illustration of a vibrant floral arrangement in a modern minimalist vase. The artwork is presented on a clean white background, evoking a fresh, airy feel with soft shading and fine lines. Subtle pastel blue and warm orange accents are applied lightly, adding a pop of color to the monochrome base. The composition embodies an effortless creativity and a tactile, collectible aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ5pAj5dB1PBkpvNBYMghjhlNfDVz1iDVk3Ck3hLeA3yjfVXLfr8LXY8AEMkdtrReOovlHze8NJ13ut_3Xrg46JbkNe4M0wj_X_OePkUNQ11zuRVHAlQcSm2PdRc1Oxw40N0k9EoR-29BgbESE8tSSo0WWJpQzp6YnVai-v2mG4uWk1tqmok9xhqcgtX5gmBc1A5tAiAwv0fZVSh9sMRtx0S8qIryhS8exObFn6upjCNrsmAgLKEJwW_hFNws6FskC80Vaup3kJkY2"/>
+</div>
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover border border-outline-variant/30" data-alt="A small circular avatar portrait of a young woman with a soft, natural expression. The lighting is bright and even, matching a modern light-mode UI style. She wears casual light-colored clothing against a blurred, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfMLKx7cI9kNZ1j_IUo5DeBzcjMwOhC-3cFcHi0js0LrvNDHEVUTl0LYxd25R4fIaJ_xep4SRjNPRgsxCx7zDGjkjEzswXSr2y9H82mXZwnj5NRLZB65Z3axHtjs3MDv18ZiAnHb0Xw7ECdqjLrTugG5-tZZmljUhCUiFGfz6k8KROdDLR6Edat6kJy1D1gZgS6EkXkspa29UdQGBucNsDFiltf47BqF2w4FfKDNtW9G4ZOdS6VHAZaTAcAYjlBk4r6MUIZg2fDA7Z"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate w-16">ArtLover99</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-error">favorite</span>
+<span class="font-number-display text-[12px] leading-none">1.2k</span>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden border border-surface-container/50 flex flex-col">
+<div class="relative w-full aspect-square bg-surface-container-low p-xs">
+<img alt="Sketch artwork" class="w-full h-full object-cover rounded-lg border border-[#F0F0F0]" data-alt="A whimsical, hand-drawn style digital sketch of a cozy coffee cup with intricate steam swirls. The drawing features bold, expressive strokes combined with gentle, ambient shadows that give it a sticker-like, tactile quality. The palette primarily uses cool greys with a subtle gradient of primary blue highlighting the cup's rim. The overall mood is approachable, modern, and inspiring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzeRWw2VC5bTzA1nb3ia7mxsfd7w2enGNS_F3thM4C_dzEL6ksPRCB1mIzLmjbkREKxVxwbfrNskicZe0AWrIZ3gChV4jiDncib7XPsMO_yDxTxheaVmh5UpkxYFPfwI0k-rNHDf1ee4O8wacDfLqRDrAR4yAs2ouNSlHmc9_Jb0-j_i1gF2v7RO-qCsvlAdmy1BB_BAyLF-1YytQQnZC3ardypv09VQLjrqYH-k2RmK-EJAdaNuqhzZTzNsPnTjVkLUNAobSAKgKr"/>
+</div>
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover border border-outline-variant/30" data-alt="A small circular avatar portrait of a young man smiling softly. The image is bright and clean, fitting a modern minimalist design system. The background is a soft, out-of-focus grey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwHhkAVBt7djEyryuA4Oh_EnGAPCk6Wj1a08wQTCOlkXORtuqlJ3qkX0tPHR-dyYBkzR9otnNttpz_YuFo0HsWopU_MY_T0Tq3Ux1QoT-8UMjEQSAHNmt989RCjckRI5WC_rGL0hxbKjEPurxVEXyo0Fun4R1vXmaTmafTEv8jh4eY4BXQKxDzbTDx69Uvbd8ljtVkFS_Bu3PVKClF0dgAp-YLHkpTAwsp0Penup7ma8NNVwYrStquQ7uGkukCQl5iY0PevIpMw3DG"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate w-16">SketcherX</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span class="font-number-display text-[12px] leading-none">856</span>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden border border-surface-container/50 flex flex-col">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-xs">
+<img alt="Sketch artwork" class="w-full h-full object-cover rounded-lg border border-[#F0F0F0]" data-alt="An expressive digital ink wash illustration of a serene landscape featuring minimalist mountains and a calm lake. The artwork blends traditional sketch techniques with a crisp, modern digital finish. It utilizes heavy whitespace to let the composition breathe, with a few precise brushstrokes in primary blue adding depth. The piece feels fresh, airy, and visually calming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvxrvCo11gRLziwePa8Ef0qE0i_FfXbeZXnY8KjQRJ_gkePu4IkSphgIc95RD7T-UQtzY4A9VytjdLbcQSez-kxf2DmbH8mk3SLNa_xMSxzoerrh-rglFcRUFLvzRtUu8D2s6zzu3mSALALHy9PW9Rd-JdaRYVvBwKokyn1233k9mugcHW1rH6cH7l7oABllME_4wrpcB5S5MYyUrsKPWLo_xpgnY34wX7V5TF4KQFRzW_Wywr-pPUCMFD7POAohgum5C2yPqtWd9p"/>
+</div>
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover border border-outline-variant/30" data-alt="A clean, bright headshot of a woman looking directly at the camera, used as a small avatar. The lighting is soft and flattering, emphasizing a fresh, modern aesthetic. The background is a light pastel color." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD19oUIR0OpicR-M-62n_wryvHMmnBLH7Zk7tfF4ShMjg-Y253FpYlAnLY9rCYQ15bkPU9E36yW3y0hobi4_uMBgG6FcwYSzc6yGCMnYrJq0zk6Mol5OcJycKf1dIQlJizNpz4pMUwlDEIfZxrHEkr5C1JRf57o_6hfQmt1DgM6DCFmGoqD1AMhwMYWHWqYlVbtQAfdJsso4vWlJ6khsWQrKbghtzb9AuBIFq4myxOPydMjCjiXn6Dg3ANn7I0tneBzLe_Qsb4PNiDB"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate w-16">MiaDraws</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-error">favorite</span>
+<span class="font-number-display text-[12px] leading-none">2.4k</span>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="break-inside-avoid bg-surface-container-lowest rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.06)] overflow-hidden border border-surface-container/50 flex flex-col">
+<div class="relative w-full aspect-[3/4] bg-surface-container-low p-xs">
+<img alt="Sketch artwork" class="w-full h-full object-cover rounded-lg border border-[#F0F0F0]" data-alt="A playful, minimalist line-art sketch of a modern street fashion look, rendered in black and white with an unexpected splash of primary blue. The drawing is clean and effortless, resembling a high-quality digital sticker with a very subtle drop shadow effect. The canvas is predominantly white, reflecting an airy, Gen-Z friendly design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBro6-UXg-7sfmzBoingvnjfIH5xV1A7MQ0d8L4uLmlSs56s6q8i2CrlspVHBQ2GpbbO90zGq1TJt4f-R7WUHdUs2RLXlLk0y752N-8F8wNszq03wYAArCYr8IQPFtlSt0aJ_ruKiN6ic6TPmANfTmoVaS7yU4QyQZ37-Jwm7jMBsQnHHzVb427Nyb4hwJEHQZPhLQWh4rL13u1Pr58DVIJErpCitrt56UbjnOieJbzZkmfVJ11UAz8oR4rzpf6EUaIAV9xc13Bf_j7"/>
+</div>
+<div class="p-md flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover border border-outline-variant/30" data-alt="A small profile image of a young man wearing glasses. The photo is well-lit and sharp, fitting neatly into a modern UI circle mask. The background is bright white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDveV1xeOghdxjSUcbu7qPJXNUh0fQegfFXgpczvnLGfJ_Pq-L0OnlKeIyfYeMTqpP6iObrHWslVGfdBKx4Ttp9C9kU_K7T2YBr7aSlbtUKF_9V0KWcb3Lztvhv08xKyRXQj-YhdVwBwaDcs7rhNoQ-qIxbJbnw1JqMCiNtN37NHjRQDOkytGDiMEbzUZtluFgBDxoMZRtCs_lEK2BvlfOxNzAmg51Semmi2sKFxnDi3ND1ptYLQ6Q4_KrhbeOS7OUQ22mX64Swvr1d"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate w-16">LineMaster</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span class="font-number-display text-[12px] leading-none">432</span>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface fixed bottom-0 w-full z-50 h-tabbar_height border-t border-outline-variant dark:border-outline shadow-sm flex justify-around items-center">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant active:scale-90 transition-transform duration-200 w-full h-full">
+<span class="material-symbols-outlined mb-xs text-[24px]">home</span>
+<span class="font-label-sm text-label-sm">首页</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant active:scale-90 transition-transform duration-200 w-full h-full">
+<span class="material-symbols-outlined mb-xs text-[24px]">add_circle</span>
+<span class="font-label-sm text-label-sm">制作</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-low dark:hover:bg-surface-variant active:scale-90 transition-transform duration-200 w-full h-full">
+<span class="material-symbols-outlined mb-xs text-[24px]" style="font-variation-settings: 'FILL' 1;">photo_library</span>
+<span class="font-label-sm text-label-sm">画廊</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant active:scale-90 transition-transform duration-200 w-full h-full">
+<span class="material-symbols-outlined mb-xs text-[24px]">history</span>
+<span class="font-label-sm text-label-sm">历史</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-low dark:hover:bg-surface-variant active:scale-90 transition-transform duration-200 w-full h-full">
+<span class="material-symbols-outlined mb-xs text-[24px]">person</span>
+<span class="font-label-sm text-label-sm">我的</span>
+</button>
+</nav>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</body></html>
