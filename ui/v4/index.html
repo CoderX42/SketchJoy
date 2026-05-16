@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>趣贴 SketchJoy - 本地风格化</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005da7",
+            "primary-fixed": "#d4e3ff",
+            "primary-container": "#2976c7",
+            "secondary": "#496080",
+            "secondary-fixed": "#d4e3ff",
+            "secondary-container": "#c1d9fe",
+            "tertiary": "#7f5300",
+            "tertiary-fixed": "#ffddb4",
+            "surface": "#f8f9ff",
+            "surface-container": "#ecedf5",
+            "surface-container-low": "#f2f3fb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e6e8ef",
+            "on-primary": "#ffffff",
+            "on-surface": "#191c21",
+            "on-surface-variant": "#414751",
+            "outline": "#717783",
+            "outline-variant": "#c1c7d3",
+            "error": "#ba1a1a",
+          },
+          spacing: { "tabbar_height": "56px" },
+          fontFamily: { "display": ["DIN Alternate"], "body": ["Plus Jakarta Sans"] },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="antialiased">
+
+<div id="app" class="max-w-lg mx-auto min-h-screen relative">
+
+  <!-- ========== 首页 ========== -->
+  <div id="page-home" class="page active">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4A90E2] to-[#357ABD] flex items-center justify-center shadow-md">
+          <span class="text-white font-bold text-lg">S</span>
+        </div>
+        <span class="font-bold text-lg text-primary">趣贴</span>
+        <span class="bg-primary text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-0.5">v4</span>
+      </div>
+      <div class="flex items-center gap-1 bg-tertiary-fixed px-3 py-1.5 rounded-full">
+        <span class="material-symbols-outlined text-tertiary icon-fill text-sm">workspace_premium</span>
+        <span class="font-display text-sm font-bold text-tertiary">无限</span>
+      </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="px-4 py-3">
+      <div class="bg-gradient-to-br from-[#005da7] to-[#003d7a] rounded-2xl p-5 shadow-lg">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="font-bold text-white text-lg leading-tight mb-1">本地风格化</h2>
+            <p class="text-white/70 text-sm mb-3">无需网络，滤镜本地实时处理</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-white/15 text-white text-xs px-2 py-1 rounded-full">⚡ 即时预览</span>
+              <span class="bg-white/15 text-white text-xs px-2 py-1 rounded-full">🔒 隐私安全</span>
+              <span class="bg-white/15 text-white text-xs px-2 py-1 rounded-full">📱 离线可用</span>
+            </div>
+          </div>
+          <div class="text-4xl">🖌️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Templates -->
+    <section class="px-4 py-2">
+      <h3 class="font-bold text-sm text-on-surface mb-2">选择品牌模板</h3>
+      <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden pixel-border cursor-pointer hover:scale-105 transition-transform ripple-dark" onclick="selectBrand('bawachaji'); switchTab('create');">
+          <div class="w-full h-1/2 bg-gradient-to-br from-amber-100 to-amber-50 flex items-center justify-center"><span class="text-2xl">🍵</span></div>
+          <div class="p-2"><p class="font-bold text-xs text-center text-on-surface">霸王茶姬</p><p class="text-[10px] text-center text-outline">人气最高</p></div>
+        </div>
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden cursor-pointer hover:scale-105 transition-transform ripple-dark" onclick="selectBrand('xichai'); switchTab('create');">
+          <div class="w-full h-1/2 bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center"><span class="text-2xl">🧋</span></div>
+          <div class="p-2"><p class="font-bold text-xs text-center text-on-surface">喜茶</p><p class="text-[10px] text-center text-outline">新品推荐</p></div>
+        </div>
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden cursor-pointer hover:scale-105 transition-transform ripple-dark" onclick="selectBrand('chayan'); switchTab('create');">
+          <div class="w-full h-1/2 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center"><span class="text-2xl">🥤</span></div>
+          <div class="p-2"><p class="font-bold text-xs text-center text-on-surface">茶颜悦色</p><p class="text-[10px] text-center text-outline">国风代表</p></div>
+        </div>
+        <div class="flex-shrink-0 w-28 aspect-[3/4] rounded-2xl bg-white shadow-md border border-outline-variant/30 overflow-hidden cursor-pointer hover:scale-105 transition-transform ripple-dark" onclick="selectBrand('molihua'); switchTab('create');">
+          <div class="w-full h-1/2 bg-gradient-to-br from-pink-100 to-pink-50 flex items-center justify-center"><span class="text-2xl">🌸</span></div>
+          <div class="p-2"><p class="font-bold text-xs text-center text-on-surface">茉莉奶白</p><p class="text-[10px] text-center text-outline">清新风格</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="px-4 py-2 space-y-3">
+      <div class="bg-gradient-to-r from-[#4A90E2] to-[#357ABD] rounded-2xl p-4 shadow-lg cursor-pointer active:scale-98 transition-transform ripple" onclick="switchTab('create')">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-bold text-white text-lg">开始制作</p>
+            <p class="text-white/80 text-sm">上传照片，一键切换风格滤镜</p>
+          </div>
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-white icon-fill">auto_awesome</span>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center gap-2">
+          <span class="bg-white/20 text-white text-xs px-2 py-1 rounded-full">完全免费 · 无需积分</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-md border border-outline-variant/30 cursor-pointer active:scale-95 transition-transform ripple-dark" onclick="switchTab('history')">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary-fixed rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-primary">history</span></div>
+            <div><p class="font-bold text-sm text-on-surface">历史记录</p><p class="text-xs text-outline">查看我的作品</p></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-md border border-outline-variant/30 cursor-pointer active:scale-95 transition-transform ripple-dark" onclick="switchTab('gallery')">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-tertiary-fixed rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-tertiary">photo_library</span></div>
+            <div><p class="font-bold text-sm text-on-surface">画廊</p><p class="text-xs text-outline">发现灵感</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Showcase -->
+    <section class="px-4 py-4">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="font-bold text-lg text-on-surface">滤镜效果</h2>
+        <button class="text-primary text-sm font-medium" onclick="switchTab('create')">去试试</button>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="text-center">
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-pink-300 via-purple-300 to-blue-300 mb-1 shadow-sm overflow-hidden">
+            <div class="w-full h-full flex items-center justify-center text-2xl">🌈</div>
+          </div>
+          <span class="text-[11px] text-on-surface">原图</span>
+        </div>
+        <div class="text-center">
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-gray-700 to-gray-900 mb-1 shadow-sm flex items-center justify-center">
+            <span class="text-gray-300 text-2xl">⬛</span>
+          </div>
+          <span class="text-[11px] text-on-surface">灰度</span>
+        </div>
+        <div class="text-center">
+          <div class="w-full aspect-square rounded-xl bg-gray-100 mb-1 shadow-sm overflow-hidden relative">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle, #333 1px, transparent 1px); background-size: 4px 4px;"></div>
+            <div class="w-full h-full flex items-center justify-center text-xl">✏️</div>
+          </div>
+          <span class="text-[11px] text-on-surface">素描</span>
+        </div>
+        <div class="text-center">
+          <div class="w-full aspect-square rounded-xl bg-gradient-to-br from-gray-200 to-gray-300 mb-1 shadow-sm overflow-hidden relative">
+            <div class="absolute inset-0 opacity-30" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px);"></div>
+            <div class="w-full h-full flex items-center justify-center text-xl relative z-10">🖍️</div>
+          </div>
+          <span class="text-[11px] text-on-surface">铅笔</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== 制作页 ========== -->
+  <div id="page-create" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('home')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">制作杯贴</h1>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Brand Bar -->
+    <div id="brand-bar" class="brand-bar px-4 py-2 border-b border-outline-variant/20 bg-white/60 backdrop-blur-sm"></div>
+
+    <!-- Canvas Area -->
+    <div class="p-4">
+      <div id="canvas-container" class="relative w-full aspect-square bg-white rounded-2xl shadow-lg border-2 border-dashed border-outline-variant/50 overflow-hidden flex items-center justify-center">
+        <div id="upload-placeholder" class="flex flex-col items-center gap-3 cursor-pointer" onclick="document.getElementById('image-input').click()">
+          <div class="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-3xl">add_photo_alternate</span>
+          </div>
+          <p class="text-on-surface-variant text-sm">点击上传照片</p>
+          <p class="text-outline text-xs">支持 JPG/PNG，最大 20MB</p>
+        </div>
+        <canvas id="cup-canvas" class="absolute inset-0 hidden"></canvas>
+        <div id="processing-overlay" class="hidden absolute inset-0 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center z-20 rounded-2xl">
+          <div class="proc-spinner"></div>
+          <p class="proc-text">处理中...</p>
+        </div>
+      </div>
+      <input type="file" id="image-input" class="hidden" accept="image/*" onchange="handleImageUpload(event)">
+    </div>
+
+    <!-- Filter Selection -->
+    <div class="px-4 py-3">
+      <h3 class="font-bold text-sm text-on-surface mb-3">选择风格滤镜</h3>
+      <div id="filter-previews" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+        <!-- Filter cards rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Stickers -->
+    <div class="px-4 py-3">
+      <h3 class="font-bold text-sm text-on-surface mb-3">添加贴纸</h3>
+      <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('❤️')">❤️</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('⭐')">⭐</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('✨')">✨</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🎀')">🎀</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🌸')">🌸</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🍀')">🍀</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🦋')">🦋</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🎵')">🎵</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🌙')">🌙</button>
+        <button class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center text-2xl flex-shrink-0 hover:bg-surface-container-high active:scale-90 transition-transform" onclick="addSticker('🔥')">🔥</button>
+      </div>
+      <div id="sticker-controls" class="hidden px-4 mt-2 flex items-center justify-between">
+        <span class="text-xs text-outline">点击贴纸选中，再点下方删除</span>
+        <button class="w-8 h-8 rounded-full bg-error/10 text-error flex items-center justify-center active:scale-90 transition-transform" onclick="deleteSelectedSticker()" aria-label="删除贴纸">
+          <span class="material-symbols-outlined text-sm">delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-outline-variant/30 p-4 max-w-lg mx-auto safe-bottom z-40">
+      <div class="flex gap-3">
+        <button class="flex-1 h-12 bg-surface-container text-on-surface rounded-full font-bold active:scale-95 transition-transform ripple-dark" onclick="resetCanvas()">重置</button>
+        <button class="flex-1 h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold shadow-lg active:scale-95 transition-transform ripple" onclick="generateSketch()">
+          <span class="material-symbols-outlined icon-fill text-sm align-middle mr-1">auto_awesome</span>
+          生成杯贴
+        </button>
+      </div>
+    </div>
+    <div class="h-24"></div>
+  </div>
+
+  <!-- ========== 画廊页 ========== -->
+  <div id="page-gallery" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" aria-label="搜索">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <h1 class="font-bold text-lg text-primary">画廊</h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('create')" aria-label="制作">
+        <span class="material-symbols-outlined">photo_camera</span>
+      </button>
+    </header>
+    <nav class="sticky top-14 z-30 bg-white border-b border-outline-variant/30 px-4 py-2 overflow-x-auto hide-scrollbar flex gap-2">
+      <button class="px-3 py-1.5 rounded-full bg-gradient-to-br from-[#4A90E2] to-[#357ABD] text-white text-sm font-bold shadow-md whitespace-nowrap">热门</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">最新</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">关注</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm hover:bg-surface-container-high transition-colors whitespace-nowrap">分类</button>
+    </nav>
+    <main class="p-4 gallery-masonry">
+      <!-- Gallery items rendered by JS -->
+    </main>
+  </div>
+
+  <!-- ========== 历史页 ========== -->
+  <div id="page-history" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('home')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">历史记录</h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" aria-label="筛选">
+        <span class="material-symbols-outlined">filter_list</span>
+      </button>
+    </header>
+    <div class="px-4 py-3 flex gap-2 overflow-x-auto hide-scrollbar">
+      <button class="px-3 py-1.5 rounded-full bg-primary text-white text-sm font-medium whitespace-nowrap">全部</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm whitespace-nowrap">今天</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm whitespace-nowrap">本周</button>
+      <button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant text-sm whitespace-nowrap">本月</button>
+    </div>
+    <main id="history-grid" class="p-4 grid grid-cols-2 gap-3"></main>
+    <div id="history-empty" class="hidden flex-col items-center justify-center py-20 px-4">
+      <div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-4 empty-float">
+        <span class="material-symbols-outlined text-4xl text-outline">history</span>
+      </div>
+      <p class="text-on-surface font-bold mb-2">暂无历史记录</p>
+      <p class="text-outline text-sm text-center mb-4">快去制作你的第一个杯贴吧</p>
+      <button class="px-6 py-2 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold ripple" onclick="switchTab('create')">开始制作</button>
+    </div>
+  </div>
+
+  <!-- ========== 我的页 ========== -->
+  <div id="page-mine" class="page hidden">
+    <header class="bg-gradient-to-br from-[#4A90E2] to-[#357ABD] px-4 pt-8 pb-20">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="font-bold text-xl text-white">我的</h1>
+        <button class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center ripple" aria-label="设置">
+          <span class="material-symbols-outlined text-white">settings</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg"><span class="text-2xl">😀</span></div>
+        <div>
+          <p class="font-bold text-lg text-white">创意达人</p>
+          <p class="text-white/80 text-sm">v4 本地版</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-4 -mt-12 bg-white rounded-2xl p-4 shadow-lg border border-outline-variant/30">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-tertiary icon-fill">workspace_premium</span>
+          </div>
+          <div>
+            <p class="text-outline text-xs">创作次数</p>
+            <p id="mine-points" class="font-display text-2xl font-bold text-on-surface">无限</p>
+          </div>
+        </div>
+        <span class="px-3 py-1.5 bg-primary text-white text-xs rounded-full font-bold">免费版</span>
+      </div>
+      <div class="flex items-center gap-2 mt-3 pt-3 border-t border-outline-variant/30">
+        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">✓ 灰度</span>
+        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">✓ 素描</span>
+        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">✓ 彩色铅笔</span>
+      </div>
+    </div>
+
+    <div class="mx-4 mt-4 bg-white rounded-2xl shadow-md overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('history')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary">bookmark</span>
+          <span class="font-medium text-on-surface">我的收藏</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('gallery')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-tertiary">photo_library</span>
+          <span class="font-medium text-on-surface">发布作品</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('invite')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary">share</span>
+          <span class="font-medium text-on-surface">邀请好友</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="switchTab('help')">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-outline">help_outline</span>
+          <span class="font-medium text-on-surface">帮助中心</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </div>
+    </div>
+
+    <!-- v4 Feature Highlight -->
+    <div class="mx-4 mt-4 bg-gradient-to-br from-[#005da7] to-[#003d7a] rounded-2xl p-4 shadow-lg">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-2xl">🖌️</span>
+        <div>
+          <p class="font-bold text-white">v4 本地版特点</p>
+          <p class="text-white/60 text-xs">无需网络，实时滤镜处理</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <div class="bg-white/10 rounded-xl p-2 text-center">
+          <p class="text-white text-xs">⚡ 处理速度</p>
+          <p class="text-white/80 text-[10px]">本地即时渲染</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-2 text-center">
+          <p class="text-white text-xs">🔒 隐私保护</p>
+          <p class="text-white/80 text-[10px]">图片不离开设备</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-2 text-center">
+          <p class="text-white text-xs">📱 离线可用</p>
+          <p class="text-white/80 text-[10px]">无网络也能用</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-2 text-center">
+          <p class="text-white text-xs">🎨 4 种滤镜</p>
+          <p class="text-white/80 text-[10px]">原图/灰度/素描/铅笔</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 画廊详情页 ========== -->
+  <div id="page-gallery-detail" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('gallery')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface truncate px-4"></h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" aria-label="更多">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </header>
+    <main class="pb-24">
+      <div class="p-4">
+        <div class="rounded-2xl overflow-hidden shadow-lg border border-outline-variant/30">
+          <img id="detail-image" src="" class="w-full aspect-[4/5] object-cover img-fade" alt="" onload="this.classList.add('loaded')">
+        </div>
+      </div>
+      <div class="px-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center"><span class="text-xl" id="detail-avatar">😀</span></div>
+          <div>
+            <p id="detail-author" class="font-bold text-on-surface">用户名</p>
+            <p id="detail-time" class="text-xs text-outline">2 小时前</p>
+          </div>
+        </div>
+        <button class="px-5 py-1.5 rounded-full border border-primary text-primary font-bold text-sm active:scale-95 transition-transform">关注</button>
+      </div>
+      <div class="px-4 mt-4">
+        <h2 id="detail-title" class="font-bold text-lg text-on-surface mb-2">作品标题</h2>
+        <p id="detail-desc" class="text-on-surface-variant text-sm leading-relaxed mb-3">作品描述...</p>
+        <div id="detail-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </main>
+    <div class="fixed bottom-6 left-4 right-4 max-w-lg mx-auto bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-outline-variant/30 p-2 flex items-center justify-between safe-bottom">
+      <div class="flex items-center gap-2 px-2">
+        <button class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center transition-colors" onclick="toggleDetailLike()" aria-label="点赞">
+          <span id="detail-like-icon" class="material-symbols-outlined text-outline">favorite</span>
+        </button>
+        <span id="detail-like-count" class="text-sm text-outline font-medium">128</span>
+        <button class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center transition-colors" onclick="switchTab('gallery')" aria-label="评论">
+          <span class="material-symbols-outlined text-outline">chat_bubble_outline</span>
+        </button>
+        <button class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center transition-colors" onclick="toggleDetailFavorite()" aria-label="收藏">
+          <span id="detail-fav-icon" class="material-symbols-outlined text-outline">star_outline</span>
+        </button>
+      </div>
+      <button class="h-10 px-6 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold shadow-md active:scale-95 transition-transform flex items-center gap-1 ripple" onclick="copyHomework()">
+        <span class="material-symbols-outlined text-sm icon-fill">content_copy</span>
+        抄作业
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== 发布作品页 ========== -->
+  <div id="page-publish" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('create')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">发布作品</h1>
+      <button class="text-primary font-bold" onclick="doPublish()">发布</button>
+    </header>
+    <main class="p-4 max-w-lg mx-auto">
+      <div class="bg-tertiary-fixed rounded-xl p-3 flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-tertiary icon-fill">redeem</span>
+        <span class="text-sm font-medium text-on-tertiary-fixed">发布作品可被其他用户抄作业</span>
+      </div>
+      <div class="bg-white rounded-xl p-3 shadow-md border border-outline-variant/30 mb-4">
+        <div id="publish-preview" class="w-full aspect-square bg-surface-container rounded-lg overflow-hidden">
+          <img src="" class="w-full h-full object-cover img-fade" alt="预览" onload="this.classList.add('loaded')">
+        </div>
+        <p class="text-center text-xs text-outline mt-2">SketchJoy v4 本地风格化</p>
+      </div>
+      <div class="mb-4">
+        <input id="publish-title" type="text" placeholder="作品标题..." maxlength="20" class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-outline outline-none focus:ring-2 focus:ring-primary transition-shadow">
+      </div>
+      <div class="mb-4">
+        <textarea id="publish-desc" placeholder="分享你的创作灵感..." maxlength="200" rows="4" class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-outline outline-none focus:ring-2 focus:ring-primary transition-shadow resize-none"></textarea>
+      </div>
+      <div>
+        <h3 class="font-bold text-sm text-on-surface mb-2">添加标签</h3>
+        <div id="publish-tags" class="flex flex-wrap gap-2">
+          <button class="px-4 py-2 rounded-full bg-primary-container text-white text-sm font-bold active:scale-95 transition-transform">情侣</button>
+          <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm active:scale-95 transition-transform hover:bg-surface-container-high">涂鸦</button>
+          <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm active:scale-95 transition-transform hover:bg-surface-container-high">宠物</button>
+          <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm active:scale-95 transition-transform hover:bg-surface-container-high">风景</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 充值页 ========== -->
+  <div id="page-recharge" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('mine')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">积分充值</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto">
+      <div class="bg-gradient-to-br from-[#4A90E2] to-[#357ABD] rounded-2xl p-6 text-white mb-6">
+        <p class="text-white/80 text-sm mb-1">v4 本地版</p>
+        <p class="font-display text-3xl font-bold">全部功能免费</p>
+        <p class="text-white/70 text-sm mt-1">无需积分，所有滤镜无限使用</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-md text-center">
+        <div class="text-5xl mb-3">🎉</div>
+        <h3 class="font-bold text-lg text-on-surface mb-2">v4 版本完全免费</h3>
+        <p class="text-sm text-outline mb-4">本地滤镜处理，无需网络，所有创作功能无限制使用</p>
+        <button class="w-full h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold ripple" onclick="switchTab('create')">去创作</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 结果页 ========== -->
+  <div id="page-result" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('create')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">生成完成</h1>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="shareResult()" aria-label="分享">
+        <span class="material-symbols-outlined">share</span>
+      </button>
+    </header>
+    <main class="p-4 max-w-lg mx-auto">
+      <div class="bg-white rounded-2xl p-4 shadow-lg mb-2">
+        <img id="result-image" src="" class="w-full aspect-square rounded-xl object-cover img-fade" alt="生成结果" onload="this.classList.add('loaded')">
+      </div>
+      <div id="result-meta" class="result-meta px-4 mb-4"></div>
+      <div class="flex gap-3">
+        <button class="flex-1 h-12 bg-surface-container text-on-surface rounded-full font-bold active:scale-95 transition-transform ripple-dark" onclick="downloadResult()">
+          <span class="material-symbols-outlined align-middle mr-1">download</span>保存
+        </button>
+        <button class="flex-1 h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold active:scale-95 transition-transform ripple" onclick="goToPublish()">
+          <span class="material-symbols-outlined align-middle mr-1">share</span>发布
+        </button>
+      </div>
+      <button class="w-full mt-3 h-12 bg-surface-container text-primary rounded-full font-bold active:scale-95 transition-transform ripple-dark" onclick="switchTab('create')">再制作一张</button>
+    </main>
+  </div>
+
+  <!-- ========== 邀请好友页 ========== -->
+  <div id="page-invite" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('mine')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">邀请好友</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto pb-8">
+      <div class="bg-white rounded-2xl p-6 shadow-md text-center mb-6">
+        <div class="w-24 h-24 bg-gradient-to-br from-[#4A90E2] to-[#357ABD] rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span class="text-5xl">🎁</span>
+        </div>
+        <h2 class="font-bold text-xl text-on-surface mb-2">分享趣贴 v4</h2>
+        <p class="text-sm text-outline mb-4">本地滤镜处理，完全免费无广告</p>
+        <div class="bg-surface-container rounded-xl p-4 flex items-center justify-between mb-4">
+          <span class="text-sm text-on-surface-variant">我的邀请码</span>
+          <span class="font-display text-xl font-bold text-primary">SK888666</span>
+        </div>
+        <button class="w-full h-12 bg-gradient-to-r from-[#4A90E2] to-[#357ABD] text-white rounded-full font-bold ripple" onclick="shareInvite()">
+          <span class="material-symbols-outlined align-middle mr-2">share</span>分享邀请链接
+        </button>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-md">
+        <h3 class="font-bold text-lg text-on-surface mb-4">已邀请好友 (0)</h3>
+        <div class="flex flex-col items-center py-8 text-center">
+          <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4 empty-float">
+            <span class="material-symbols-outlined text-3xl text-outline">group_add</span>
+          </div>
+          <p class="text-on-surface font-medium mb-1">还没有邀请好友</p>
+          <p class="text-xs text-outline">快去邀请好友一起玩吧</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 帮助中心页 ========== -->
+  <div id="page-help" class="page hidden">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant/30 px-4 h-14 flex justify-between items-center">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low active:scale-90 transition-transform ripple-dark" onclick="switchTab('mine')" aria-label="返回">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-bold text-lg text-on-surface">帮助中心</h1>
+      <div class="w-10"></div>
+    </header>
+    <main class="p-4 max-w-lg mx-auto pb-8">
+      <div class="space-y-3">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">v4 和 v3 有什么区别？</span>
+            <span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+          </div>
+          <div class="faq-content px-4 text-sm text-outline" style="max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease;">
+            <div class="pb-4">v3 需要对接 AI 大模型（需要网络和积分），v4 所有滤镜在本地通过 Canvas 算法实时处理，完全免费、离线可用、隐私安全。</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">滤镜效果是怎样的？</span>
+            <span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+          </div>
+          <div class="faq-content px-4 text-sm text-outline" style="max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease;">
+            <div class="pb-4">灰度：将彩色照片转为经典黑白。素描：通过 Sobel 算子检测边缘，形成线描效果。彩色铅笔：在灰度基础上叠加斜线纹理和纸张噪点，模拟铅笔画质感。</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">我的照片会上传吗？</span>
+            <span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+          </div>
+          <div class="faq-content px-4 text-sm text-outline" style="max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease;">
+            <div class="pb-4">不会。所有处理都在您的设备本地通过 Canvas 和 JavaScript 完成，照片不会上传到任何服务器。</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">支持哪些图片格式？</span>
+            <span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+          </div>
+          <div class="faq-content px-4 text-sm text-outline" style="max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease;">
+            <div class="pb-4">支持 JPG、JPEG、PNG、GIF（首帧）、WebP 等常见格式，图片大小建议不超过 20MB。</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-4 cursor-pointer" onclick="toggleFaq(this)">
+            <span class="font-medium text-on-surface">如何联系客服？</span>
+            <span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+          </div>
+          <div class="faq-content px-4 text-sm text-outline" style="max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease;">
+            <div class="pb-4">邮件至 support@sketchjoy.com，或关注官方公众号留言。</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 bg-surface-container rounded-xl p-4">
+        <p class="text-sm text-on-surface font-medium mb-2">联系我们</p>
+        <p class="text-xs text-outline">邮箱：support@sketchjoy.com</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== 底部导航栏 ========== -->
+  <nav id="bottom-tabbar" class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-outline-variant/30 h-tabbar_height flex justify-around items-center z-50 max-w-lg mx-auto">
+    <button class="tab-item flex flex-col items-center justify-center w-full h-full text-primary active:scale-90 transition-transform" onclick="switchTab('home')">
+      <span class="material-symbols-outlined mb-1">home</span>
+      <span class="text-xs font-medium">首页</span>
+    </button>
+    <button class="tab-item flex flex-col items-center justify-center w-full h-full text-on-surface-variant active:scale-90 transition-transform" onclick="switchTab('gallery')">
+      <span class="material-symbols-outlined mb-1">photo_library</span>
+      <span class="text-xs font-medium">画廊</span>
+    </button>
+    <button class="tab-item flex flex-col items-center justify-center w-full h-full text-on-surface-variant active:scale-90 transition-transform" onclick="switchTab('history')">
+      <span class="material-symbols-outlined mb-1">history</span>
+      <span class="text-xs font-medium">历史</span>
+    </button>
+    <button class="tab-item flex flex-col items-center justify-center w-full h-full text-on-surface-variant active:scale-90 transition-transform" onclick="switchTab('mine')">
+      <span class="material-symbols-outlined mb-1">person</span>
+      <span class="text-xs font-medium">我的</span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-6 flex flex-col items-center gap-3 mx-4">
+      <div class="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
+      <p class="font-medium text-on-surface" id="loading-text">处理中...</p>
+      <div class="loading-steps">
+        <div class="loading-step active"></div>
+        <div class="loading-step"></div>
+        <div class="loading-step"></div>
+        <div class="loading-step"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swipe Back Edge -->
+  <div class="swipe-hint" aria-hidden="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

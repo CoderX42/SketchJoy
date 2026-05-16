@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>我的 - 趣贴 SketchJoy</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="page-header">
+    <div style="width:40px"></div>
+    <div class="page-header-title">我的</div>
+    <div style="width:40px"></div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- User Card -->
+    <section class="section" style="padding-bottom:var(--space-md)">
+      <div class="card card-padded" style="display:flex;align-items:center;gap:var(--space-lg)">
+        <div class="avatar avatar-lg" style="background:var(--primary-fixed)">😀</div>
+        <div style="flex:1">
+          <p style="font-size:18px;font-weight:700;color:var(--on-surface)">趣贴用户</p>
+          <p style="font-size:13px;color:var(--outline);margin-top:2px">开始创作你的第一幅作品吧</p>
+        </div>
+        <span class="badge badge-tertiary" style="font-size:11px">免费版</span>
+      </div>
+    </section>
+
+    <!-- VIP Card -->
+    <section class="section" style="padding-top:0">
+      <div class="vip-card" style="cursor:pointer" onclick="showToast('VIP 充值即将上线')">
+        <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-sm)">
+          <span style="font-size:24px">👑</span>
+          <div>
+            <p class="vip-card-title">开通会员</p>
+            <p class="vip-card-subtitle">解锁全部 AI 模型 · 无广告 · 专属折扣</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <p style="font-size:11px;opacity:0.75">年卡优惠中</p>
+            <p style="font-size:26px;font-weight:700;font-family:var(--font-display);color:#4a2800">¥169<span style="font-size:13px;font-weight:400">/年</span></p>
+          </div>
+          <button class="btn btn-vip" style="height:36px;font-size:13px;padding:0 16px">立即开通</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Points -->
+    <section class="section" style="padding-top:0">
+      <div class="card card-padded" style="display:flex;align-items:center;gap:var(--space-md)">
+        <div style="flex:1">
+          <p style="font-size:13px;color:var(--outline)">当前积分</p>
+          <p style="font-size:28px;font-weight:700;font-family:var(--font-display);color:var(--primary);margin-top:2px" id="user-points">999</p>
+        </div>
+        <button class="btn btn-secondary" style="height:36px;font-size:13px;padding:0 14px" onclick="showToast('充值功能即将上线')">充值积分</button>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section" style="padding-top:0">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md)">
+        <div style="text-align:center;padding:var(--space-lg);background:var(--surface-container-lowest);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
+          <p style="font-size:22px;font-weight:700;font-family:var(--font-display);color:var(--on-surface)" id="stat-create">0</p>
+          <p style="font-size:11px;color:var(--outline);margin-top:4px">制作次数</p>
+        </div>
+        <div style="text-align:center;padding:var(--space-lg);background:var(--surface-container-lowest);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
+          <p style="font-size:22px;font-weight:700;font-family:var(--font-display);color:var(--on-surface)" id="stat-fav">0</p>
+          <p style="font-size:11px;color:var(--outline);margin-top:4px">我的收藏</p>
+        </div>
+        <div style="text-align:center;padding:var(--space-lg);background:var(--surface-container-lowest);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
+          <p style="font-size:22px;font-weight:700;font-family:var(--font-display);color:var(--on-surface)" id="stat-published">0</p>
+          <p style="font-size:11px;color:var(--outline);margin-top:4px">已发布</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" style="padding-top:0">
+      <div class="menu-list">
+        <button class="menu-item" onclick="go('history')">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--primary-fixed);color:var(--primary)">
+              <span class="material-symbols-outlined">history</span>
+            </div>
+            <div>
+              <p class="menu-item-text">历史记录</p>
+              <p style="font-size:11px;color:var(--outline)">查看所有作品</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined" style="color:var(--outline);font-size:20px">chevron_right</span>
+        </button>
+        <button class="menu-item" onclick="go('gallery')">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--secondary-fixed);color:var(--secondary)">
+              <span class="material-symbols-outlined">photo_library</span>
+            </div>
+            <div>
+              <p class="menu-item-text">我的发布</p>
+              <p style="font-size:11px;color:var(--outline)">管理与编辑</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined" style="color:var(--outline);font-size:20px">chevron_right</span>
+        </button>
+        <button class="menu-item" onclick="go('mine')">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--tertiary-fixed);color:var(--tertiary)">
+              <span class="material-symbols-outlined">settings</span>
+            </div>
+            <div>
+              <p class="menu-item-text">设置</p>
+              <p style="font-size:11px;color:var(--outline)">隐私与帮助</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined" style="color:var(--outline);font-size:20px">chevron_right</span>
+        </button>
+        <button class="menu-item" onclick="showToast('感谢使用趣贴！')">
+          <div class="menu-item-left">
+            <div class="menu-item-icon" style="background:var(--error-container);color:var(--error)">
+              <span class="material-symbols-outlined">favorite</span>
+            </div>
+            <div>
+              <p class="menu-item-text">关于我们</p>
+              <p style="font-size:11px;color:var(--outline)">趣贴 SketchJoy v5</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined" style="color:var(--outline);font-size:20px">chevron_right</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <a class="tab-item" href="home.html">
+        <span class="material-symbols-outlined tab-icon">home</span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item" href="gallery.html">
+        <span class="material-symbols-outlined tab-icon">photo_library</span>
+        <span class="tab-label">画廊</span>
+      </a>
+      <a class="tab-item" href="history.html">
+        <span class="material-symbols-outlined tab-icon">history</span>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab-item active" href="mine.html">
+        <span class="material-symbols-outlined tab-icon">person</span>
+        <span class="tab-label">我的</span>
+      </a>
+    </div>
+  </nav>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/app.js"></script>
+<script>
+initMine();
+// Update stats
+var history = Store.get('history') || [];
+var favorites = Store.get('favorites') || [];
+var gallery = Store.get('gallery') || [];
+var el = document.getElementById('stat-create');
+if (el) el.textContent = history.length;
+el = document.getElementById('stat-fav');
+if (el) el.textContent = favorites.length;
+el = document.getElementById('stat-published');
+if (el) el.textContent = gallery.length;
+</script>
+</body>
+</html>

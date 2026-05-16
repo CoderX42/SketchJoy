@@ -1,0 +1,345 @@
+/* ========== CSS Variables ========== */
+:root {
+  --primary: #4A90E2;
+  --primary-dark: #357ABD;
+  --accent: #FF6B6B;
+  --vip-gold: #FFD700;
+  --vip-gold-dark: #FFA500;
+  --radius-card: 16px;
+  --radius-button: 24px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Base ========== */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #f8f9ff;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========== Material Symbols ========== */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.icon-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ========== Scrollbar ========== */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ========== Pixel Border ========== */
+.pixel-border {
+  box-shadow: 4px 4px 0 #005da7;
+}
+
+/* ========== Page Transitions ========== */
+.page {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 100dvh;
+}
+
+.page.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  position: relative;
+}
+
+.page.slide-out-left {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* ========== Button Ripple ========== */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.ripple:active::after {
+  width: 200%;
+  height: 200%;
+  opacity: 1;
+  transition: 0s;
+}
+.ripple-dark::after {
+  background: rgba(0,0,0,0.08);
+}
+
+/* ========== Skeleton Loading ========== */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========== Empty State Float ========== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.empty-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ========== Toast ========== */
+#toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 30, 0.92);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+  z-index: 9999;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  max-width: 80vw;
+  text-align: center;
+  word-break: break-word;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== Loading Steps ========== */
+.loading-steps {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.loading-step {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.2;
+  transition: opacity var(--transition-base);
+}
+.loading-step.active {
+  opacity: 1;
+}
+
+/* ========== TabBar Indicator ========== */
+#bottom-tabbar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tab-item {
+  position: relative;
+}
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* ========== Image Fade In ========== */
+.img-fade {
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+.img-fade.loaded {
+  opacity: 1;
+}
+
+/* ========== Model Card Selected ========== */
+.model-card {
+  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.model-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.15);
+}
+
+/* ========== Safe Area ========== */
+.safe-bottom {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ========== Focus Visible ========== */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ========== Reduced Motion ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .page {
+    transition: none;
+    transform: none;
+  }
+  .empty-float {
+    animation: none;
+  }
+  .skeleton {
+    animation: none;
+    background: #e8e8e8;
+  }
+}
+
+/* ========== Brand Selector Bar ========== */
+.brand-bar {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+.brand-chip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid transparent;
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: #414751;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.brand-chip.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #eef4fd;
+}
+
+/* ========== Sticker Controls ========== */
+.sticker-delete {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+/* ========== Result Meta ========== */
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.result-meta-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  background: #f0f4f8;
+  border-radius: 999px;
+  color: #496080;
+}
+
+/* ========== Recharge Default ========== */
+.recharge-card {
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+.recharge-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+/* ========== Swipe Back Hint ========== */
+.swipe-hint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 100%;
+  z-index: 100;
+}
+
+/* ========== FAQ Animation ========== */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-base), padding var(--transition-base);
+}
+.faq-content.open {
+  max-height: 200px;
+}
+
+/* ========== Gallery Masonry Fix ========== */
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.gallery-masonry .masonry-item:nth-child(odd) {
+  transform: translateY(0);
+}
+.gallery-masonry .masonry-item:nth-child(even) {
+  transform: translateY(16px);
+}
+
+/* ========== Create Page Padding ========== */
+#create-padding-fix {
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}

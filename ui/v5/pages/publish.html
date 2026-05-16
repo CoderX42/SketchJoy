@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>发布作品 - 趣贴 SketchJoy</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="page-header">
+    <a href="result.html" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;color:var(--on-surface)">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="page-header-title">发布到画廊</div>
+    <div style="width:40px"></div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- Preview -->
+    <section class="section" style="padding-bottom:var(--space-md)">
+      <div class="card" style="overflow:hidden;padding:var(--space-sm)">
+        <div style="position:relative;width:100%;aspect-ratio:1;background:var(--surface-container)">
+          <div class="skeleton" style="position:absolute;inset:0"></div>
+          <img id="publish-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0" onload="this.style.opacity='1';this.previousElementSibling.style.display='none'">
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="section" style="padding-top:var(--space-sm)">
+      <div style="margin-bottom:var(--space-md)">
+        <label style="font-size:13px;font-weight:600;color:var(--on-surface);display:block;margin-bottom:var(--space-sm)">作品标题</label>
+        <input id="publish-title" class="input" type="text" placeholder="给你的作品起个名字" maxlength="30">
+      </div>
+      <div style="margin-bottom:var(--space-lg)">
+        <label style="font-size:13px;font-weight:600;color:var(--on-surface);display:block;margin-bottom:var(--space-sm)">描述（选填）</label>
+        <textarea id="publish-desc" class="input" rows="3" placeholder="分享你的创作灵感..." maxlength="200"></textarea>
+      </div>
+
+      <!-- Tags -->
+      <div style="margin-bottom:var(--space-lg)">
+        <label style="font-size:13px;font-weight:600;color:var(--on-surface);display:block;margin-bottom:var(--space-sm)">添加标签</label>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm)">
+          <button class="chip chip-primary" onclick="toggleTag(this, '#奶茶')">#奶茶</button>
+          <button class="chip chip-primary" onclick="toggleTag(this, '#情侣')">#情侣</button>
+          <button class="chip chip-primary" onclick="toggleTag(this, '#日常')">#日常</button>
+          <button class="chip chip-primary" onclick="toggleTag(this, '#国风')">#国风</button>
+          <button class="chip chip-primary" onclick="toggleTag(this, '#风景')">#风景</button>
+          <button class="chip chip-primary" onclick="toggleTag(this, '#穿搭')">#穿搭</button>
+        </div>
+      </div>
+
+      <!-- Publish button -->
+      <button class="btn btn-primary btn-full" style="height:48px" onclick="doPublish()">
+        <span class="material-symbols-outlined icon-fill text-sm">upload</span>
+        发布到画廊
+      </button>
+      <button class="btn btn-ghost btn-full" style="margin-top:var(--space-sm);height:44px;font-size:14px" onclick="go('result')">
+        返回成品页
+      </button>
+    </section>
+
+    <!-- Notice -->
+    <section class="section" style="padding-top:0">
+      <div style="background:var(--error-container);border-radius:var(--radius-lg);padding:var(--space-md) var(--space-lg);display:flex;gap:var(--space-md);align-items:flex-start">
+        <span style="font-size:18px;flex-shrink:0;margin-top:1px">⚠️</span>
+        <div>
+          <p style="font-size:12px;font-weight:600;color:var(--on-error-container)">发布须知</p>
+          <p style="font-size:11px;color:var(--on-error-container);opacity:0.8;margin-top:2px;line-height:1.6">请确保您拥有图片中人物/场景的合法权益。作品将在审核后展示。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/app.js"></script>
+<script>
+initPublish();
+var _selectedTags = ['#我的'];
+
+function toggleTag(el, tag) {
+  var idx = _selectedTags.indexOf(tag);
+  if (idx >= 0) {
+    _selectedTags.splice(idx, 1);
+    el.style.background = 'var(--primary-fixed)';
+    el.style.color = 'var(--primary)';
+  } else {
+    _selectedTags.push(tag);
+    el.style.background = 'var(--primary)';
+    el.style.color = '#fff';
+  }
+}
+
+function doPublish() {
+  var title = document.getElementById('publish-title').value.trim() || '我的作品';
+  var desc = document.getElementById('publish-desc').value.trim() || '';
+  var img = sessionStorage.getItem('v5_pending_image') || '';
+  var filter = sessionStorage.getItem('v5_pending_filter') || 'grayscale';
+  var brand = sessionStorage.getItem('v5_pending_brand') || '';
+
+  Store.publishPost({
+    id: 'p' + Date.now(),
+    title: title, desc: desc,
+    user: '我', avatar: '😀',
+    image: img,
+    likes: 0, liked: false,
+    time: '刚刚',
+    tags: _selectedTags.slice(),
+    filter: filter, brand: brand,
+  });
+  sessionStorage.removeItem('v5_pending_image');
+  sessionStorage.removeItem('v5_pending_filter');
+  sessionStorage.removeItem('v5_pending_brand');
+  showToast('发布成功！');
+  setTimeout(function() { go('gallery'); }, 800);
+}
+</script>
+</body>
+</html>

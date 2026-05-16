@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>杯贴成品 - 趣贴 SketchJoy</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="page-header">
+    <a href="create.html" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;color:var(--on-surface)">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="page-header-title">杯贴成品</div>
+    <div style="width:40px"></div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- Result Image -->
+    <section class="section" style="padding-bottom:var(--space-md)">
+      <div class="card" style="overflow:hidden;padding:var(--space-sm);background:var(--surface-container-lowest)">
+        <div style="position:relative;width:100%;aspect-ratio:1;background:var(--surface-container)">
+          <div class="skeleton" style="position:absolute;inset:0"></div>
+          <img id="result-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0" onload="this.style.opacity='1';this.previousElementSibling.style.display='none'">
+        </div>
+      </div>
+
+      <!-- Meta tags -->
+      <div id="result-meta" class="result-meta"></div>
+    </section>
+
+    <!-- Action buttons -->
+    <section class="section" style="padding-top:0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)">
+        <button class="btn btn-secondary" style="height:48px" onclick="downloadResult()">
+          <span class="material-symbols-outlined icon-fill">save_alt</span>
+          保存图片
+        </button>
+        <button class="btn btn-secondary" style="height:48px" onclick="shareResult()">
+          <span class="material-symbols-outlined icon-fill">share</span>
+          分享作品
+        </button>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:var(--space-md);height:48px" onclick="go('publish')">
+        <span class="material-symbols-outlined icon-fill text-sm">upload</span>
+        发布到画廊
+      </button>
+      <button class="btn btn-ghost btn-full" style="margin-top:var(--space-sm);height:44px;font-size:14px" onclick="go('create')">
+        <span class="material-symbols-outlined text-sm">add_photo_alternate</span>
+        再做一张
+      </button>
+    </section>
+
+    <!-- Tips -->
+    <section class="section" style="padding-top:0">
+      <div style="background:var(--surface-container);border-radius:var(--radius-lg);padding:var(--space-lg)">
+        <p style="font-size:13px;font-weight:600;color:var(--on-surface);margin-bottom:var(--space-sm)">💡 温馨提示</p>
+        <ul style="font-size:12px;color:var(--outline);line-height:1.8;padding-left:var(--space-lg)">
+          <li>长按图片可直接保存到相册</li>
+          <li>发布到画廊可获积分奖励</li>
+          <li>点击分享可发送给好友</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <a class="tab-item" href="home.html">
+        <span class="material-symbols-outlined tab-icon">home</span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item" href="gallery.html">
+        <span class="material-symbols-outlined tab-icon">photo_library</span>
+        <span class="tab-label">画廊</span>
+      </a>
+      <a class="tab-item" href="history.html">
+        <span class="material-symbols-outlined tab-icon">history</span>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab-item" href="mine.html">
+        <span class="material-symbols-outlined tab-icon">person</span>
+        <span class="tab-label">我的</span>
+      </a>
+    </div>
+  </nav>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/app.js"></script>
+<script>initResult();</script>
+</body>
+</html>

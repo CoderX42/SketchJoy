@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>趣贴 SketchJoy</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+<div class="page-wrapper" id="app">
+
+  <!-- ====== HOME ====== -->
+  <header class="page-header">
+    <div style="width:40px"></div>
+    <div class="page-header-title">趣贴 SketchJoy</div>
+    <div style="width:40px;display:flex;align-items:center;justify-content:flex-end">
+      <span class="badge badge-tertiary">v5</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- Banner -->
+    <section class="section" style="padding-top:var(--space-md)">
+      <div class="banner" onclick="go('create')" style="cursor:pointer">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div>
+            <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">本地风格化</h2>
+            <p style="font-size:13px;opacity:0.75;margin-bottom:12px">滤镜实时处理，完全免费无需网络</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span class="chip chip-primary" style="background:rgba(255,255,255,0.2);color:#fff;font-size:11px">⚡ 即时预览</span>
+              <span class="chip chip-primary" style="background:rgba(255,255,255,0.2);color:#fff;font-size:11px">🔒 隐私安全</span>
+              <span class="chip chip-primary" style="background:rgba(255,255,255,0.2);color:#fff;font-size:11px">📱 离线可用</span>
+            </div>
+          </div>
+          <div style="font-size:52px">🖌️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Showcase -->
+    <section class="section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md)">
+        <h2 class="section-title" style="margin:0">滤镜效果</h2>
+        <button class="btn btn-ghost" style="height:32px;font-size:13px;padding:0 12px" onclick="go('create')">去试试 →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm)">
+        <div style="text-align:center">
+          <div style="width:100%;aspect-ratio:1;border-radius:var(--radius-lg);background:linear-gradient(135deg,#f9a8d4,#a78bfa,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px;box-shadow:var(--shadow-sm)">🌈</div>
+          <span style="font-size:11px;font-weight:600;color:var(--on-surface)">原图</span>
+        </div>
+        <div style="text-align:center">
+          <div style="width:100%;aspect-ratio:1;border-radius:var(--radius-lg);background:linear-gradient(135deg,#374151,#111827);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px;box-shadow:var(--shadow-sm)">⬛</div>
+          <span style="font-size:11px;font-weight:600;color:var(--on-surface)">灰度</span>
+        </div>
+        <div style="text-align:center">
+          <div style="width:100%;aspect-ratio:1;border-radius:var(--radius-lg);background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;background-image:radial-gradient(circle,#333 1px,transparent 1px);background-size:4px 4px;opacity:0.4"></div>
+            <span style="position:relative;z-index:1;font-size:20px">✏️</span>
+          </div>
+          <span style="font-size:11px;font-weight:600;color:var(--on-surface)">素描</span>
+        </div>
+        <div style="text-align:center">
+          <div style="width:100%;aspect-ratio:1;border-radius:var(--radius-lg);background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:6px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;opacity:0.25;background-image:repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(0,0,0,0.1) 2px,rgba(0,0,0,0.1) 4px)"></div>
+            <span style="position:relative;z-index:1">🖍️</span>
+          </div>
+          <span style="font-size:11px;font-weight:600;color:var(--on-surface)">铅笔</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Templates -->
+    <section class="section">
+      <h2 class="section-title">品牌模板</h2>
+      <div class="brand-scroll">
+        <div class="brand-chip" style="box-shadow:var(--shadow-md)" onclick="go('create')">🍵 霸王茶姬</div>
+        <div class="brand-chip" onclick="go('create')">🧋 喜茶</div>
+        <div class="brand-chip" onclick="go('create')">🥤 茶颜悦色</div>
+        <div class="brand-chip" onclick="go('create')">🌸 茉莉奶白</div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="section" style="padding-top:0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)">
+        <div class="card card-padded" style="cursor:pointer" onclick="go('history')">
+          <div style="display:flex;align-items:center;gap:var(--space-md)">
+            <div style="width:40px;height:40px;background:var(--primary-fixed);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center">
+              <span class="material-symbols-outlined" style="color:var(--primary)">history</span>
+            </div>
+            <div>
+              <p style="font-size:14px;font-weight:600;color:var(--on-surface)">历史记录</p>
+              <p style="font-size:11px;color:var(--outline)">查看我的作品</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card-padded" style="cursor:pointer" onclick="go('gallery')">
+          <div style="display:flex;align-items:center;gap:var(--space-md)">
+            <div style="width:40px;height:40px;background:var(--tertiary-fixed);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center">
+              <span class="material-symbols-outlined" style="color:var(--tertiary)">photo_library</span>
+            </div>
+            <div>
+              <p style="font-size:14px;font-weight:600;color:var(--on-surface)">画廊</p>
+              <p style="font-size:11px;color:var(--outline)">发现灵感</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- TabBar -->
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <a class="tab-item active" href="home.html">
+        <span class="material-symbols-outlined tab-icon">home</span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item" href="gallery.html">
+        <span class="material-symbols-outlined tab-icon">photo_library</span>
+        <span class="tab-label">画廊</span>
+      </a>
+      <a class="tab-item" href="history.html">
+        <span class="material-symbols-outlined tab-icon">history</span>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab-item" href="mine.html">
+        <span class="material-symbols-outlined tab-icon">person</span>
+        <span class="tab-label">我的</span>
+      </a>
+    </div>
+  </nav>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/filter.js"></script>
+<script src="../js/app.js"></script>
+<script>initHome();</script>
+</body>
+</html>

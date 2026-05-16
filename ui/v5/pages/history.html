@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>历史记录 - 趣贴 SketchJoy</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="page-header">
+    <div style="width:40px"></div>
+    <div class="page-header-title">历史记录</div>
+    <div style="width:40px"></div>
+  </header>
+
+  <main class="page-content">
+    <section class="section" style="padding-top:var(--space-sm)">
+      <div id="history-grid" class="masonry-grid" style="grid-template-columns:repeat(3,1fr)"></div>
+      <div id="history-empty" class="empty-state" style="display:none">
+        <div class="empty-icon-wrap">
+          <span class="material-symbols-outlined" style="font-size:36px;color:var(--outline)">history</span>
+        </div>
+        <div>
+          <p style="font-size:15px;font-weight:600;color:var(--on-surface)">还没有历史记录</p>
+          <p style="font-size:13px;color:var(--outline);margin-top:4px">制作的作品会保存在这里</p>
+        </div>
+        <button class="btn btn-primary" style="margin-top:8px" onclick="go('create')">
+          <span class="material-symbols-outlined icon-fill text-sm">add_photo_alternate</span>
+          上传照片
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <a class="tab-item" href="home.html">
+        <span class="material-symbols-outlined tab-icon">home</span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item" href="gallery.html">
+        <span class="material-symbols-outlined tab-icon">photo_library</span>
+        <span class="tab-label">画廊</span>
+      </a>
+      <a class="tab-item active" href="history.html">
+        <span class="material-symbols-outlined tab-icon">history</span>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab-item" href="mine.html">
+        <span class="material-symbols-outlined tab-icon">person</span>
+        <span class="tab-label">我的</span>
+      </a>
+    </div>
+  </nav>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/app.js"></script>
+<script>initHistory();</script>
+</body>
+</html>

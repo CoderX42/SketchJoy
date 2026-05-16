@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>制作杯贴 - 趣贴</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+<div class="page-wrapper">
+  <!-- Header -->
+  <header class="page-header">
+    <a href="home.html" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;color:var(--on-surface)">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <h1 class="page-header-title">制作杯贴</h1>
+    <div style="width:40px"></div>
+  </header>
+
+  <main class="page-content" style="padding-bottom:140px">
+
+    <!-- Brand chips -->
+    <div style="padding:0 var(--space-lg) var(--space-md);border-bottom:1px solid var(--outline-variant);background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);position:sticky;top:56px;z-index:30">
+      <div id="brand-chips" class="brand-scroll" style="padding:var(--space-sm) 0"></div>
+    </div>
+
+    <!-- Canvas -->
+    <section class="section">
+      <div class="canvas-container" id="canvas-wrap" style="cursor:pointer" onclick="triggerUpload()">
+        <div class="canvas-placeholder" id="upload-placeholder">
+          <div class="canvas-placeholder-icon">
+            <span class="material-symbols-outlined" style="font-size:28px;color:var(--primary)">add_photo_alternate</span>
+          </div>
+          <p style="font-size:14px;font-weight:500;color:var(--on-surface-variant)">点击上传照片</p>
+          <p style="font-size:12px;color:var(--outline)">支持 JPG/PNG，最大 20MB</p>
+        </div>
+        <canvas id="main-canvas" style="display:none"></canvas>
+        <div class="processing-overlay" id="processing-overlay" style="display:none">
+          <div class="processing-spinner"></div>
+          <p class="processing-text">处理中...</p>
+        </div>
+      </div>
+      <input type="file" id="file-input" style="display:none" accept="image/*" onchange="handleUpload(this.files[0])">
+    </section>
+
+    <!-- Filter Selection -->
+    <section class="section" style="padding-top:0">
+      <h2 class="section-title">选择风格滤镜</h2>
+      <div id="filter-previews" class="filter-scroll"></div>
+    </section>
+
+    <!-- Stickers -->
+    <section class="section" style="padding-top:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-sm)">
+        <h2 class="section-title" style="margin:0;padding:0">添加贴纸</h2>
+        <button id="btn-delete" class="btn btn-ghost" style="height:28px;font-size:12px;padding:0 8px;color:var(--error);opacity:0.4" onclick="deleteSelected()" disabled>
+          <span class="material-symbols-outlined" style="font-size:16px">delete</span> 删除
+        </button>
+      </div>
+      <div id="sticker-bar" class="sticker-scroll"></div>
+    </section>
+
+    <!-- Action Buttons -->
+    <div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--outline-variant);padding:var(--space-lg);padding-bottom:calc(var(--space-lg) + env(safe-area-inset-bottom,0px));display:flex;gap:var(--space-md);z-index:40">
+      <button class="btn btn-secondary" style="flex:1" onclick="resetCanvasWithFilter()">重置</button>
+      <button class="btn btn-primary" style="flex:1" onclick="generateResult()">
+        <span class="material-symbols-outlined icon-fill text-sm">auto_awesome</span>
+        生成杯贴
+      </button>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- TabBar -->
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <a class="tab-item" href="home.html">
+        <span class="material-symbols-outlined tab-icon">home</span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item" href="gallery.html">
+        <span class="material-symbols-outlined tab-icon">photo_library</span>
+        <span class="tab-label">画廊</span>
+      </a>
+      <a class="tab-item" href="history.html">
+        <span class="material-symbols-outlined tab-icon">history</span>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab-item" href="mine.html">
+        <span class="material-symbols-outlined tab-icon">person</span>
+        <span class="tab-label">我的</span>
+      </a>
+    </div>
+  </nav>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/filter.js"></script>
+<script src="../js/app.js"></script>
+<script>initCreate();</script>
+</body>
+</html>

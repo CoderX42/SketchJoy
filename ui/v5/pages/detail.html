@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>作品详情 - 趣贴 SketchJoy</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols-Outlined:wght,FILL@0..1,opsz@24..48&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DIN+Alternate:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="page-header">
+    <a href="gallery.html" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;color:var(--on-surface)">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <div class="page-header-title">作品详情</div>
+    <div style="width:40px"></div>
+  </header>
+
+  <main class="page-content" style="padding-bottom:80px">
+
+    <!-- Image -->
+    <div style="position:relative;width:100%;background:var(--surface-container);">
+      <div style="position:relative;width:100%;aspect-ratio:1;overflow:hidden">
+        <div class="skeleton" style="position:absolute;inset:0"></div>
+        <img id="detail-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0" onload="this.style.opacity='1';this.previousElementSibling.style.display='none'">
+      </div>
+    </div>
+
+    <!-- Info -->
+    <section class="section" style="padding-top:var(--space-lg)">
+      <h1 id="detail-title" style="font-size:20px;font-weight:700;color:var(--on-surface);margin-bottom:var(--space-sm)"></h1>
+      <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-md)">
+        <div class="avatar" id="detail-avatar" style="background:var(--primary-fixed)">😀</div>
+        <div>
+          <p style="font-size:14px;font-weight:600;color:var(--on-surface)" id="detail-author"></p>
+          <p style="font-size:11px;color:var(--outline)" id="detail-time"></p>
+        </div>
+      </div>
+      <p id="detail-desc" style="font-size:14px;color:var(--on-surface-variant);line-height:1.7;margin-bottom:var(--space-md)"></p>
+      <div id="detail-tags" style="display:flex;flex-wrap:wrap;gap:var(--space-sm)"></div>
+    </section>
+
+    <div class="divider" style="margin:0 var(--space-lg)"></div>
+
+    <!-- Tip -->
+    <section class="section">
+      <div style="background:var(--primary-fixed);border-radius:var(--radius-lg);padding:var(--space-lg);display:flex;align-items:center;gap:var(--space-md)">
+        <span style="font-size:28px">💡</span>
+        <div>
+          <p style="font-size:13px;font-weight:600;color:var(--on-primary-fixed)">喜欢这个风格？</p>
+          <p style="font-size:12px;color:var(--on-primary-fixed);opacity:0.75;margin-top:2px">点击"抄作业"即可复用相同参数</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action bar wrapper -->
+    <div id="action-bar-wrap" style="position:fixed;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;z-index:40"></div>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <a class="tab-item" href="home.html">
+        <span class="material-symbols-outlined tab-icon">home</span>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab-item active" href="gallery.html">
+        <span class="material-symbols-outlined tab-icon">photo_library</span>
+        <span class="tab-label">画廊</span>
+      </a>
+      <a class="tab-item" href="history.html">
+        <span class="material-symbols-outlined tab-icon">history</span>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab-item" href="mine.html">
+        <span class="material-symbols-outlined tab-icon">person</span>
+        <span class="tab-label">我的</span>
+      </a>
+    </div>
+  </nav>
+</div>
+<script src="../js/store.js"></script>
+<script src="../js/app.js"></script>
+<script>initDetail();</script>
+</body>
+</html>
